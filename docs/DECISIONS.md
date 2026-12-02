@@ -168,6 +168,13 @@ Shown on the signed-in Home and Moments pages. **Real data only — nothing seed
 - **Remembering the audience:** a first-party `sippa_segment` cookie (1 year). It only changes which collection is shown first on Home.
 - **Not done:** voice is still "coming soon"; Apple sign-in was not chosen; Google sign-in waits for the owner's OAuth client.
 
+## Blog for search traffic (owner request 2026-12-02)
+
+- **Why:** keyword research in OpenSEO (project "Sippa (AI character chat)", US market) found easy-to-rank searches around Sippa's topics, e.g. "character ai alternative" (14.8K/mo, difficulty 3) and "roleplay ideas" (9.9K/mo, difficulty 0).
+- **How it works:** `/blog` and `/blog/<slug>`, built as static pages. Each article is a data file in `src/data/blog/posts/` with a small set of block types (no Markdown library, no CMS), listed in `src/data/blog/index.ts`. Pages emit BlogPosting + FAQPage structured data and are in the sitemap and the GitHub Pages export.
+- **Rules for articles:** say on comparison pages that Sippa wrote them; describe other apps only by what they're known for, with no prices or invented test results; no made-up stats or testimonials; all roleplay ideas use adult characters. `blog.test.ts` checks that every internal link (other posts, character pages, quizzes) exists.
+- **First five:** Character AI alternatives, Janitor AI alternatives, best AI for roleplay, best AI girlfriend apps, 100 roleplay ideas.
+
 ## Flagged for later (need owner decision)
 
 - **Real age verification** (beyond DOB self-declaration) — hook `verifyAge()` stubbed; needed before any expansion of Lover features.

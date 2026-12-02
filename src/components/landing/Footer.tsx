@@ -27,6 +27,7 @@ export function Footer() {
               ["/love", "Sippa Love (18+)"],
               ["/friends", "Sippa Friends"],
               ["/history", "Sippa History"],
+              ["/blog", "Blog"],
             ].map(([href, label]) => (
               <li key={href}>
                 <Link href={href} className="hover:text-primary-ink text-sm font-semibold">
@@ -54,7 +55,11 @@ export function Footer() {
             <ul className="mt-3 space-y-2">
               {socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} className="hover:text-primary-ink text-sm font-semibold" rel="noopener noreferrer">
+                  <a
+                    href={s.href}
+                    className="hover:text-primary-ink text-sm font-semibold"
+                    rel="noopener noreferrer"
+                  >
                     {s.label}
                   </a>
                 </li>
