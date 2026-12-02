@@ -8,9 +8,47 @@ import { categories, categoryStyles, genreTags } from "@/config/categories";
 import { getViewer, viewerIsAdult } from "@/lib/auth";
 import { listCharacters, PAGE_SIZE } from "@/lib/characters";
 import { exploreHref, parseExploreParams, type ExploreParams } from "@/lib/explore-params";
+import { isIndexableExplore, socialMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Explore" };
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+const EXPLORE_COPY: Record<"all" | "friend" | "famous" | "lover", { title: string; description: string }> = {
+  all: {
+    title: "Explore AI characters",
+    description:
+      "Browse AI characters to chat with: warm AI friends, study buddies and history's greatest minds — or brew your own.",
+  },
+  friend: {
+    title: "AI friends to chat with",
+    description:
+      "Study buddies, gaming partners and night-owl listeners — AI friends who remember what's going on in your life.",
+  },
+  famous: {
+    title: "Talk to historical figures with AI",
+    description:
+      "Ask Marie Curie about radium or Marcus Aurelius about a bad day — history's greatest minds, in their own voice.",
+  },
+  lover: {
+    title: "AI romance (18+)",
+    description: "Slow burns and sweet flirting with AI characters. Adults only.",
+  },
+};
+
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const params = parseExploreParams(await searchParams);
+  const copy = EXPLORE_COPY[params.category ?? "all"];
+  const title = params.tag ? `${params.tag} — ${copy.title}` : copy.title;
+  // Filtered, searched and sorted variants point at their clean list and stay out of the index.
+  const canonical = exploreHref({ category: params.category, tag: params.tag });
+  return {
+    title,
+    description: copy.description,
+    alternates: { canonical },
+    robots: isIndexableExplore(params) ? { index: true, follow: true } : { index: false, follow: true },
+    ...socialMeta(`${title} · Sippa`, copy.description, canonical),
+  };
+}
 
 const GENDERS = [
   { id: undefined, label: "Any" },
@@ -30,11 +68,7 @@ const SORTS = showUsageStats
       { id: "new", label: "New" },
     ] as const);
 
-export default async function ExplorePage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export default async function ExplorePage({ searchParams }: { searchParams: SearchParams }) {
   const params = parseExploreParams(await searchParams);
   const viewer = await getViewer();
   const adult = viewerIsAdult(viewer);

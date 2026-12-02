@@ -11,11 +11,13 @@ import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { buttonClass } from "@/components/ui/button";
 import { categories, categoryStyles } from "@/config/categories";
 import { getViewer, viewerIsAdult } from "@/lib/auth";
-import { getCharacter, isSeedLover } from "@/lib/characters";
+import { getCharacter, isSeedLover, listCharacters } from "@/lib/characters";
 import { exploreHref } from "@/lib/explore-params";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
-import { showUsageStats } from "@/config/site";
+import { showUsageStats, siteConfig } from "@/config/site";
+import { CharacterGrid } from "@/components/app/CharacterGrid";
+import { characterTitle, isIndexableCharacter, jsonLd, metaDescription, socialMeta } from "@/lib/seo";
 import { cn, formatCount } from "@/lib/utils";
 import { startChat, startScene } from "../../chats/actions";
 import { toggleFavorite } from "./actions";
@@ -25,7 +27,19 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const c = await getCharacter(id, viewerIsAdult(await getViewer()));
-  return c ? { title: c.name, description: c.hook } : { title: "Character" };
+  if (!c) return { title: "Character", robots: { index: false } };
+  const title = characterTitle(c.name, c.category);
+  const description = metaDescription(c.hook, c.description);
+  const path = `/app/c/${c.id}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    robots: isIndexableCharacter(c) ? { index: true, follow: true } : { index: false, follow: true },
+    ...socialMeta(`${title} · ${siteConfig.name}`, description, path, c.avatarUrl ?? undefined),
+    // Lover pages are 18+: label them so SafeSearch filters these pages, not the whole site.
+    ...(c.category === "lover" ? { other: { rating: "adult" } } : {}),
+  };
 }
 
 export default async function CharacterPage({ params }: Props) {
@@ -35,8 +49,13 @@ export default async function CharacterPage({ params }: Props) {
   // The character, your like and your bond load together.
   const signedIn = Boolean(viewer && supabaseConfigured);
   const supabase = signedIn ? await createClient() : null;
-  const [character, fav, bond] = await Promise.all([
-    getCharacter(id, adult),
+  const characterLoad = getCharacter(id, adult);
+  // "More like this" needs the character's category; it loads while the like and bond do.
+  const relatedLoad = characterLoad.then((c) =>
+    c ? listCharacters({ category: c.category, sort: "popular", limit: 7 }, adult).catch(() => []) : [],
+  );
+  const [character, fav, bond, related] = await Promise.all([
+    characterLoad,
     supabase
       ? supabase
           .from("favorites")
@@ -53,6 +72,7 @@ export default async function CharacterPage({ params }: Props) {
           .eq("character_id", id)
           .maybeSingle()
       : Promise.resolve({ data: null }),
+    relatedLoad,
   ]);
 
   if (!character) {
@@ -66,6 +86,22 @@ export default async function CharacterPage({ params }: Props) {
   const scenes = SCENES[character.category];
   const category = categories.find((c) => c.id === character.category)!;
   const style = categoryStyles[character.category];
+  const more = related.filter((c) => c.id !== character.id).slice(0, 6);
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { name: siteConfig.name, path: "/" },
+      { name: "Explore", path: exploreHref({}) },
+      { name: category.label, path: exploreHref({ category: character.category }) },
+      { name: character.name, path: `/app/c/${character.id}` },
+    ].map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: b.name,
+      item: `${siteConfig.url}${b.path}`,
+    })),
+  };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 md:py-10">
@@ -241,6 +277,18 @@ export default async function CharacterPage({ params }: Props) {
           </section>
         </div>
       </div>
+
+      {more.length > 0 && (
+        <section aria-labelledby="more-like" className="border-border mt-10 border-t pt-6">
+          <h2 id="more-like" className="text-xl font-extrabold tracking-[-0.02em]">
+            More {category.label.toLowerCase()} characters
+          </h2>
+          <div className="mt-4">
+            <CharacterGrid initial={more} initialNextOffset={null} query="" />
+          </div>
+        </section>
+      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }} />
     </div>
   );
 }

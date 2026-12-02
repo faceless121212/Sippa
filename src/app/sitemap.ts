@@ -1,14 +1,49 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { listIndexableCharacters } from "@/lib/characters";
+import { exploreHref } from "@/lib/explore-params";
 import { legalSlugs } from "./legal/[slug]/content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+// Rebuilt hourly so new public characters show up without a deploy.
+export const revalidate = 3600;
+
+/**
+ * Every page search engines should index. Static pages carry no lastModified: a date that
+ * changes on every build teaches Google to ignore it. Character pages use their real
+ * updated_at.
+ */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const url = (path: string) => `${siteConfig.url}${path === "/" ? "/" : path}`;
+
+  let characters: Awaited<ReturnType<typeof listIndexableCharacters>> = [];
+  try {
+    characters = await listIndexableCharacters();
+  } catch (e) {
+    // A database hiccup must not take the sitemap down; the static pages still list.
+    console.error("sitemap: could not list characters", e);
+  }
+
   return [
-    { url: `${siteConfig.url}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: url("/"), changeFrequency: "weekly", priority: 1 },
+    ...["/friends", "/history", "/love"].map((p) => ({
+      url: url(p),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    { url: url(exploreHref({})), changeFrequency: "daily", priority: 0.8 },
+    ...(["friend", "famous"] as const).map((category) => ({
+      url: url(exploreHref({ category })),
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })),
+    ...characters.map((c) => ({
+      url: url(`/app/c/${c.id}`),
+      ...(c.lastModified ? { lastModified: c.lastModified } : {}),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
     ...legalSlugs.map((slug) => ({
-      url: `${siteConfig.url}/legal/${slug}`,
-      lastModified: now,
+      url: url(`/legal/${slug}`),
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),

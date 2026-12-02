@@ -11,8 +11,30 @@ import { SignupCta } from "@/components/landing/SignupCta";
 import { WhySippa } from "@/components/landing/WhySippa";
 import { faqs } from "@/data/landing";
 import { siteConfig } from "@/config/site";
+import { jsonLd as serializeJsonLd } from "@/lib/seo";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const sameAs = siteConfig.socials.map((s) => s.href as string).filter((href) => href.startsWith("http"));
 
 const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteConfig.url}/#organization`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/icon1.png`,
+    ...(sameAs.length ? { sameAs } : {}),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+  },
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -21,6 +43,8 @@ const jsonLd = [
     description: siteConfig.description,
     applicationCategory: "EntertainmentApplication",
     operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@id": `${siteConfig.url}/#organization` },
   },
   {
     "@context": "https://schema.org",
@@ -68,10 +92,7 @@ export default function Home() {
         </Reveal>
       </main>
       <Footer />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
     </>
   );
 }

@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  keywords: ["AI characters", "AI chat", "AI companion", "character creator", "roleplay", "AI friend"],
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
