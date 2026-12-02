@@ -4,6 +4,12 @@ import { bestAiRoleplay } from "./posts/best-ai-roleplay-platforms";
 import { characterAiAlternatives } from "./posts/character-ai-alternatives";
 import { janitorAiAlternatives } from "./posts/janitor-ai-alternatives";
 import { roleplayIdeas } from "./posts/roleplay-ideas";
+import { funHistoryFacts } from "./posts/fun-history-facts";
+import { ocIdeas } from "./posts/oc-ideas";
+import { questionsToAskYourBoyfriend } from "./posts/questions-to-ask-your-boyfriend";
+import { thingsToDoWhenBored } from "./posts/things-to-do-when-bored";
+import { whatToDoWhenYouCantSleep } from "./posts/what-to-do-when-you-cant-sleep";
+import { wouldYouRatherQuestions } from "./posts/would-you-rather-questions";
 
 export type { Block, BlogPost } from "./types";
 
@@ -14,6 +20,12 @@ export const posts: BlogPost[] = [
   bestAiRoleplay,
   bestAiGirlfriendApps,
   roleplayIdeas,
+  wouldYouRatherQuestions,
+  questionsToAskYourBoyfriend,
+  thingsToDoWhenBored,
+  ocIdeas,
+  funHistoryFacts,
+  whatToDoWhenYouCantSleep,
 ].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0));
 
 export function getPost(slug: string): BlogPost | undefined {

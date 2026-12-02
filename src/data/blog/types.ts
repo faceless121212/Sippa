@@ -14,7 +14,16 @@ export type Block =
   /** A call to action box. `href` is a site path (quiz, audience page, sign-up). */
   | { type: "cta"; title: string; text: string; href: string; label: string };
 
-export type BlogTopic = "Alternatives" | "Guides" | "Roleplay" | "Romance" | "Friendship" | "History";
+export type BlogTopic =
+  | "Alternatives"
+  | "Guides"
+  | "Roleplay"
+  | "Romance"
+  | "Friendship"
+  | "History"
+  | "Conversation"
+  | "Creativity"
+  | "Wellbeing";
 
 export type BlogPost = {
   slug: string;
