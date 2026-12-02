@@ -6,19 +6,22 @@ Written articles live in `src/data/blog/posts/`. See `docs/DECISIONS.md` ("Blog 
 
 ## Written
 
-| Article                         | Keyword                         | Volume  | KD  |
-| ------------------------------- | ------------------------------- | ------- | --- |
-| Character AI alternatives       | character ai alternative        | 14,800  | 3   |
-| Janitor AI alternatives         | janitor ai alternative          | 2,400   | 0   |
-| Best AI for roleplay            | best ai chatbot for roleplay    | 5,400   | 7   |
-| Best AI girlfriend apps         | best ai girlfriend              | 3,600   | 2   |
-| 100 roleplay ideas              | roleplay ideas                  | 9,900   | 0   |
-| 100 would you rather questions  | would you rather questions      | 246,000 | 0   |
-| Questions to ask your boyfriend | questions to ask your boyfriend | 74,000  | 0   |
-| Things to do when bored         | things to do when bored         | 27,100  | 3   |
-| OC ideas                        | oc ideas                        | 27,100  | 0   |
-| Fun history facts               | fun history facts               | 6,600   | 3   |
-| What to do when you can't sleep | what to do when you can't sleep | 6,600   | 22  |
+| Article                          | Keyword                          | Volume  | KD  |
+| -------------------------------- | -------------------------------- | ------- | --- |
+| Character AI alternatives        | character ai alternative         | 14,800  | 3   |
+| Janitor AI alternatives          | janitor ai alternative           | 2,400   | 0   |
+| Best AI for roleplay             | best ai chatbot for roleplay     | 5,400   | 7   |
+| Best AI girlfriend apps          | best ai girlfriend               | 3,600   | 2   |
+| 100 roleplay ideas               | roleplay ideas                   | 9,900   | 0   |
+| 100 would you rather questions   | would you rather questions       | 246,000 | 0   |
+| Questions to ask your boyfriend  | questions to ask your boyfriend  | 74,000  | 0   |
+| Things to do when bored          | things to do when bored          | 27,100  | 3   |
+| OC ideas                         | oc ideas                         | 27,100  | 0   |
+| Fun history facts                | fun history facts                | 6,600   | 3   |
+| What to do when you can't sleep  | what to do when you can't sleep  | 6,600   | 22  |
+| Christmas alone                  | christmas alone                  | 2,400   | 12  |
+| 120 pick up lines                | pick up lines                    | 201,000 | 11  |
+| Questions to ask your girlfriend | questions to ask your girlfriend | 40,500  | 0   |
 
 ## Next up: AI companions (people choosing an app)
 
@@ -38,37 +41,35 @@ Written articles live in `src/data/blog/posts/`. See `docs/DECISIONS.md` ("Blog 
 
 ## Next up: conversation and dating (biggest volume, easiest to rank)
 
-| Idea                                  | Keyword                                 | Volume  | KD  |
-| ------------------------------------- | --------------------------------------- | ------- | --- |
-| Pick up lines (funny, cheesy, smooth) | pick up lines                           | 201,000 | 11  |
-| Never have I ever questions           | never have i ever questions             | 90,500  | 0   |
-| Truth or dare questions (clean)       | truth or dare questions                 | 90,500  | 0   |
-| Conversation starters                 | conversation starters                   | 60,500  | 28  |
-| Date ideas                            | date ideas                              | 60,500  | 2   |
-| Questions to ask your girlfriend      | questions to ask your girlfriend        | 40,500  | 0   |
-| Questions to get to know someone      | questions to ask to get to know someone | 40,500  | 5   |
-| 21 questions game                     | 21 questions                            | 33,100  | 6   |
-| This or that questions                | this or that questions                  | 33,100  | 0   |
-| Questions to ask a guy                | questions to ask a guy                  | 33,100  | 1   |
-| Questions to ask friends              | questions to ask about friendship       | 27,100  | 0   |
-| Deep questions to ask your partner    | deep questions to ask your partner      | 22,200  | 4   |
-| 36 questions to fall in love          | 36 questions to fall in love            | 18,100  | 28  |
-| Questions to ask your crush           | questions to ask your crush             | 14,800  | 2   |
-| How to tell if someone likes you      | how to tell if someone likes you        | 12,100  | 3   |
-| Good morning texts for her (and him)  | good morning texts for her              | 12,100  | 0   |
-| How to flirt (and over text)          | how to flirt                            | 12,100  | 10  |
-| Deep questions to ask                 | deep questions to ask                   | 12,100  | 8   |
-| How to start a conversation           | how to start a conversation             | 12,100  | 6   |
-| First date questions                  | first date questions                    | 9,900   | 13  |
-| Hinge prompts                         | hinge prompts                           | 6,600   | 0   |
-| How to keep a conversation going      | how to keep a conversation going        | 5,400   | 6   |
-| Flirty texts                          | flirty texts                            | 4,400   | 0   |
-| Deep conversation topics              | deep conversation topics                | 2,900   | 4   |
-| Cute things to say to your boyfriend  | cute things to say to your boyfriend    | 2,400   | 4   |
-| Paragraphs for him                    | paragraphs for him                      | 1,900   | 0   |
-| Flirty questions                      | flirty questions                        | 1,900   | 0   |
-| Virtual date ideas                    | virtual date ideas                      | 1,600   | 5   |
-| What to talk about with your crush    | what to talk about with your crush      | 1,600   | 0   |
+| Idea                                 | Keyword                                 | Volume | KD  |
+| ------------------------------------ | --------------------------------------- | ------ | --- |
+| Never have I ever questions          | never have i ever questions             | 90,500 | 0   |
+| Truth or dare questions (clean)      | truth or dare questions                 | 90,500 | 0   |
+| Conversation starters                | conversation starters                   | 60,500 | 28  |
+| Date ideas                           | date ideas                              | 60,500 | 2   |
+| Questions to get to know someone     | questions to ask to get to know someone | 40,500 | 5   |
+| 21 questions game                    | 21 questions                            | 33,100 | 6   |
+| This or that questions               | this or that questions                  | 33,100 | 0   |
+| Questions to ask a guy               | questions to ask a guy                  | 33,100 | 1   |
+| Questions to ask friends             | questions to ask about friendship       | 27,100 | 0   |
+| Deep questions to ask your partner   | deep questions to ask your partner      | 22,200 | 4   |
+| 36 questions to fall in love         | 36 questions to fall in love            | 18,100 | 28  |
+| Questions to ask your crush          | questions to ask your crush             | 14,800 | 2   |
+| How to tell if someone likes you     | how to tell if someone likes you        | 12,100 | 3   |
+| Good morning texts for her (and him) | good morning texts for her              | 12,100 | 0   |
+| How to flirt (and over text)         | how to flirt                            | 12,100 | 10  |
+| Deep questions to ask                | deep questions to ask                   | 12,100 | 8   |
+| How to start a conversation          | how to start a conversation             | 12,100 | 6   |
+| First date questions                 | first date questions                    | 9,900  | 13  |
+| Hinge prompts                        | hinge prompts                           | 6,600  | 0   |
+| How to keep a conversation going     | how to keep a conversation going        | 5,400  | 6   |
+| Flirty texts                         | flirty texts                            | 4,400  | 0   |
+| Deep conversation topics             | deep conversation topics                | 2,900  | 4   |
+| Cute things to say to your boyfriend | cute things to say to your boyfriend    | 2,400  | 4   |
+| Paragraphs for him                   | paragraphs for him                      | 1,900  | 0   |
+| Flirty questions                     | flirty questions                        | 1,900  | 0   |
+| Virtual date ideas                   | virtual date ideas                      | 1,600  | 5   |
+| What to talk about with your crush   | what to talk about with your crush      | 1,600  | 0   |
 
 ## Next up: romance and stories
 
@@ -129,7 +130,6 @@ Quote articles must use quotes checked against a public-domain translation or ed
 | Things to do by yourself        | things to do by yourself        | 5,400  | 1   |
 | How to deal with loneliness     | how to deal with loneliness     | 3,600  | 28  |
 | How to talk to people           | how to talk to people           | 2,900  | 9   |
-| Christmas alone (timely in Dec) | christmas alone                 | 2,400  | 12  |
 | How to make friends online      | how to make friends online      | 2,400  | 3   |
 | Late night thoughts             | late night thoughts             | 1,900  | 11  |
 | Valentine's Day alone (timely)  | valentines day alone            | 320    | 0   |

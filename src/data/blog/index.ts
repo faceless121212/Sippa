@@ -1,5 +1,8 @@
 import type { Block, BlogPost } from "./types";
 import { bestAiGirlfriendApps } from "./posts/best-ai-girlfriend-apps";
+import { christmasAlone } from "./posts/christmas-alone";
+import { pickUpLines } from "./posts/pick-up-lines";
+import { questionsToAskYourGirlfriend } from "./posts/questions-to-ask-your-girlfriend";
 import { bestAiRoleplay } from "./posts/best-ai-roleplay-platforms";
 import { characterAiAlternatives } from "./posts/character-ai-alternatives";
 import { janitorAiAlternatives } from "./posts/janitor-ai-alternatives";
@@ -26,6 +29,9 @@ export const posts: BlogPost[] = [
   ocIdeas,
   funHistoryFacts,
   whatToDoWhenYouCantSleep,
+  christmasAlone,
+  pickUpLines,
+  questionsToAskYourGirlfriend,
 ].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0));
 
 export function getPost(slug: string): BlogPost | undefined {
