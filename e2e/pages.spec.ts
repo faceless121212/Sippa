@@ -42,6 +42,17 @@ for (const [slug, title] of [
   });
 }
 
+test("blog index links to articles, and articles render with FAQ and a call to action", async ({ page }) => {
+  await page.goto("/blog");
+  await expect(page.getByRole("heading", { level: 1, name: "The Sippa Blog" })).toBeVisible();
+  await page.getByRole("link", { name: /Character AI Alternatives/ }).click();
+  await expect(page).toHaveURL(/\/blog\/character-ai-alternatives$/);
+  await expect(page.getByRole("heading", { level: 1, name: /Character AI Alternatives/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Frequently asked questions" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Take the quiz" })).toBeVisible();
+  expect((await page.goto("/blog/nope"))?.status()).toBe(404);
+});
+
 test("unknown legal pages and routes 404", async ({ page }) => {
   expect((await page.goto("/legal/nope"))?.status()).toBe(404);
   expect((await page.goto("/definitely-not-a-page"))?.status()).toBe(404);

@@ -2,7 +2,7 @@
  * Turns the landing page into a static site for GitHub Pages.
  *
  * Sippa's app needs a server (auth, chat, database), so only the public pages are
- * exported: the landing page, legal pages and icons. It saves what a running
+ * exported: the landing page, legal pages, the blog and icons. It saves what a running
  * production server renders, plus the JS/CSS bundle and public files, then checks
  * that every file the HTML refers to exists.
  *
@@ -13,6 +13,7 @@
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { posts } from "../src/data/blog";
 
 const SERVER = process.env.SERVER ?? "http://localhost:3300";
 const BASE_PATH = process.env.BASE_PATH ?? "/Sippa";
@@ -32,6 +33,9 @@ const PAGES = [
   "/legal/terms",
   "/legal/cookies",
   "/legal/guidelines",
+  // Blog articles are static, so they work on Pages too.
+  "/blog",
+  ...posts.map((p) => `/blog/${p.slug}`),
 ];
 const FILES = [
   "/favicon.ico",
