@@ -14,15 +14,18 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 
-/** Part of a painting to keep, as fractions of its size; the height follows from the 3:4 shape. */
-type Region = { left: number; top: number; width: number };
+/**
+ * Zoom into the default 3:4 card crop (top-aligned, centred) to bring a small face closer.
+ * Fractions of the card; the zoomed box is 3:4 too, so its height fraction equals `width`.
+ */
+type Zoom = { left: number; top: number; width: number };
 
 /**
  * Tutor id → Commons file and its artist. Every file was checked on Commons as public domain
- * when added; check the file page again before adding a new one. Without a `region` the image
- * is cropped to 3:4 from the top, where the face usually is.
+ * when added; check the file page again before adding a new one. Images are cropped to 3:4
+ * from the top, where the face usually is; `zoom` tightens that crop.
  */
-const PORTRAITS: Record<string, { file: string; artist: string; region?: Region }> = {
+const PORTRAITS: Record<string, { file: string; artist: string; zoom?: Zoom }> = {
   "leonhard-euler": { file: "Leonhard Euler.jpg", artist: "Jakob Emanuel Handmann" },
   "carl-friedrich-gauss": {
     file: "Carl Friedrich Gauss 1840 by Jensen.jpg",
@@ -44,7 +47,7 @@ const PORTRAITS: Record<string, { file: string; artist: string; region?: Region 
   "antoine-lavoisier": {
     file: "David - Portrait of Monsieur Lavoisier and His Wife.jpg",
     artist: "Jacques-Louis David",
-    region: { left: 0.525, top: 0.31, width: 0.27 },
+    zoom: { left: 0.525, top: 0.31, width: 0.27 },
   },
   "john-dalton": {
     file: "John Dalton by Charles Turner.jpg",
@@ -54,6 +57,39 @@ const PORTRAITS: Record<string, { file: string; artist: string; region?: Region 
   "alan-turing": { file: "Alan Turing Aged 16.jpg", artist: "Possibly Arthur Reginald Chaffin" },
   "charles-babbage": { file: "Charles Babbage - 1860.jpg", artist: "Unknown author" },
   "george-boole": { file: "George Boole color.jpg", artist: "Unknown author" },
+  // Added with the second wave of tutors.
+  euclid: { file: "Euklid2.jpg", artist: "Justus van Gent" },
+  "rene-descartes": { file: "Frans Hals - Portret van René Descartes.jpg", artist: "After Frans Hals" },
+  "blaise-pascal": { file: "Blaise Pascal Versailles.JPG", artist: "Unknown author" },
+  "emmy-noether": { file: "Noether.jpg", artist: "Unknown author", zoom: { left: 0.2, top: 0, width: 0.55 } },
+  "pierre-de-fermat": { file: "Pierre de Fermat.jpg", artist: "Unknown author" },
+  "james-clerk-maxwell": { file: "James-clerk-maxwell3.jpg", artist: "Unknown author" },
+  "johannes-kepler": {
+    file: "JKepler.jpg",
+    artist: "Unknown author",
+    zoom: { left: 0.17, top: 0, width: 0.6 },
+  },
+  "max-planck": { file: "Max Planck 1933.jpg", artist: "Unknown author" },
+  "ernest-rutherford": { file: "Ernest Rutherford 1908.jpg", artist: "Unknown author" },
+  "robert-boyle": {
+    file: "Robert Boyle 0001.jpg",
+    artist: "Johann Kerseboom",
+    zoom: { left: 0.15, top: 0.05, width: 0.55 },
+  },
+  "amedeo-avogadro": { file: "Avogadro Amedeo.jpg", artist: "Unknown author" },
+  "louis-pasteur": {
+    file: "Albert Edelfelt - Louis Pasteur - 1885.jpg",
+    artist: "Albert Edelfelt",
+    zoom: { left: 0.22, top: 0.09, width: 0.45 },
+  },
+  "humphry-davy": { file: "Sir Humphry Davy, Bt by Thomas Phillips.jpg", artist: "Thomas Phillips" },
+  "gottfried-leibniz": {
+    file: "Christoph Bernhard Francke - Bildnis des Philosophen Leibniz (ca. 1695).jpg",
+    artist: "Christoph Bernhard Francke",
+  },
+  "herman-hollerith": { file: "Hollerith.jpg", artist: "Unknown author" },
+  "joseph-marie-jacquard": { file: "Joseph Marie Jacquard.jpg", artist: "Unknown author" },
+  "charles-sanders-peirce": { file: "Charles Sanders Peirce theb3558.jpg", artist: "Unknown author" },
 };
 
 const WIDTH = 768;
@@ -99,7 +135,7 @@ function fileUrls(file: string) {
   };
 }
 
-/** `large`: a crop of a small part of the painting needs a bigger source. */
+/** `large`: a zoomed crop needs a bigger source. */
 async function download(file: string, large: boolean): Promise<Buffer> {
   const { thumbs, original } = fileUrls(file);
   // Small files have no large thumbnails; the original is the last resort.
@@ -121,20 +157,25 @@ async function main() {
   );
 
   let failures = 0;
-  for (const [id, { file, artist, region }] of targets) {
+  for (const [id, { file, artist, zoom }] of targets) {
     process.stdout.write(`… ${id} `);
     try {
       const credit: PortraitCredit = { file, artist, license: "Public domain", source: fileUrls(file).page };
-      const source = await download(file, Boolean(region));
+      const source = await download(file, Boolean(zoom));
       let image = sharp(source).flatten({ background: "#1a1a1a" }); // PNGs with transparency
-      if (region) {
+      if (zoom) {
         const { width = 0, height = 0 } = await sharp(source).metadata();
-        const w = Math.round(width * region.width);
+        // The default card crop: as large as fits, centred horizontally, from the top.
+        const cardW = Math.min(width, (height * WIDTH) / HEIGHT);
+        const cardH = (cardW * HEIGHT) / WIDTH;
+        const cardLeft = (width - cardW) / 2;
+        const w = Math.round(cardW * zoom.width);
+        const h = Math.round((w * HEIGHT) / WIDTH);
         image = image.extract({
-          left: Math.round(width * region.left),
-          top: Math.round(height * region.top),
+          left: Math.min(width - w, Math.round(cardLeft + cardW * zoom.left)),
+          top: Math.min(height - h, Math.round(cardH * zoom.top)),
           width: w,
-          height: Math.round((w * HEIGHT) / WIDTH),
+          height: h,
         });
       }
       const jpg = await image

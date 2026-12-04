@@ -11,6 +11,12 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg"
   },
+  "amedeo-avogadro": {
+    "file": "Avogadro Amedeo.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Avogadro_Amedeo.jpg"
+  },
   "antoine-lavoisier": {
     "file": "David - Portrait of Monsieur Lavoisier and His Wife.jpg",
     "artist": "Jacques-Louis David",
@@ -22,6 +28,12 @@
     "artist": "Domenico Fetti",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg"
+  },
+  "blaise-pascal": {
+    "file": "Blaise Pascal Versailles.JPG",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles.JPG"
   },
   "carl-friedrich-gauss": {
     "file": "Carl Friedrich Gauss 1840 by Jensen.jpg",
@@ -35,11 +47,35 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Charles_Babbage_-_1860.jpg"
   },
+  "charles-sanders-peirce": {
+    "file": "Charles Sanders Peirce theb3558.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Sanders_Peirce_theb3558.jpg"
+  },
   "dmitri-mendeleev": {
     "file": "DIMendeleevCab.jpg",
     "artist": "Unknown author",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:DIMendeleevCab.jpg"
+  },
+  "emmy-noether": {
+    "file": "Noether.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Noether.jpg"
+  },
+  "ernest-rutherford": {
+    "file": "Ernest Rutherford 1908.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ernest_Rutherford_1908.jpg"
+  },
+  "euclid": {
+    "file": "Euklid2.jpg",
+    "artist": "Justus van Gent",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Euklid2.jpg"
   },
   "galileo-galilei": {
     "file": "Justus Sustermans - Portrait of Galileo Galilei, 1636.jpg",
@@ -53,6 +89,24 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:George_Boole_color.jpg"
   },
+  "gottfried-leibniz": {
+    "file": "Christoph Bernhard Francke - Bildnis des Philosophen Leibniz (ca. 1695).jpg",
+    "artist": "Christoph Bernhard Francke",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg"
+  },
+  "herman-hollerith": {
+    "file": "Hollerith.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hollerith.jpg"
+  },
+  "humphry-davy": {
+    "file": "Sir Humphry Davy, Bt by Thomas Phillips.jpg",
+    "artist": "Thomas Phillips",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sir_Humphry_Davy%2C_Bt_by_Thomas_Phillips.jpg"
+  },
   "hypatia": {
     "file": "Hypatia portrait.png",
     "artist": "Jules Maurice Gaspard",
@@ -65,11 +119,29 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg"
   },
+  "james-clerk-maxwell": {
+    "file": "James-clerk-maxwell3.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:James-clerk-maxwell3.jpg"
+  },
+  "johannes-kepler": {
+    "file": "JKepler.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:JKepler.jpg"
+  },
   "john-dalton": {
     "file": "John Dalton by Charles Turner.jpg",
     "artist": "Charles Turner, after James Lonsdale",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:John_Dalton_by_Charles_Turner.jpg"
+  },
+  "joseph-marie-jacquard": {
+    "file": "Joseph Marie Jacquard.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Marie_Jacquard.jpg"
   },
   "leonhard-euler": {
     "file": "Leonhard Euler.jpg",
@@ -77,11 +149,23 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpg"
   },
+  "louis-pasteur": {
+    "file": "Albert Edelfelt - Louis Pasteur - 1885.jpg",
+    "artist": "Albert Edelfelt",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Albert_Edelfelt_-_Louis_Pasteur_-_1885.jpg"
+  },
   "marie-curie": {
     "file": "Marie Curie c. 1920s.jpg",
     "artist": "Henri Manuel",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg"
+  },
+  "max-planck": {
+    "file": "Max Planck 1933.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Max_Planck_1933.jpg"
   },
   "michael-faraday": {
     "file": "M Faraday Th Phillips oil 1842.jpg",
@@ -94,6 +178,24 @@
     "artist": "Napoleon Sarony",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg"
+  },
+  "pierre-de-fermat": {
+    "file": "Pierre de Fermat.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pierre_de_Fermat.jpg"
+  },
+  "rene-descartes": {
+    "file": "Frans Hals - Portret van René Descartes.jpg",
+    "artist": "After Frans Hals",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg"
+  },
+  "robert-boyle": {
+    "file": "Robert Boyle 0001.jpg",
+    "artist": "Johann Kerseboom",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Boyle_0001.jpg"
   },
   "srinivasa-ramanujan": {
     "file": "Srinivasa Ramanujan - OPC - 1.jpg",

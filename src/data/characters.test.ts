@@ -83,7 +83,8 @@ describe("seed characters (spec §6 rules)", () => {
       expect(c.traits.length, c.id).toBeGreaterThanOrEqual(3);
       expect(c.exampleDialogues.length, c.id).toBeGreaterThanOrEqual(2);
       expect(c.firstMessage.length, c.id).toBeGreaterThan(0);
-      expect(avatarLooks[c.id], c.id).toBeDefined();
+      // A look is only needed for AI generation; a real portrait replaces it.
+      expect(avatarLooks[c.id] ?? (credits as Record<string, unknown>)[c.id], c.id).toBeDefined();
     }
   });
 });

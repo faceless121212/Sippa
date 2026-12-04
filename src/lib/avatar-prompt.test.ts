@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { avatarLooks } from "@/data/avatar-looks";
 import { seedCharacters } from "@/data/characters";
+import realPortraits from "@/data/portrait-credits.json";
 import { buildAvatarPrompt, UnsafeAvatarPromptError } from "./avatar-prompt";
 
 describe("buildAvatarPrompt", () => {
-  it("every character has a look and a safe prompt stating adulthood", () => {
-    for (const c of seedCharacters) {
+  it("every character that may get an AI portrait has a look and a safe prompt stating adulthood", () => {
+    // Tutors with a real public-domain portrait are never sent to image generation.
+    for (const c of seedCharacters.filter((c) => !(c.id in realPortraits))) {
       const look = avatarLooks[c.id];
       expect(look, c.id).toBeDefined();
       const prompt = buildAvatarPrompt({ name: c.name, age: c.age, category: c.category, look });
