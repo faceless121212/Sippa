@@ -17,7 +17,8 @@ const char = (id: string, extra: Record<string, unknown> = {}) => ({
   id,
   name: id,
   avatar_url: null,
-  category: "friend",
+  category: "famous",
+  tags: ["Physics", "Scientists"],
   status: "approved",
   visibility: "public",
   creator_id: null,
@@ -28,7 +29,8 @@ const char = (id: string, extra: Record<string, unknown> = {}) => ({
 function seed({ chats = 3, rated = 0, liked = 0 } = {}) {
   for (const k of Object.keys(tables)) delete tables[k];
   const pip = char("pip");
-  const mara = char("mara", { category: "lover" });
+  // Retired since the STEM pivot.
+  const mara = char("mara", { category: "lover", tags: ["Sweet"] });
   const secret = char("secret", { visibility: "private", creator_id: "u1" });
   const fresh = char("fresh", { creator_id: "u2", created_at: ago(30) });
   Object.assign(tables, {
@@ -77,7 +79,7 @@ describe("social proof shows only real, meaningful numbers", () => {
     expect(rating).toEqual({ percent: 90, total: socialProof.minRatingsForScore });
   });
 
-  it("activity is anonymous and never shows private or (for non-adults) 18+ characters", async () => {
+  it("activity is anonymous and never shows private or retired (pre-pivot) characters", async () => {
     seed({ chats: 9 });
     const { activity } = await loadSocialProof(false, NOW);
     const ids = activity.map((a) => a.character.id);
@@ -87,9 +89,10 @@ describe("social proof shows only real, meaningful numbers", () => {
     expect(activity.find((a) => a.kind === "created")?.character.id).toBe("fresh");
   });
 
-  it("adults also see Lover activity", async () => {
+  it("retired Lover characters stay hidden from adults too", async () => {
     const { activity } = await loadSocialProof(true, NOW);
-    expect(activity.map((a) => a.character.id)).toContain("mara");
+    expect(activity.map((a) => a.character.id)).not.toContain("mara");
+    expect(activity.map((a) => a.character.id)).toContain("pip");
   });
 
   it("only the last 24 hours, newest first, at most 6 items", async () => {

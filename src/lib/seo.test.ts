@@ -3,7 +3,8 @@ import { seedCharacters } from "@/data/characters";
 import { characterTitle, isIndexableCharacter, isIndexableExplore, jsonLd, metaDescription } from "./seo";
 
 const base = {
-  category: "friend" as const,
+  category: "famous" as const,
+  tags: ["Physics", "Scientists"],
   visibility: "public" as const,
   status: "approved" as const,
   creatorId: null,
@@ -15,8 +16,10 @@ describe("which character pages search engines index", () => {
     expect(isIndexableCharacter(base)).toBe(true);
   });
 
-  it("never indexes 18+ Lover characters", () => {
+  it("only indexes STEM tutors — never retired Lover or Friend characters", () => {
     expect(isIndexableCharacter({ ...base, category: "lover" })).toBe(false);
+    expect(isIndexableCharacter({ ...base, category: "friend" })).toBe(false);
+    expect(isIndexableCharacter({ ...base, tags: ["Writers", "Historical Figures"] })).toBe(false);
   });
 
   it("skips private, unlisted, pending and hidden characters", () => {
@@ -31,11 +34,12 @@ describe("which character pages search engines index", () => {
     expect(isIndexableCharacter({ ...base, creatorId: "u1", description: "x ".repeat(80) })).toBe(true);
   });
 
-  it("indexes every non-Lover seed character", () => {
-    const indexed = seedCharacters.filter((c) =>
-      isIndexableCharacter({ ...c, visibility: "public", status: "approved", creatorId: null }),
-    );
-    expect(indexed.length).toBe(seedCharacters.filter((c) => c.category !== "lover").length);
+  it("indexes every seed tutor", () => {
+    for (const c of seedCharacters)
+      expect(
+        isIndexableCharacter({ ...c, visibility: "public", status: "approved", creatorId: null }),
+        c.id,
+      ).toBe(true);
   });
 });
 
@@ -56,6 +60,9 @@ describe("explore URLs", () => {
 
 describe("titles and descriptions", () => {
   it("names the character and what kind of AI it is", () => {
+    expect(characterTitle("Marie Curie", "famous", "Chemistry")).toBe(
+      "Learn Chemistry with Marie Curie — AI tutor",
+    );
     expect(characterTitle("Marie Curie", "famous")).toBe("Chat with Marie Curie — AI character");
     expect(characterTitle("Pip", "friend")).toBe("Chat with Pip — AI friend");
   });

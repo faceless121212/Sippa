@@ -1,4 +1,5 @@
 import { categories, genreTags, type CategoryId } from "@/config/categories";
+import { subjectTags } from "@/config/subjects";
 import type { Gender } from "@/data/characters";
 
 export type ExploreParams = {
@@ -12,7 +13,7 @@ export type ExploreParams = {
 };
 
 const CATEGORY_IDS = categories.map((c) => c.id) as string[];
-const ALL_TAGS = new Set([...categories.flatMap((c) => c.subTags), ...genreTags]);
+const ALL_TAGS = new Set([...subjectTags, ...categories.flatMap((c) => c.subTags), ...genreTags]);
 const GENDERS = ["male", "female", "nonbinary"];
 const SORTS = ["popular", "trending", "new"];
 

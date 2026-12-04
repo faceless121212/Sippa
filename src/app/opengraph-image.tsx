@@ -24,7 +24,7 @@ export default function OpengraphImage() {
       </div>
       <div style={{ marginTop: 32, fontSize: 56, color: "#C3FF00" }}>{siteConfig.tagline}</div>
       <div style={{ marginTop: 24, fontSize: 32, color: "#B3B3B3" }}>
-        Lovers · Friends · Famous minds — chat or create your own AI character.
+        Math · Physics · Chemistry · CS — with Newton, Curie, Euler and Turing.
       </div>
     </div>,
     size,

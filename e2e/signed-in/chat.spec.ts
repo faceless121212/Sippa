@@ -42,7 +42,7 @@ test("gift menu lists the three gifts", async ({ page }) => {
 });
 
 test("character page: bond meter, scenes and like", async ({ page }) => {
-  await page.goto("/app/c/pip-marlow");
+  await page.goto("/app/c/isaac-newton");
   await expect(page.getByRole("heading", { name: "Start a scene" })).toBeVisible();
   const locked = page.getByRole("button", { name: /Bond Lv/ });
   if ((await locked.count()) > 0) await expect(locked.first()).toBeDisabled();
@@ -58,7 +58,7 @@ test("character page: bond meter, scenes and like", async ({ page }) => {
 });
 
 test("a free scene opens a chat with an opener", async ({ page }) => {
-  await page.goto("/app/c/pip-marlow");
+  await page.goto("/app/c/isaac-newton");
   const scene = page
     .locator("form button:not([disabled])")
     .filter({ hasText: /\w/ })

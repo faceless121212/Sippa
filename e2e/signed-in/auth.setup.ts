@@ -25,6 +25,6 @@ setup("sign in the test account", async ({ page }) => {
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/app$/, { timeout: 20_000 });
-  await expect(page.getByRole("heading", { name: "Brew someone new." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What are we learning today?" })).toBeVisible();
   await page.context().storageState({ path: STATE });
 });

@@ -1,11 +1,10 @@
 import { Reveal } from "@/components/Reveal";
-import { CreatorShowcase } from "@/components/landing/CreatorShowcase";
 import { Faq } from "@/components/landing/Faq";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
 import { HotThisWeek } from "@/components/landing/HotThisWeek";
-import { PickYourVibe } from "@/components/landing/PickYourVibe";
+import { PickASubject } from "@/components/landing/PickASubject";
 import { Pricing } from "@/components/landing/Pricing";
 import { SignupCta } from "@/components/landing/SignupCta";
 import { WhySippa } from "@/components/landing/WhySippa";
@@ -41,7 +40,7 @@ const jsonLd = [
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
-    applicationCategory: "EntertainmentApplication",
+    applicationCategory: "EducationalApplication",
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@id": `${siteConfig.url}/#organization` },
@@ -70,10 +69,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Reveal>
-          <PickYourVibe />
-        </Reveal>
-        <Reveal>
-          <CreatorShowcase />
+          <PickASubject />
         </Reveal>
         <Reveal>
           <WhySippa />

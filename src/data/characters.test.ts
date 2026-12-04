@@ -1,16 +1,24 @@
 import { describe, expect, it } from "vitest";
-import manifest from "./avatar-manifest.json";
 import { avatarLooks } from "./avatar-looks";
+import { isStemCharacter, subjects, subjectsOf } from "@/config/subjects";
 import { seedCharacters } from "./characters";
 
 const THIS_YEAR = new Date().getFullYear();
 
 describe("seed characters (spec §6 rules)", () => {
-  it("has at least 8 characters per category with unique ids", () => {
-    for (const cat of ["lover", "friend", "famous"]) {
-      expect(seedCharacters.filter((c) => c.category === cat).length, cat).toBeGreaterThanOrEqual(8);
+  it("every seed character is a STEM tutor, with at least 4 per subject and unique ids", () => {
+    for (const c of seedCharacters) {
+      expect(isStemCharacter(c), c.id).toBe(true);
+      expect(subjectsOf(c.tags).length, c.id).toBeGreaterThanOrEqual(1);
+    }
+    for (const s of subjects) {
+      expect(seedCharacters.filter((c) => c.tags.includes(s.tag)).length, s.id).toBeGreaterThanOrEqual(4);
     }
     expect(new Set(seedCharacters.map((c) => c.id)).size).toBe(seedCharacters.length);
+  });
+
+  it("every tutor is a real historical scientist (no fictional archetypes, no living people)", () => {
+    for (const c of seedCharacters) expect(c.famousType, c.id).toBe("historical");
   });
 
   it("every Lover character is a stated adult aged 21+", () => {
@@ -52,14 +60,15 @@ describe("seed characters (spec §6 rules)", () => {
     }
   });
 
-  it("has a complete sheet, a look and a generated portrait", () => {
+  // Portraits come from `npm run avatars` (needs FAL_KEY); until then the app shows an initial
+  // tile, so a missing portrait isn't a test failure — but a missing look would be.
+  it("has a complete sheet and a portrait description", () => {
     for (const c of seedCharacters) {
       expect(c.hook.length, c.id).toBeLessThanOrEqual(90);
       expect(c.traits.length, c.id).toBeGreaterThanOrEqual(3);
       expect(c.exampleDialogues.length, c.id).toBeGreaterThanOrEqual(2);
       expect(c.firstMessage.length, c.id).toBeGreaterThan(0);
       expect(avatarLooks[c.id], c.id).toBeDefined();
-      expect(manifest, c.id).toContain(c.id);
     }
   });
 });

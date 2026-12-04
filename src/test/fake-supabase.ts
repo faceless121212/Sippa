@@ -99,6 +99,11 @@ export function createFakeSupabase(tables: Record<string, Row[]>, latencyMs = 20
       },
       neq: (k: string, v: unknown) => (filters.push((r) => r[k] !== v), q),
       in: (k: string, vs: unknown[]) => (filters.push((r) => vs.includes(r[k])), q),
+      // Array column shares at least one value (Postgres &&).
+      overlaps: (k: string, vs: unknown[]) => (
+        filters.push((r) => ((r[k] as unknown[] | undefined) ?? []).some((x) => vs.includes(x))),
+        q
+      ),
       is: (k: string, v: unknown) => (filters.push((r) => (r[k] ?? null) === v), q),
       not: (k: string, _op: "is", v: unknown) => (filters.push((r) => (r[k] ?? null) !== v), q),
       gte: (k: string, v: string | number) => (filters.push((r) => (r[k] as string | number) >= v), q),

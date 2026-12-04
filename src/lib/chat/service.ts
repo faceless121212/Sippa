@@ -74,7 +74,7 @@ export async function loadChatContext(chatId: string): Promise<ChatContext> {
   const { data: c } = await admin
     .from("characters")
     .select(
-      "id,name,age,category,famous_type,hook,description,personality,speaking_style,backstory,first_message,example_dialogues,status,visibility,creator_id",
+      "id,name,age,category,tags,famous_type,hook,description,personality,speaking_style,backstory,first_message,example_dialogues,status,visibility,creator_id",
     )
     .eq("id", chat.character_id)
     .maybeSingle();
@@ -93,6 +93,7 @@ export async function loadChatContext(chatId: string): Promise<ChatContext> {
       name: c.name,
       age: c.age,
       category: c.category as CategoryId,
+      tags: (c.tags as string[] | null) ?? [],
       famousType: c.famous_type,
       hook: c.hook,
       description: c.description,

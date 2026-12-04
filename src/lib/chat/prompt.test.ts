@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildMessages, buildSystem, MEMORY_HONESTY, SAFETY_RULES, type PromptCharacter } from "./prompt";
+import {
+  buildMessages,
+  buildSystem,
+  characterSheet,
+  MEMORY_HONESTY,
+  SAFETY_RULES,
+  type PromptCharacter,
+} from "./prompt";
 
 const character: PromptCharacter = {
   name: "Ren Kaito",
@@ -75,6 +82,31 @@ describe("buildSystem", () => {
     expect(text).toContain("The user likes to be called: Maya");
     expect(text).toContain("User has a cat named Luna.");
     expect(text).toContain("2026-10-15");
+  });
+});
+
+describe("STEM tutors", () => {
+  const newton: PromptCharacter = {
+    ...character,
+    name: "Isaac Newton",
+    age: null,
+    category: "famous",
+    famousType: "historical",
+    tags: ["Physics", "Mathematics", "Scientists"],
+  };
+
+  it("get teaching rules naming their subjects, with accuracy first and LaTeX math", () => {
+    const sheet = characterSheet(newton);
+    expect(sheet).toContain("You are a tutor for Physics and Math on Sippa");
+    expect(sheet).toMatch(/Correctness first/);
+    expect(sheet).toMatch(/Guide by default/);
+    expect(sheet).toMatch(/\$\.\.\.\$/);
+  });
+
+  it("non-tutors (and characters without subject tags) don't", () => {
+    expect(characterSheet(character)).not.toMatch(/You are a tutor/);
+    expect(characterSheet({ ...newton, tags: ["Writers"] })).not.toMatch(/You are a tutor/);
+    expect(characterSheet({ ...newton, tags: undefined })).not.toMatch(/You are a tutor/);
   });
 });
 

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isStemCharacter, subjectTags } from "@/config/subjects";
 import { z } from "zod";
 import { NUDGE_COLUMNS, NUDGE_MIN_GAP_MS, NUDGES_PER_DAY, writeNudge } from "@/lib/nudges";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -74,6 +75,8 @@ export async function POST(request: Request) {
       .select("id")
       .eq("status", "approved")
       .eq("visibility", "public")
+      .eq("category", "famous")
+      .overlaps("tags", subjectTags)
       .order("message_count", { ascending: false })
       .limit(12);
     pool = (popular ?? []).map((c) => c.id).filter((id) => id !== excludeCharacter);
@@ -86,17 +89,16 @@ export async function POST(request: Request) {
 type Admin = ReturnType<typeof createAdminClient>;
 
 /**
- * The first writer of a visit: a woman from the Lover category — one the user
- * already chats with if possible, otherwise one of the most popular. Official,
- * public characters only. (The route has already checked the user is an adult.)
+ * The first writer of a visit: a STEM tutor — one the user already studies with if
+ * possible, otherwise one of the most popular. Official, public characters only.
  */
 async function pickFirstWriter(admin: Admin, userId: string, exclude: string | null) {
-  const [{ data: girls }, { data: chats }] = await Promise.all([
+  const [{ data: tutors }, { data: chats }] = await Promise.all([
     admin
       .from("characters")
       .select("id")
-      .eq("category", "lover")
-      .eq("gender", "female")
+      .eq("category", "famous")
+      .overlaps("tags", subjectTags)
       .eq("status", "approved")
       .eq("visibility", "public")
       .is("creator_id", null)
@@ -109,7 +111,7 @@ async function pickFirstWriter(admin: Admin, userId: string, exclude: string | n
       .order("updated_at", { ascending: false })
       .limit(20),
   ]);
-  const ids = (girls ?? []).map((g) => g.id).filter((id) => id !== exclude);
+  const ids = (tutors ?? []).map((g) => g.id).filter((id) => id !== exclude);
   if (!ids.length) return null;
   const known = (chats ?? []).map((c) => c.character_id).filter((id) => ids.includes(id));
   const from = known.length ? known : ids.slice(0, 8);
@@ -122,7 +124,13 @@ async function deliver(admin: Admin, userId: string, characterId: string, displa
     .select(NUDGE_COLUMNS)
     .eq("id", characterId)
     .maybeSingle();
-  if (!c || c.status === "hidden" || (c.visibility === "private" && c.creator_id !== userId)) {
+  // Only STEM tutors write first since the pivot — never a pre-pivot character from an old chat.
+  if (
+    !c ||
+    c.status === "hidden" ||
+    (c.visibility === "private" && c.creator_id !== userId) ||
+    !isStemCharacter(c)
+  ) {
     return new NextResponse(null, { status: 204 });
   }
 

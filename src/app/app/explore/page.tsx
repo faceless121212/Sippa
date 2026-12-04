@@ -3,8 +3,8 @@ import { showUsageStats } from "@/config/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CharacterGrid } from "@/components/app/CharacterGrid";
-import { buttonClass } from "@/components/ui/button";
-import { categories, categoryStyles, genreTags } from "@/config/categories";
+import { subjectByTag, subjects } from "@/config/subjects";
+import { tutorsBySubject } from "@/data/landing";
 import { getViewer, viewerIsAdult } from "@/lib/auth";
 import { listCharacters, PAGE_SIZE } from "@/lib/characters";
 import { exploreHref, parseExploreParams, type ExploreParams } from "@/lib/explore-params";
@@ -13,49 +13,42 @@ import { cn } from "@/lib/utils";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-const EXPLORE_COPY: Record<"all" | "friend" | "famous" | "lover", { title: string; description: string }> = {
-  all: {
-    title: "Explore AI characters",
-    description:
-      "Browse AI characters to chat with: warm AI friends, study buddies and history's greatest minds — or brew your own.",
-  },
-  friend: {
-    title: "AI friends to chat with",
-    description:
-      "Study buddies, gaming partners and night-owl listeners — AI friends who remember what's going on in your life.",
-  },
-  famous: {
-    title: "Talk to historical figures with AI",
-    description:
-      "Ask Marie Curie about radium or Marcus Aurelius about a bad day — history's greatest minds, in their own voice.",
-  },
-  lover: {
-    title: "AI romance (18+)",
-    description: "Slow burns and sweet flirting with AI characters. Adults only.",
-  },
+const ALL_COPY = {
+  title: "AI tutors for Math, Physics, Chemistry and CS",
+  description:
+    "Learn STEM from AI portrayals of history's great scientists — Newton, Curie, Euler, Turing and more. Step-by-step help that remembers you.",
 };
 
-export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
-  const params = parseExploreParams(await searchParams);
-  const copy = EXPLORE_COPY[params.category ?? "all"];
-  const title = params.tag ? `${params.tag} — ${copy.title}` : copy.title;
-  // Filtered, searched and sorted variants point at their clean list and stay out of the index.
-  const canonical = exploreHref({ category: params.category, tag: params.tag });
+/** Search copy per subject: "Learn Physics with AI — Newton, Galileo, Faraday…". */
+function subjectCopy(tag: string | undefined) {
+  const subject = tag ? subjectByTag(tag) : undefined;
+  if (!subject) return ALL_COPY;
+  const names = tutorsBySubject(subject.id)
+    .map((c) => c.name)
+    .slice(0, 3)
+    .join(", ");
   return {
-    title,
-    description: copy.description,
-    alternates: { canonical },
-    robots: isIndexableExplore(params) ? { index: true, follow: true } : { index: false, follow: true },
-    ...socialMeta(`${title} · Sippa`, copy.description, canonical),
+    title: `Learn ${subject.label} with an AI tutor`,
+    description: `${subject.blurb} Study ${subject.topics.slice(0, 3).join(", ").toLowerCase()} and more with ${names} — step by step, at your pace.`,
   };
 }
 
-const GENDERS = [
-  { id: undefined, label: "Any" },
-  { id: "female", label: "Female" },
-  { id: "male", label: "Male" },
-  { id: "nonbinary", label: "Non-binary" },
-] as const;
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const params = parseExploreParams(await searchParams);
+  const copy = subjectCopy(params.tag);
+  // Filtered, searched and sorted variants point at their clean list and stay out of the index.
+  const canonical = exploreHref({ tag: params.tag && subjectByTag(params.tag) ? params.tag : undefined });
+  return {
+    title: copy.title,
+    description: copy.description,
+    alternates: { canonical },
+    robots:
+      isIndexableExplore(params) && !params.category && (!params.tag || subjectByTag(params.tag))
+        ? { index: true, follow: true }
+        : { index: false, follow: true },
+    ...socialMeta(`${copy.title} · Sippa`, copy.description, canonical),
+  };
+}
 
 const SORTS = showUsageStats
   ? ([
@@ -72,11 +65,9 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
   const params = parseExploreParams(await searchParams);
   const viewer = await getViewer();
   const adult = viewerIsAdult(viewer);
-  const loverLocked = params.category === "lover" && !adult;
 
-  const items = loverLocked ? [] : await listCharacters({ ...params, offset: 0, limit: PAGE_SIZE }, adult);
-  const visibleCategories = categories.filter((c) => adult || !c.adultsOnly);
-  const tags = params.category ? categories.find((c) => c.id === params.category)!.subTags : genreTags;
+  const items = await listCharacters({ ...params, offset: 0, limit: PAGE_SIZE }, adult);
+  const activeSubject = params.tag ? subjectByTag(params.tag) : undefined;
   const query = exploreHref(params).split("?")[1] ?? "";
 
   return (
@@ -87,7 +78,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
       <form action="/app/explore" role="search" className="relative mt-5">
         {params.category && <input type="hidden" name="category" value={params.category} />}
         <label htmlFor="explore-q" className="sr-only">
-          Search characters
+          Search tutors
         </label>
         <Search
           className="text-muted pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2"
@@ -99,20 +90,30 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
           type="search"
           defaultValue={params.q}
           maxLength={60}
-          placeholder="Search names, vibes, tags…"
+          placeholder="Search scientists or subjects…"
           className="border-border bg-surface focus:border-text h-11 w-full rounded-lg border pr-4 pl-10 text-sm focus:outline-none"
         />
       </form>
 
-      {/* category tabs */}
-      <nav aria-label="Categories" className="no-scrollbar -mx-4 mt-5 overflow-x-auto px-4">
+      {/* subjects */}
+      <nav aria-label="Subjects" className="no-scrollbar -mx-4 mt-5 overflow-x-auto px-4">
         <ul className="flex gap-2">
           <FilterLink
-            href={exploreHref(params, { category: undefined, tag: undefined })}
-            active={!params.category}
+            href={exploreHref(params, { category: undefined, tag: undefined, badge: undefined })}
+            active={!params.tag && !params.badge}
           >
             All
           </FilterLink>
+          {subjects.map((s) => (
+            <FilterLink
+              key={s.id}
+              href={exploreHref(params, { category: undefined, tag: s.tag })}
+              active={params.tag === s.tag}
+            >
+              <span aria-hidden="true">{s.emoji}</span>
+              {s.label}
+            </FilterLink>
+          ))}
           <FilterLink
             href={exploreHref(params, { badge: params.badge === "pick" ? undefined : "pick" })}
             active={params.badge === "pick"}
@@ -127,50 +128,15 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             New
           </FilterLink>
-          {visibleCategories.map((c) => (
-            <FilterLink
-              key={c.id}
-              href={exploreHref(params, { category: c.id, tag: undefined })}
-              active={params.category === c.id}
-            >
-              <span className={cn("h-2 w-2 rounded-full", categoryStyles[c.id].fill)} aria-hidden="true" />
-              {c.label}
-              {c.adultsOnly && <span className="text-muted text-[10px]">18+</span>}
-            </FilterLink>
-          ))}
         </ul>
       </nav>
+      {activeSubject && (
+        <p className="mt-3 text-sm font-semibold">
+          {activeSubject.blurb} <span className="text-muted">{activeSubject.topics.join(" · ")}</span>
+        </p>
+      )}
 
-      {/* tags */}
-      <nav aria-label="Tags" className="no-scrollbar -mx-4 mt-3 overflow-x-auto px-4">
-        <ul className="flex gap-1.5">
-          {tags.map((t) => (
-            <li key={t} className="shrink-0">
-              <Link
-                href={exploreHref(params, { tag: params.tag === t ? undefined : t })}
-                aria-current={params.tag === t ? "true" : undefined}
-                className={cn(
-                  "block rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
-                  params.tag === t
-                    ? "border-text bg-text text-bg"
-                    : "border-border text-muted hover:text-text hover:bg-surface",
-                )}
-              >
-                {t}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {/* gender + sort */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <Segmented
-          label="Gender"
-          options={GENDERS}
-          current={params.gender}
-          build={(id) => exploreHref(params, { gender: id })}
-        />
+      <div className="mt-4 flex justify-end">
         <Segmented
           label="Sort"
           options={SORTS}
@@ -180,28 +146,20 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
       </div>
 
       <div className="mt-6">
-        {loverLocked ? (
-          <div className="border-border bg-surface mx-auto max-w-md rounded-xl border p-8 text-center">
-            <p className="text-lg font-bold">Lover is 18+</p>
-            <p className="text-muted mt-2 text-sm">
-              {viewer
-                ? "Confirm your age to see romance characters."
-                : "Log in and confirm your age to see romance characters."}
-            </p>
-            <Link
-              href={`/login?next=${encodeURIComponent("/app/explore?category=lover")}`}
-              className={buttonClass({ className: "mt-5" })}
-            >
-              {viewer ? "Confirm age" : "Log in"}
-            </Link>
-          </div>
-        ) : (
+        {items.length ? (
           <CharacterGrid
             key={query}
             initial={items}
             initialNextOffset={items.length === PAGE_SIZE ? PAGE_SIZE : null}
             query={query}
           />
+        ) : (
+          <p className="text-muted py-10 text-center font-semibold">
+            No tutors match that yet.{" "}
+            <Link href={exploreHref({})} className="text-text underline underline-offset-2">
+              See all tutors
+            </Link>
+          </p>
         )}
       </div>
     </div>

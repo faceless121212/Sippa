@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 
 test("home shows the Flowers balance, check-in and rankings", async ({ page }) => {
   await page.goto("/app");
-  await expect(page.getByRole("heading", { name: "Brew someone new." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What are we learning today?" })).toBeVisible();
   const chip = page.getByRole("link", { name: /\d+ Flowers — get more/ });
   await expect(chip).toBeVisible();
   // The chip sits inside the banner, not hidden behind it.

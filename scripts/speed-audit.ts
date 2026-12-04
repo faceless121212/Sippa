@@ -48,7 +48,7 @@ async function main() {
   // ── Signed out ──
   const publicPages: [string, string, string][] = [
     ["Landing", "/", "h1"],
-    ["Home (visitor)", "/app", "text=Brew someone new."],
+    ["Home (visitor)", "/app", "text=What are we learning today?"],
     ["Explore", "/app/explore", "main li a[href^='/app/c/']"],
     ["Moments (visitor)", "/app/moments", "h1"],
     ["Character page", "/app/c/marie-curie", "h1"],
@@ -70,7 +70,7 @@ async function main() {
     await page.waitForURL(/\/app$/, { timeout: 20_000 });
 
     const privatePages: [string, string, string][] = [
-      ["Home", "/app", "text=Brew someone new."],
+      ["Home", "/app", "text=What are we learning today?"],
       ["Moments", "/app/moments", "h1"],
       ["Chats", "/app/chats", "h1"],
       ["Profile", "/app/profile", "h1"],
@@ -84,13 +84,13 @@ async function main() {
 
     // Clicking around the sidebar (client-side navigation).
     const nav = page.getByRole("navigation", { name: "App" });
-    await load(page, "/app", "text=Brew someone new.");
+    await load(page, "/app", "text=What are we learning today?");
     for (const [link, ready] of [
       ["Explore", "h1:has-text('Explore')"],
       ["Moments", "h1:has-text('Moments')"],
       ["Chats", "h1:has-text('Chats')"],
       ["Profile", "role=switch[name='Characters can message me']"],
-      ["Home", "text=Brew someone new."],
+      ["Home", "text=What are we learning today?"],
     ] as const) {
       await time("Sidebar click", link, 1_500, async () => {
         await nav.getByRole("link", { name: link, exact: true }).click();
@@ -105,7 +105,7 @@ async function main() {
       await page.waitForURL(/\/app\/chats\/[0-9a-f-]{36}$/, { timeout: 20_000 });
       return new URL(page.url()).pathname;
     };
-    const a = await openChat("pip-marlow");
+    const a = await openChat("isaac-newton");
     const b = await openChat("marie-curie");
     const list = page.getByRole("navigation", { name: "Your chats" });
     let target = a;

@@ -8,6 +8,10 @@ import { createClient } from "./supabase/server";
 import { createClient as createPlainClient } from "@supabase/supabase-js";
 import { isIndexableCharacter } from "./seo";
 import { supabaseEnv } from "./supabase/config";
+import { subjectTags } from "@/config/subjects";
+import generatedPortraits from "@/data/avatar-manifest.json";
+
+const hasPortrait = new Set<string>(generatedPortraits);
 
 /** What cards and lists need. Matches the shape CharacterCard expects. */
 export type CharacterSummary = {
@@ -122,7 +126,8 @@ function fromSeed(c: Character): CharacterSummary {
     tags: c.tags,
     messages: c.messages,
     badges: computeBadges(c.badges, c.messages, c.trending),
-    avatarUrl: `/characters/${c.id}.jpg`,
+    // No file yet (before `npm run avatars`) → null, so the card shows the initial tile.
+    avatarUrl: hasPortrait.has(c.id) ? `/characters/${c.id}.jpg` : null,
   };
 }
 
@@ -157,7 +162,10 @@ export async function listCharacters(
     .from("characters")
     .select(SUMMARY_COLUMNS)
     .eq("status", "approved")
-    .eq("visibility", "public");
+    .eq("visibility", "public")
+    // STEM tutors only (see isStemCharacter).
+    .eq("category", "famous")
+    .overlaps("tags", subjectTags);
   if (query.category) req = req.eq("category", query.category);
   if (query.tag) req = req.contains("tags", [query.tag]);
   if (query.gender) req = req.eq("gender", query.gender);
@@ -239,20 +247,25 @@ export async function listIndexableCharacters(): Promise<{ id: string; lastModif
   });
   const { data, error } = await supabase
     .from("characters")
-    .select("id,category,visibility,status,creator_id,description,updated_at")
+    .select("id,category,tags,visibility,status,creator_id,description,updated_at")
     .eq("status", "approved")
     .eq("visibility", "public")
-    .neq("category", "lover")
+    .eq("category", "famous")
+    .overlaps("tags", subjectTags)
     .order("message_count", { ascending: false })
     .limit(5000);
   if (error) throw error;
-  type IndexRow = Pick<Row, "id" | "category" | "visibility" | "status" | "creator_id" | "description"> & {
+  type IndexRow = Pick<
+    Row,
+    "id" | "category" | "tags" | "visibility" | "status" | "creator_id" | "description"
+  > & {
     updated_at?: string | null;
   };
   return (data as IndexRow[])
     .filter((r) =>
       isIndexableCharacter({
         category: r.category,
+        tags: r.tags ?? [],
         visibility: r.visibility ?? "public",
         status: r.status ?? "approved",
         creatorId: r.creator_id ?? null,

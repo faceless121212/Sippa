@@ -19,29 +19,13 @@ const BASE_PATH = process.env.BASE_PATH ?? "/Sippa";
 const DIST = process.env.DIST ?? ".next-pages";
 const OUT = process.env.OUT ?? "out-pages";
 
-const PAGES = [
-  "/",
-  // Audience pages and their quizzes (one per ad campaign).
-  "/love",
-  "/friends",
-  "/history",
-  "/quiz/love",
-  "/quiz/friends",
-  "/quiz/history",
-  "/legal/privacy",
-  "/legal/terms",
-  "/legal/cookies",
-  "/legal/guidelines",
-];
+const PAGES = ["/", "/legal/privacy", "/legal/terms", "/legal/cookies", "/legal/guidelines"];
 const FILES = [
   "/favicon.ico",
   "/icon.svg",
   "/icon1.png",
   "/apple-icon",
   "/opengraph-image",
-  "/love/opengraph-image",
-  "/friends/opengraph-image",
-  "/history/opengraph-image",
   "/manifest.webmanifest",
   "/pwa-icon/192",
   "/pwa-icon/512",

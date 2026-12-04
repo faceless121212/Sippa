@@ -10,6 +10,7 @@ import { ReportButton } from "@/components/app/ReportButton";
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { buttonClass } from "@/components/ui/button";
 import { categories, categoryStyles } from "@/config/categories";
+import { isStemCharacter, subjectsOf } from "@/config/subjects";
 import { getViewer, viewerIsAdult } from "@/lib/auth";
 import { getCharacter, isSeedLover, listCharacters } from "@/lib/characters";
 import { exploreHref } from "@/lib/explore-params";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const c = await getCharacter(id, viewerIsAdult(await getViewer()));
   if (!c) return { title: "Character", robots: { index: false } };
-  const title = characterTitle(c.name, c.category);
+  const title = characterTitle(c.name, c.category, subjectsOf(c.tags)[0]?.label);
   const description = metaDescription(c.hook, c.description);
   const path = `/app/c/${c.id}`;
   return {
@@ -52,7 +53,15 @@ export default async function CharacterPage({ params }: Props) {
   const characterLoad = getCharacter(id, adult);
   // "More like this" needs the character's category; it loads while the like and bond do.
   const relatedLoad = characterLoad.then((c) =>
-    c ? listCharacters({ category: c.category, sort: "popular", limit: 7 }, adult).catch(() => []) : [],
+    c
+      ? listCharacters(
+          {
+            ...(subjectsOf(c.tags)[0] ? { tag: subjectsOf(c.tags)[0].tag } : { category: c.category }),
+            limit: 7,
+          },
+          adult,
+        ).catch(() => [])
+      : [],
   );
   const [character, fav, bond, related] = await Promise.all([
     characterLoad,
@@ -79,12 +88,19 @@ export default async function CharacterPage({ params }: Props) {
     if (!adult && isSeedLover(id)) return <AdultGate id={id} signedIn={Boolean(viewer)} />;
     notFound();
   }
+  // Since the STEM pivot only tutors are public; pre-pivot characters stay reachable for their creator.
+  if (!isStemCharacter(character) && character.creatorId !== viewer?.user.id) notFound();
 
   const favorited = Boolean(fav.data);
   const bondXp = (bond.data as { xp: number } | null)?.xp ?? 0;
   const level = bondLevel(bondXp, character.category).level;
   const scenes = SCENES[character.category];
   const category = categories.find((c) => c.id === character.category)!;
+  const subject = subjectsOf(character.tags)[0];
+  // Where the subject label and "More …" link point: the tutor's main subject, or its category.
+  const shelf = subject
+    ? { label: subject.label, emoji: subject.emoji, href: exploreHref({ tag: subject.tag }) }
+    : { label: category.label, emoji: category.emoji, href: exploreHref({ category: character.category }) };
   const style = categoryStyles[character.category];
   const more = related.filter((c) => c.id !== character.id).slice(0, 6);
   const breadcrumbs = {
@@ -93,7 +109,7 @@ export default async function CharacterPage({ params }: Props) {
     itemListElement: [
       { name: siteConfig.name, path: "/" },
       { name: "Explore", path: exploreHref({}) },
-      { name: category.label, path: exploreHref({ category: character.category }) },
+      { name: shelf.label, path: shelf.href },
       { name: character.name, path: `/app/c/${character.id}` },
     ].map((b, i) => ({
       "@type": "ListItem",
@@ -118,7 +134,7 @@ export default async function CharacterPage({ params }: Props) {
 
         <div className="min-w-0">
           <Link
-            href={exploreHref({ category: character.category })}
+            href={shelf.href}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-bold",
               style.softBg,
@@ -126,7 +142,7 @@ export default async function CharacterPage({ params }: Props) {
             )}
           >
             <span className={cn("h-1.5 w-1.5 rounded-full", style.fill)} aria-hidden="true" />
-            {category.label}
+            {shelf.label}
             {character.famousType === "historical" && " · Historical"}
           </Link>
           <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.035em] sm:text-5xl">
@@ -281,7 +297,7 @@ export default async function CharacterPage({ params }: Props) {
       {more.length > 0 && (
         <section aria-labelledby="more-like" className="border-border mt-10 border-t pt-6">
           <h2 id="more-like" className="text-xl font-extrabold tracking-[-0.02em]">
-            More {category.label.toLowerCase()} characters
+            More {shelf.label} tutors
           </h2>
           <div className="mt-4">
             <CharacterGrid initial={more} initialNextOffset={null} query="" />

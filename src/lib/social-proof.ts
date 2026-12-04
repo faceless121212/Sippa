@@ -1,4 +1,5 @@
 import "server-only";
+import { isStemCharacter } from "@/config/subjects";
 import { unstable_cache } from "next/cache";
 import type { CategoryId } from "@/config/categories";
 import { socialProof } from "@/config/site";
@@ -25,6 +26,7 @@ type CharJoin = {
   name: string;
   avatar_url: string | null;
   category: CategoryId;
+  tags: string[] | null;
   status: string;
   visibility: string;
 } | null;
@@ -52,13 +54,13 @@ export async function loadSocialProof(adult: boolean, now = Date.now()): Promise
     count(admin.from("messages").select("id", { count: "exact", head: true }).eq("rating", 1)),
     admin
       .from("chats")
-      .select("created_at,characters(id,name,avatar_url,category,status,visibility)")
+      .select("created_at,characters(id,name,avatar_url,category,tags,status,visibility)")
       .gte("created_at", since)
       .order("created_at", { ascending: false })
       .limit(30),
     admin
       .from("characters")
-      .select("id,name,avatar_url,category,status,visibility,created_at")
+      .select("id,name,avatar_url,category,tags,status,visibility,created_at")
       .not("creator_id", "is", null)
       .gte("created_at", since)
       .order("created_at", { ascending: false })
@@ -66,7 +68,7 @@ export async function loadSocialProof(adult: boolean, now = Date.now()): Promise
   ]);
 
   const visible = (c: CharJoin): c is NonNullable<CharJoin> =>
-    Boolean(c && c.status === "approved" && c.visibility === "public" && (adult || c.category !== "lover"));
+    Boolean(c && c.status === "approved" && c.visibility === "public" && isStemCharacter(c));
   const toCharacter = (c: NonNullable<CharJoin>) => ({
     id: c.id,
     name: c.name,

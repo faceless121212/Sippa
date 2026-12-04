@@ -3,9 +3,9 @@ import Link from "next/link";
 import { signupHref } from "@/lib/signup";
 import { CharacterAvatar } from "../CharacterAvatar";
 import { buttonClass } from "../ui/button";
-import { CreatorMock } from "./CreatorMock";
+import { TutorMock } from "./TutorMock";
 
-const faces = ["mara-vellin", "ren-kaito", "ada-lovelace", "dex-okafor", "marcus-aurelius"].map((id) =>
+const faces = ["isaac-newton", "marie-curie", "leonhard-euler", "alan-turing", "ada-lovelace"].map((id) =>
   sampleCharacters.find((c) => c.id === id)!,
 );
 
@@ -26,27 +26,27 @@ export function Hero() {
             id="hero-title"
             className="text-[40px] leading-[1.02] font-extrabold tracking-[-0.035em] text-balance sm:text-6xl lg:text-[68px]"
           >
-            Chat with characters who{" "}
+            Learn STEM from the{" "}
             <span className="bg-primary text-on-primary rounded-lg box-decoration-clone px-2">
-              remember you.
+              greatest minds.
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-xl leading-relaxed font-semibold">
-            Pick one — or create your own in one sentence.
+            Math, physics, chemistry and CS — with Newton, Curie, Euler and Turing as your AI tutors.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href={signupHref("/app/create")} className={buttonClass({ size: "lg" })}>
-              Create your character
+            <Link href="#subjects" className={buttonClass({ size: "lg" })}>
+              Pick a subject
             </Link>
             <Link
               href={signupHref("/app/explore")}
               className={buttonClass({ variant: "secondary", size: "lg" })}
             >
-              Meet the characters
+              Start free
             </Link>
           </div>
           <div className="mt-8">
-            <ul className="flex -space-x-2" aria-label="Some of the characters on Sippa">
+            <ul className="flex -space-x-2" aria-label="Some of the tutors on Sippa">
               {faces.map((c) => (
                 <li key={c.id} className="ring-bg h-9 w-9 overflow-hidden rounded-full ring-2">
                   <CharacterAvatar id={c.id} name={c.name} sizes="36px" />
@@ -55,7 +55,7 @@ export function Hero() {
             </ul>
           </div>
         </div>
-        <CreatorMock />
+        <TutorMock />
       </div>
     </section>
   );

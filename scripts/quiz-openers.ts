@@ -14,7 +14,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { quizzes, VIBES, type Vibe } from "../src/config/quizzes";
 import { segmentIds, segments } from "../src/config/segments";
-import { seedCharacters } from "../src/data/characters";
+import { legacyCharacters } from "../src/data/characters";
 import { characterSheet, SAFETY_RULES } from "../src/lib/chat/prompt";
 import { CHAT_MODEL } from "../src/lib/llm";
 import { isMinorSexualContent } from "../src/lib/safety/content";
@@ -63,7 +63,7 @@ async function main() {
   const jobs = segmentIds.flatMap((segment) => {
     const scenes = quizzes[segment].steps.find((s) => s.id === "scene");
     if (!scenes || scenes.kind !== "single") return [];
-    return seedCharacters
+    return legacyCharacters
       .filter((c) => c.category === segments[segment].category)
       .filter((c) => (only.length ? only.includes(c.id) : force || !out[c.id]))
       .map((c) => ({ segment, c, scenes: scenes.options }));

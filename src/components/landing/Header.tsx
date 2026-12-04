@@ -10,8 +10,8 @@ import { ThemeToggle } from "../ThemeToggle";
 import { buttonClass } from "../ui/button";
 
 const links = [
-  { href: "#vibes", label: "Characters" },
-  { href: "#creator", label: "Create" },
+  { href: "#subjects", label: "Subjects" },
+  { href: "#hot", label: "Tutors" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -30,10 +30,7 @@ export function Header() {
           <ul className="flex items-center gap-1">
             {links.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="hover:bg-surface-2 rounded-lg px-3 py-1.5 text-sm font-bold"
-                >
+                <a href={l.href} className="hover:bg-surface-2 rounded-lg px-3 py-1.5 text-sm font-bold">
                   {l.label}
                 </a>
               </li>

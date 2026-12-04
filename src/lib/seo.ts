@@ -1,4 +1,5 @@
 import type { CategoryId } from "@/config/categories";
+import { isStemCharacter } from "@/config/subjects";
 
 /**
  * Search-engine rules shared by page metadata and the sitemap, so the two never disagree
@@ -10,6 +11,7 @@ export const MIN_INDEXABLE_DESCRIPTION = 120;
 
 type IndexCheck = {
   category: CategoryId;
+  tags: readonly string[];
   visibility: "private" | "unlisted" | "public";
   status: "draft" | "pending" | "approved" | "hidden";
   creatorId: string | null;
@@ -17,12 +19,12 @@ type IndexCheck = {
 };
 
 /**
- * Should a character page be in search results? Only public, approved characters, never the
- * 18+ Lover category (signed-out visitors and crawlers can't see those anyway), and community
+ * Should a character page be in search results? Only public, approved STEM tutors (which also
+ * keeps the retired 18+ Lover category out), and community
  * characters only once they have a real description — thin pages drag the whole site down.
  */
 export function isIndexableCharacter(c: IndexCheck): boolean {
-  if (c.category === "lover") return false;
+  if (!isStemCharacter(c)) return false;
   if (c.visibility !== "public" || c.status !== "approved") return false;
   if (c.creatorId && c.description.trim().length < MIN_INDEXABLE_DESCRIPTION) return false;
   return true;
@@ -34,8 +36,12 @@ const CATEGORY_NOUN: Record<CategoryId, string> = {
   famous: "AI character",
 };
 
-/** "Chat with Marie Curie — AI character" (the layout template adds " · Sippa"). */
-export function characterTitle(name: string, category: CategoryId): string {
+/**
+ * "Learn Physics with Isaac Newton — AI tutor" for STEM tutors; "Chat with … — AI friend" for
+ * anything else (the layout template adds " · Sippa").
+ */
+export function characterTitle(name: string, category: CategoryId, subject?: string): string {
+  if (subject) return `Learn ${subject} with ${name} — AI tutor`;
   return `Chat with ${name} — ${CATEGORY_NOUN[category]}`;
 }
 

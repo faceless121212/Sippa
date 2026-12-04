@@ -28,13 +28,14 @@ const SECTIONS = [
   },
   {
     link: "Home",
-    ready: (p: import("@playwright/test").Page) => p.getByRole("heading", { name: "Brew someone new." }),
+    ready: (p: import("@playwright/test").Page) =>
+      p.getByRole("heading", { name: "What are we learning today?" }),
   },
 ];
 
 test("every sidebar section opens within budget", async ({ page }) => {
   await page.goto("/app");
-  await expect(page.getByRole("heading", { name: "Brew someone new." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What are we learning today?" })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "App" });
   // Warm-up pass (first visit in a fresh server loads code), then the timed pass.
   for (const pass of ["warm-up", "timed"] as const) {
@@ -52,7 +53,7 @@ test("every sidebar section opens within budget", async ({ page }) => {
 });
 
 test("switching chats is fast and keeps the chat list in place", async ({ page }) => {
-  const first = await openChat(page, "pip-marlow");
+  const first = await openChat(page, "isaac-newton");
   const second = await openChat(page, "marie-curie");
   const list = page.getByRole("navigation", { name: "Your chats" });
   await expect(list).toBeVisible();
@@ -60,9 +61,9 @@ test("switching chats is fast and keeps the chat list in place", async ({ page }
   await list.evaluate((el) => el.setAttribute("data-e2e-kept", "1"));
 
   for (const [target, name] of [
-    [first, /Pip Marlow/],
+    [first, /Isaac Newton/],
     [second, /Marie Curie/],
-    [first, /Pip Marlow/],
+    [first, /Isaac Newton/],
   ] as const) {
     const path = new URL(target).pathname;
     const started = Date.now();

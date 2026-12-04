@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { listIndexableCharacters } from "@/lib/characters";
 import { exploreHref } from "@/lib/explore-params";
+import { subjects } from "@/config/subjects";
 import { legalSlugs } from "./legal/[slug]/content";
 
 // Rebuilt hourly so new public characters show up without a deploy.
@@ -25,16 +26,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: url("/"), changeFrequency: "weekly", priority: 1 },
-    ...["/friends", "/history", "/love"].map((p) => ({
-      url: url(p),
-      changeFrequency: "monthly" as const,
+    { url: url(exploreHref({})), changeFrequency: "daily", priority: 0.9 },
+    // One page per subject: "Learn Physics with an AI tutor".
+    ...subjects.map((s) => ({
+      url: url(exploreHref({ tag: s.tag })),
+      changeFrequency: "weekly" as const,
       priority: 0.9,
-    })),
-    { url: url(exploreHref({})), changeFrequency: "daily", priority: 0.8 },
-    ...(["friend", "famous"] as const).map((category) => ({
-      url: url(exploreHref({ category })),
-      changeFrequency: "daily" as const,
-      priority: 0.8,
     })),
     ...characters.map((c) => ({
       url: url(`/app/c/${c.id}`),

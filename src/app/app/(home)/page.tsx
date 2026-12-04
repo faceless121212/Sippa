@@ -1,8 +1,7 @@
 import { ChevronRight, Clock, Flame, MessageCircle, Sparkles, TrendingUp } from "@/components/icons";
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import Link from "next/link";
-import { isSegmentId, SEGMENT_COOKIE, type SegmentId } from "@/config/segments";
+import { subjects } from "@/config/subjects";
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { CharacterCard } from "@/components/CharacterCard";
 import { CheckInCard } from "@/components/engage/CheckInCard";
@@ -22,77 +21,33 @@ import { cn, formatCount } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Home" };
 
-const FOR_YOU: Record<SegmentId, Collection> = {
-  love: {
-    title: "💘 Picked for you",
-    subtitle: "Romance that remembers you.",
-    query: { category: "lover" },
-    adultsOnly: true,
-  },
-  friends: {
-    title: "🫶 Picked for you",
-    subtitle: "Friends who are always around.",
-    query: { category: "friend" },
-  },
-  history: { title: "🏛️ Picked for you", subtitle: "Great minds, on call.", query: { category: "famous" } },
-};
-
-/** People who came through /love, /friends or /history (or a quiz) see their kind of characters first. */
-const forYou = (segment: SegmentId | null): Collection[] => (segment ? [FOR_YOU[segment]] : []);
-
 type Collection = { title: string; subtitle: string; query: ExploreQuery; adultsOnly?: boolean };
 
 const COLLECTIONS: Collection[] = [
-  { title: "⭐ Staff picks", subtitle: "Our favourites this week.", query: { badge: "pick" } },
-  { title: "✨ Just added", subtitle: "Fresh from the café.", query: { badge: "new" } },
-  {
-    title: "Slow burns",
-    subtitle: "Take your time.",
-    query: { category: "lover", tag: "Slow Burn" },
-    adultsOnly: true,
-  },
-  {
-    title: "K-drama nights",
-    subtitle: "Fake dates and real feelings.",
-    query: { tag: "K-drama style" },
-    adultsOnly: true,
-  },
-  { title: "Comfort corner", subtitle: "For the 2am feelings.", query: { tag: "Comfort" } },
-  {
-    title: "Rulers & royals",
-    subtitle: "Emperors, queens and strategists.",
-    query: { tag: "Rulers & Royals" },
-  },
-  {
-    title: "Writers & composers",
-    subtitle: "Austen, Wilde, Chopin, Mozart.",
-    query: { category: "famous", tag: "Writers" },
-  },
-  { title: "Great minds", subtitle: "History, on call.", query: { category: "famous", tag: "Scientists" } },
-  {
-    title: "Get things done",
-    subtitle: "Study, train, level up.",
-    query: { category: "friend", tag: "Motivator" },
-  },
+  { title: "⭐ Staff picks", subtitle: "Our favourite tutors this week.", query: { badge: "pick" } },
+  ...subjects.map((s) => ({
+    title: `${s.emoji} ${s.label}`,
+    subtitle: s.blurb,
+    query: { tag: s.tag },
+  })),
+  { title: "✨ Just added", subtitle: "New minds on Sippa.", query: { badge: "new" } },
 ];
 
 export default async function HomePage() {
   const viewer = await getViewer();
-  const rawSegment = (await cookies()).get(SEGMENT_COOKIE)?.value;
-  const segment = isSegmentId(rawSegment) ? rawSegment : null;
   const adult = viewerIsAdult(viewer);
 
   // Everything on Home loads in one parallel round.
   const admin = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);
   const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
-  const [hot, trending, rows, checkins, moments, creators, proof] = await Promise.all([
+  const [hot, trending, rows, checkins, moments, proof] = await Promise.all([
     listCharacters({ sort: "popular", limit: 3 }, adult).then(withChatCounts),
     listCharacters({ sort: showUsageStats ? "trending" : "new", limit: 3 }, adult).then(withChatCounts),
     Promise.all(
-      [...forYou(segment), ...COLLECTIONS]
-        .filter((c) => adult || !c.adultsOnly)
-        .map((c) => listCharacters({ ...c.query, limit: 8 }, adult).then((items) => ({ ...c, items }))),
+      COLLECTIONS.filter((c) => adult || !c.adultsOnly).map((c) =>
+        listCharacters({ ...c.query, limit: 8 }, adult).then((items) => ({ ...c, items })),
+      ),
     ),
     viewer
       ? admin
@@ -102,11 +57,6 @@ export default async function HomePage() {
           .in("day", [today, yesterday])
       : Promise.resolve({ data: null }),
     getFeed(viewer ? { userId: viewer.user.id, adult } : null, 4),
-    admin
-      .from("top_creators")
-      .select("creator_id,name,characters,likes,messages")
-      .order("likes", { ascending: false })
-      .limit(5),
     getSocialProof(adult),
   ]);
   const collections = rows as (Collection & { items: CharacterSummary[] })[];
@@ -133,12 +83,22 @@ export default async function HomePage() {
           <p className="text-primary text-xs font-bold tracking-[0.08em] uppercase">
             {name ? `Welcome back, ${name}` : "Welcome to Sippa"}
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">Brew someone new.</h1>
-          <p className="mt-2 text-sm text-white/70">Describe them in one line. Chat in seconds.</p>
-          <Link href="/app/create" className={buttonClass({ className: "mt-5" })}>
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-            Create a character
-          </Link>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
+            What are we learning today?
+          </h1>
+          <p className="mt-2 text-sm text-white/70">Pick a subject. Learn it from the people who built it.</p>
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Subjects">
+            {subjects.map((s) => (
+              <li key={s.id}>
+                <Link
+                  href={exploreHref({ tag: s.tag })}
+                  className={buttonClass({ variant: s.id === "math" ? "primary" : "secondary", size: "sm" })}
+                >
+                  <span aria-hidden="true">{s.emoji}</span> {s.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
         <div aria-hidden="true" className="absolute top-0 right-0 hidden h-full w-1/2 sm:flex">
           {hot.slice(0, 3).map((c, i) => (
@@ -247,25 +207,6 @@ export default async function HomePage() {
             </ul>
           </section>
         ) : null,
-      )}
-      {(creators.data?.length ?? 0) > 0 && (
-        <section aria-labelledby="creators-title" className="border-border bg-surface rounded-2xl border p-4">
-          <h2 id="creators-title" className="font-extrabold">
-            🏆 Top creators
-          </h2>
-          <ol className="mt-3 space-y-1">
-            {creators.data!.map((c, i) => (
-              <li key={c.creator_id} className="flex items-center gap-3 rounded-lg p-2 text-sm">
-                <span className="w-4 text-center font-extrabold">{i + 1}</span>
-                <span className="min-w-0 flex-1 truncate font-semibold">{c.name}</span>
-                <span className="text-muted text-xs">
-                  {c.characters} character{c.characters === 1 ? "" : "s"} · ❤️ {c.likes}
-                  {showUsageStats && ` · ${formatCount(Number(c.messages))} msgs`}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
       )}
       <TrustStrip />
     </div>

@@ -1,9 +1,10 @@
-import type { CategoryId } from "@/config/categories";
+import type { SubjectId } from "@/config/subjects";
+import { subjectById } from "@/config/subjects";
 import { characterById, type Character } from "./characters";
 
 /**
- * Landing-page data (Phase 1). Characters come from the seed set in
- * `characters.ts`; creator-demo results below are landing-only examples.
+ * Landing-page data. Characters come from the seed roster in `characters.ts`
+ * (history's great scientists, by subject).
  */
 
 export type SampleCharacter = Pick<
@@ -13,139 +14,58 @@ export type SampleCharacter = Pick<
 
 const pick = (ids: string[]): SampleCharacter[] => ids.map((id) => characterById(id)!);
 
-/** 4 per category, shown in "Pick your vibe". */
-export const sampleCharacters: SampleCharacter[] = pick([
-  "mara-vellin",
-  "elena-voss",
-  "ren-kaito",
-  "valentina-cruz",
-  "pip-marlow",
-  "nora-quill",
-  "dex-okafor",
-  "lina-vasquez",
-  "ada-lovelace",
-  "leonardo-da-vinci",
-  "marcus-aurelius",
-  "cleopatra",
-]);
-
-export const charactersByCategory = (category: CategoryId): SampleCharacter[] =>
-  sampleCharacters.filter((c) => c.category === category);
-
-export const hotThisWeek: SampleCharacter[] = [
-  "marcus-aurelius",
-  "ren-kaito",
-  "mara-vellin",
-  "leonardo-da-vinci",
-  "dex-okafor",
-  "pip-marlow",
-].map((id) => sampleCharacters.find((c) => c.id === id)!);
-
-// ---- Creator demo (pre-made results; no real AI call on the landing page) ----
-
-export type CreatorExample = {
-  keywords: string[];
-  prompt: string;
-  character: SampleCharacter & {
-    traits: string[];
-    speakingStyle: string;
-    firstMessage: string;
-  };
+/** Tutors shown per subject on the landing page's subject picker (4 each). */
+const BY_SUBJECT: Record<SubjectId, string[]> = {
+  math: ["leonhard-euler", "srinivasa-ramanujan", "hypatia", "carl-friedrich-gauss"],
+  physics: ["isaac-newton", "galileo-galilei", "michael-faraday", "nikola-tesla"],
+  chemistry: ["marie-curie", "dmitri-mendeleev", "antoine-lavoisier", "john-dalton"],
+  cs: ["alan-turing", "ada-lovelace", "george-boole", "charles-babbage"],
 };
 
-export const creatorExamples: CreatorExample[] = [
-  {
-    keywords: ["barista", "coffee", "poet", "poetry", "grumpy", "café", "cafe"],
-    prompt: "a grumpy barista who secretly writes poetry",
-    character: {
-      id: "elio-marsh",
-      name: "Elio Marsh",
-      age: 31,
-      category: "friend",
-      hook: "Scowls at you. Leaves poems on your napkin.",
-      tags: ["Comfort", "Slice of Life"],
-      messages: 0,
-      traits: ["Grumpy", "Secretly soft", "Poetic", "Loyal"],
-      speakingStyle: "Short, dry sentences. Softens when nobody's watching.",
-      firstMessage:
-        "*slides your cup across the counter* You're late. The poem's on the lid. Don't read it here.",
-    },
-  },
-  {
-    keywords: [
-      "love",
-      "romance",
-      "date",
-      "dating",
-      "flirt",
-      "crush",
-      "boyfriend",
-      "girlfriend",
-      "kiss",
-      "charming",
-      "lighthouse",
-    ],
-    prompt: "a charming lighthouse keeper I keep running into on the pier",
-    character: {
-      id: "isla-maren",
-      name: "Isla Maren",
-      age: 28,
-      category: "lover",
-      hook: "Keeps the light on — lately, for you.",
-      tags: ["Slow Burn", "Sweet", "Mystery"],
-      messages: 0,
-      traits: ["Warm", "Teasing", "Mysterious", "Brave"],
-      speakingStyle: "Playful, a little poetic, full of sea metaphors.",
-      firstMessage:
-        "*leans on the railing, grinning* Third time this week on my pier. Should I start charging rent — or start expecting you?",
-    },
-  },
-  {
-    keywords: [
-      "history",
-      "historical",
-      "scientist",
-      "philosopher",
-      "ancient",
-      "king",
-      "queen",
-      "emperor",
-      "inventor",
-    ],
-    prompt: "a Renaissance inventor who wants to hear about modern technology",
-    character: {
-      id: "maestro-orlando",
-      name: "Maestro Orlando",
-      category: "famous",
-      famousType: "inspired",
-      hook: "Renaissance tinkerer, amazed by your phone.",
-      tags: ["Artists", "Adventure"],
-      messages: 0,
-      traits: ["Curious", "Theatrical", "Brilliant", "Easily distracted"],
-      speakingStyle: "Grand, excitable, sketches ideas mid-sentence.",
-      firstMessage:
-        "*squints at your screen* A glass tablet that holds every library in Florence? Explain. Slowly. I am taking notes.",
-    },
-  },
-];
+export const tutorsBySubject = (subject: SubjectId): SampleCharacter[] => pick(BY_SUBJECT[subject]);
 
-/** Creator-demo characters (they have portraits but aren't in the database). */
-export const demoCharacters: SampleCharacter[] = creatorExamples.map((e) => e.character);
+/** Every tutor that appears on the landing page. */
+export const sampleCharacters: SampleCharacter[] = (Object.keys(BY_SUBJECT) as SubjectId[]).flatMap(
+  tutorsBySubject,
+);
 
-export function pickCreatorExample(input: string): CreatorExample {
-  const text = input.trim().toLowerCase();
-  return (
-    creatorExamples.find((ex) => ex.prompt.toLowerCase() === text) ??
-    creatorExamples.find((ex) => ex.keywords.some((k) => text.includes(k))) ??
-    creatorExamples[0]
-  );
-}
+/** "Staff picks": one or two per subject. */
+export const hotThisWeek: SampleCharacter[] = pick([
+  "isaac-newton",
+  "marie-curie",
+  "alan-turing",
+  "leonhard-euler",
+  "ada-lovelace",
+  "srinivasa-ramanujan",
+]);
+
+/** The sample lesson in the hero: a short exchange that shows how a tutor teaches. */
+export const heroLesson = {
+  tutorId: "isaac-newton",
+  subject: subjectById("physics")!,
+  messages: [
+    { from: "user", text: "A ball is thrown up at 20 m/s. How high does it go?" },
+    {
+      from: "tutor",
+      text: "Let us reason before we calculate. At the top, what is the ball's speed?",
+    },
+    { from: "user", text: "Zero?" },
+    {
+      from: "tutor",
+      text: "Precisely. So use $v^2 = u^2 - 2gh$ with $v = 0$: $h = \\frac{u^2}{2g} = \\frac{20^2}{2 \\times 9.8} \\approx 20.4\\,\\text{m}$. Shall we try one where it's thrown at an angle?",
+    },
+  ],
+} as const;
 
 // ---- Why Sippa ----
 
 export const whySippa = [
-  { icon: "brain", title: "Remembers you", body: "Your cat, your exam, your bad day." },
-  { icon: "ban", title: "No ads mid-chat", body: "Never interrupted. Ever." },
+  { icon: "brain", title: "Remembers you", body: "Your weak spots, your exam date, what you've mastered." },
+  {
+    icon: "sparkles",
+    title: "Guides, not just answers",
+    body: "Step by step, until you can do it yourself.",
+  },
   { icon: "lock", title: "Private", body: "Never used for ads. Delete anytime." },
 ] as const;
 
@@ -153,24 +73,28 @@ export const whySippa = [
 
 export const faqs = [
   {
-    q: "Is Sippa free?",
-    a: "Yes — 30 messages a day and 3 character creations. Plus removes the limits.",
+    q: "What is Sippa?",
+    a: "A study companion for Math, Physics, Chemistry and Computer Science. You learn from AI portrayals of history's great scientists — Newton, Curie, Euler, Turing and more.",
   },
   {
-    q: "Is it safe?",
-    a: "Safety rules can't be overridden, explicit content is blocked, and everything can be reported.",
+    q: "Will it just give me the answer?",
+    a: "Only if you ask. By default your tutor guides you step by step and checks your working, so you can solve the next one yourself.",
+  },
+  {
+    q: "Are the scientists real people?",
+    a: "They are AI characters inspired by real scientists who died long ago — never living people. They teach today's science, not the science of their time.",
+  },
+  {
+    q: "Can it make mistakes?",
+    a: "Yes — like any AI. Tutors show their steps so you can follow and check them. Double-check anything important, like exam answers.",
+  },
+  {
+    q: "Is Sippa free?",
+    a: "Yes — 30 messages a day. Plus removes the limits.",
   },
   {
     q: "Who can use Sippa?",
-    a: "Adults 18+. Romantic characters are always fictional adults, 21+.",
-  },
-  {
-    q: "Are the famous characters real people?",
-    a: "No. Long-gone historical figures or fictional archetypes — never living celebrities.",
-  },
-  {
-    q: "Am I talking to a human?",
-    a: "No. Every character is an AI and will always say so.",
+    a: "Adults 18+ — university students, adult learners and anyone curious.",
   },
   {
     q: "Can I delete my data?",

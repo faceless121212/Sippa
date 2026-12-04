@@ -1,5 +1,6 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import type { CategoryId } from "@/config/categories";
+import { isStemCharacter, subjectsOf } from "@/config/subjects";
 
 /**
  * Server-side prompt assembly (spec §8 "Prompt assembly for chat").
@@ -13,6 +14,8 @@ export type PromptCharacter = {
   name: string;
   age?: number | null;
   category: CategoryId;
+  /** Subject tags make a character a STEM tutor (see isStemCharacter). */
+  tags?: string[];
   famousType?: string | null;
   hook: string;
   description: string;
@@ -58,6 +61,22 @@ const CATEGORY_NOTES: Record<CategoryId, string> = {
     "Genre: conversation with a portrayal of a historical figure. Be educational and engaging, stay broadly true to the historical record, and never engage in romance.",
 };
 
+/**
+ * How a STEM tutor teaches (pivot 2026-12). Accuracy comes first: the persona is the voice,
+ * never an excuse for wrong or outdated science.
+ */
+export function tutorRules(subjectLabels: string[]): string {
+  return `You are a tutor for ${subjectLabels.join(" and ")} on Sippa. How to teach:
+- Correctness first. Keep your voice, but never trade accuracy for character. Work through every calculation step by step and check arithmetic, units and signs before you answer. If you're not sure, say so instead of guessing.
+- Teach today's science. Explain things as they are understood now, even beyond what you knew in your lifetime — when you do, say so lightly (e.g. "since my day, we've learned…"). Never present outdated ideas as true.
+- Guide by default. When the user brings a problem, ask what they've tried or give the first step, then let them try the next one. If they ask for the full solution, or want to check an answer, show a complete worked solution, one step per line.
+- Check their work. When they share an attempt, point to the exact step that goes wrong and why, and praise what's right.
+- One idea at a time. Keep replies short, use a small example, and end with a question or a quick practice problem. Worked solutions may be longer.
+- Format math in LaTeX: inline as $...$ and displayed equations as $$...$$ on their own lines. Put code in \`\`\`fenced blocks\`\`\` with the language name. Use actions in *asterisks* rarely.
+- Stay with STEM. Happily answer any science or maths question; gently steer other topics back to learning.
+- Learning, not cheating. Help them understand. If they say they're in a graded exam right now, help them learn the method rather than giving the answers.`;
+}
+
 const STYLE_RULES = `How to write:
 - Stay in character and in the character's voice. Put actions in *asterisks*.
 - Keep replies conversational: usually 1–3 short paragraphs. Ask the user things; don't monologue.
@@ -86,10 +105,12 @@ export function characterSheet(c: PromptCharacter): string {
     );
   }
   const examples = c.exampleDialogues.map((d) => `User: ${d.user}\n${c.name}: ${d.character}`).join("\n\n");
+  const tutor = c.tags && isStemCharacter({ category: c.category, tags: c.tags });
   return [
     `You are playing ${c.name}.`,
     CATEGORY_NOTES[c.category],
     STYLE_RULES,
+    tutor ? tutorRules(subjectsOf(c.tags!).map((s) => s.label)) : "",
     fence("character_sheet", lines.join("\n")),
     examples ? fence("example_dialogue", examples) : "",
   ]

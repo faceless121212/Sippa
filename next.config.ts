@@ -19,6 +19,17 @@ const nextConfig: NextConfig = {
     // router.refresh() after API calls), so you never see stale data after doing something.
     staleTimes: { dynamic: 30 },
   },
+  // STEM pivot (2026-12): the Love / Friends / History audience pages and their quizzes are
+  // retired. Old links and ads land on the home page. (Not available in the static GitHub Pages
+  // export, which simply no longer has these pages.)
+  async redirects() {
+    if (staticLanding) return [];
+    return ["/love", "/friends", "/history", "/quiz/:segment"].map((source) => ({
+      source,
+      destination: "/",
+      permanent: true,
+    }));
+  },
   images: {
     unoptimized: staticLanding,
     remotePatterns: supabaseHost

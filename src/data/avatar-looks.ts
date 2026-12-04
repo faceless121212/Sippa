@@ -317,4 +317,75 @@ export const avatarLooks: Record<string, AvatarLook> = {
     style: "photo",
     look: "Japanese, long black hair tied back, calm eyes, dark indigo traditional kimono and hakama, katana at his side, misty mountain road with a wooden torii gate",
   },
+  // STEM tutors (pivot 2026-12). Painted, never photos.
+  "leonhard-euler": {
+    subject: "man",
+    ageText: "in his fifties",
+    look: "Leonhard Euler as in 18th-century portraits: soft cloth turban-style cap, round kind face, dark coat with white cravat, study with quill, ink and pages of formulas",
+  },
+  "carl-friedrich-gauss": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Carl Friedrich Gauss as in his famous 1840 portrait: black velvet cap, white hair, piercing blue eyes, dark coat, observatory with brass telescope",
+  },
+  "srinivasa-ramanujan": {
+    subject: "man",
+    ageText: "in his late twenties",
+    look: "Srinivasa Ramanujan as in his 1913 photograph: short dark hair, round gentle face, dark Western suit with white collar and tie, notebook filled with formulas, warm Cambridge study light",
+  },
+  hypatia: {
+    subject: "woman",
+    ageText: "in her forties",
+    look: "Hypatia of Alexandria as imagined in classical paintings: dark hair pinned up, white Greek himation draped over one shoulder, holding an astrolabe, Library of Alexandria with scrolls and columns",
+  },
+  archimedes: {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Archimedes as imagined in Renaissance paintings: grey curly beard, simple Greek chiton, drawing geometric circles in sand with a stick, sunlit Syracuse courtyard",
+  },
+  "isaac-newton": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "Isaac Newton as in Godfrey Kneller's 1689 portrait: long grey-white curly hair, sharp features, dark gown with white collar, glass prism splitting light into a rainbow",
+  },
+  "galileo-galilei": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Galileo Galilei as in Justus Sustermans' 1636 portrait: grey beard, receding hair, dark robe with white collar, holding a brass telescope, starry Venetian night sky",
+  },
+  "michael-faraday": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "Michael Faraday as in his 1840s portraits: wavy brown hair, long sideburns, kind face, dark Victorian frock coat, laboratory with copper coils and a magnet",
+  },
+  "dmitri-mendeleev": {
+    subject: "man",
+    ageText: "in his fifties",
+    look: "Dmitri Mendeleev as in his famous portraits: long flowing grey hair and long beard, intense eyes, dark coat, large handwritten periodic table on the wall",
+  },
+  "antoine-lavoisier": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "Antoine Lavoisier as in Jacques-Louis David's 1788 portrait: powdered white wig, elegant black suit with lace cuffs, laboratory with glass flasks and a brass balance",
+  },
+  "john-dalton": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "John Dalton as in his 1830s portraits: white hair, plain dark Quaker coat with white cravat, calm face, blackboard with circles representing atoms",
+  },
+  "alan-turing": {
+    subject: "man",
+    ageText: "in his late thirties",
+    look: "Alan Turing as in his 1951 photograph: short dark wavy hair parted on the side, tweed jacket, tie, faint smile, room with a 1940s valve computer and paper tape",
+  },
+  "charles-babbage": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Charles Babbage as in his 1860 photograph: receding grey hair, grey side whiskers, stern face, dark Victorian suit, polished brass gears of the Difference Engine",
+  },
+  "george-boole": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "George Boole as in his 1860s portraits: dark hair, mutton-chop sideburns, gentle earnest face, dark Victorian suit, chalkboard with logic symbols",
+  },
 };

@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { subjects } from "@/config/subjects";
+import { exploreHref } from "@/lib/explore-params";
+import { appUrl } from "@/lib/paths";
 import { siteConfig } from "@/config/site";
 import { Logo } from "../Logo";
 
@@ -18,22 +21,20 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-3 max-w-xs font-semibold">{siteConfig.tagline}</p>
-          <p className="mt-4 max-w-sm text-sm font-semibold">AI characters, not real people. 18+.</p>
+          <p className="mt-4 max-w-sm text-sm font-semibold">AI tutors, not real people. 18+.</p>
         </div>
         <nav aria-label="Discover">
-          <h2 className="text-sm font-semibold">Discover</h2>
+          <h2 className="text-sm font-semibold">Subjects</h2>
           <ul className="mt-3 space-y-2">
-            {[
-              ["/love", "Sippa Love (18+)"],
-              ["/friends", "Sippa Friends"],
-              ["/history", "Sippa History"],
-            ].map(([href, label]) => (
-              <li key={href}>
-                <Link href={href} className="hover:text-primary-ink text-sm font-semibold">
-                  {label}
-                </Link>
-              </li>
-            ))}
+            {subjects
+              .map((s) => [appUrl(exploreHref({ tag: s.tag })), s.label])
+              .map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="hover:text-primary-ink text-sm font-semibold">
+                    {label}
+                  </Link>
+                </li>
+              ))}
           </ul>
         </nav>
         <nav aria-label="Legal">
@@ -54,7 +55,11 @@ export function Footer() {
             <ul className="mt-3 space-y-2">
               {socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} className="hover:text-primary-ink text-sm font-semibold" rel="noopener noreferrer">
+                  <a
+                    href={s.href}
+                    className="hover:text-primary-ink text-sm font-semibold"
+                    rel="noopener noreferrer"
+                  >
                     {s.label}
                   </a>
                 </li>

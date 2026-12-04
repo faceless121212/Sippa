@@ -6,7 +6,7 @@ test.beforeEach(async ({ context }) => {
 
 test("home (signed out) shows rankings and sends actions to sign-up", async ({ page }) => {
   await page.goto("/app");
-  await expect(page.getByRole("heading", { name: "Brew someone new." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What are we learning today?" })).toBeVisible();
   await expect(page.locator("main a[href^='/app/c/']").first()).toBeVisible();
   // No Flowers chip or check-in for visitors.
   await expect(page.getByRole("link", { name: /Flowers — get more/ })).toHaveCount(0);
@@ -25,7 +25,7 @@ test("moments feed (signed out): Reply and Like lead to sign-up", async ({ page 
   await expect(page).toHaveURL(/\/signup\?next=/);
 });
 
-test("moments feed never shows 18+ characters to visitors", async ({ page }) => {
+test("moments feed never shows retired pre-pivot characters", async ({ page }) => {
   await page.goto("/app/moments");
   for (const name of ["Mara Vellin", "Theo Hart"]) await expect(page.getByText(name)).toHaveCount(0);
 });
@@ -54,8 +54,8 @@ test("onboarding and account-deleted pages", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("character pages for every category render for visitors", async ({ page }) => {
-  for (const id of ["pip-marlow", "marie-curie"]) {
+test("tutor pages for every subject render for visitors", async ({ page }) => {
+  for (const id of ["leonhard-euler", "isaac-newton", "marie-curie", "alan-turing"]) {
     const res = await page.goto(`/app/c/${id}`);
     expect(res?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -65,7 +65,7 @@ test("character pages for every category render for visitors", async ({ page }) 
 
 test("explore search finds characters by name", async ({ page }) => {
   await page.goto("/app/explore");
-  const search = page.getByPlaceholder("Search names, vibes, tags…");
+  const search = page.getByPlaceholder("Search scientists or subjects…");
   await search.fill("Curie");
   await search.press("Enter");
   await expect(page.getByText("Marie Curie").first()).toBeVisible();
