@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { avatarLooks } from "./avatar-looks";
 import { isStemCharacter, subjects, subjectsOf } from "@/config/subjects";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { seedCharacters } from "./characters";
+import manifest from "./avatar-manifest.json";
+import credits from "./portrait-credits.json";
 
 const THIS_YEAR = new Date().getFullYear();
 
@@ -60,8 +64,19 @@ describe("seed characters (spec §6 rules)", () => {
     }
   });
 
-  // Portraits come from `npm run avatars` (needs FAL_KEY); until then the app shows an initial
-  // tile, so a missing portrait isn't a test failure — but a missing look would be.
+  // Tutors are real people: their portraits are real public-domain paintings and photos
+  // (`npm run portraits`), not AI images, and each one is credited.
+  it("every tutor has a public-domain portrait on disk, credited", () => {
+    for (const c of seedCharacters) {
+      expect(manifest, c.id).toContain(c.id);
+      expect(existsSync(path.join(process.cwd(), "public", "characters", `${c.id}.jpg`)), c.id).toBe(true);
+      const credit = (credits as Record<string, { artist: string; license: string; source: string }>)[c.id];
+      expect(credit, c.id).toBeDefined();
+      expect(credit.license, c.id).toBe("Public domain");
+      expect(credit.source, c.id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    }
+  });
+
   it("has a complete sheet and a portrait description", () => {
     for (const c of seedCharacters) {
       expect(c.hook.length, c.id).toBeLessThanOrEqual(90);

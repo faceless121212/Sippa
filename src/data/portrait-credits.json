@@ -1,0 +1,104 @@
+{
+  "ada-lovelace": {
+    "file": "Ada Lovelace portrait.jpg",
+    "artist": "Alfred Edward Chalon",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg"
+  },
+  "alan-turing": {
+    "file": "Alan Turing Aged 16.jpg",
+    "artist": "Possibly Arthur Reginald Chaffin",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg"
+  },
+  "antoine-lavoisier": {
+    "file": "David - Portrait of Monsieur Lavoisier and His Wife.jpg",
+    "artist": "Jacques-Louis David",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:David_-_Portrait_of_Monsieur_Lavoisier_and_His_Wife.jpg"
+  },
+  "archimedes": {
+    "file": "Domenico-Fetti Archimedes 1620.jpg",
+    "artist": "Domenico Fetti",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg"
+  },
+  "carl-friedrich-gauss": {
+    "file": "Carl Friedrich Gauss 1840 by Jensen.jpg",
+    "artist": "Christian Albrecht Jensen",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg"
+  },
+  "charles-babbage": {
+    "file": "Charles Babbage - 1860.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Babbage_-_1860.jpg"
+  },
+  "dmitri-mendeleev": {
+    "file": "DIMendeleevCab.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:DIMendeleevCab.jpg"
+  },
+  "galileo-galilei": {
+    "file": "Justus Sustermans - Portrait of Galileo Galilei, 1636.jpg",
+    "artist": "Justus Sustermans",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg"
+  },
+  "george-boole": {
+    "file": "George Boole color.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:George_Boole_color.jpg"
+  },
+  "hypatia": {
+    "file": "Hypatia portrait.png",
+    "artist": "Jules Maurice Gaspard",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hypatia_portrait.png"
+  },
+  "isaac-newton": {
+    "file": "GodfreyKneller-IsaacNewton-1689.jpg",
+    "artist": "Godfrey Kneller",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg"
+  },
+  "john-dalton": {
+    "file": "John Dalton by Charles Turner.jpg",
+    "artist": "Charles Turner, after James Lonsdale",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Dalton_by_Charles_Turner.jpg"
+  },
+  "leonhard-euler": {
+    "file": "Leonhard Euler.jpg",
+    "artist": "Jakob Emanuel Handmann",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpg"
+  },
+  "marie-curie": {
+    "file": "Marie Curie c. 1920s.jpg",
+    "artist": "Henri Manuel",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg"
+  },
+  "michael-faraday": {
+    "file": "M Faraday Th Phillips oil 1842.jpg",
+    "artist": "Thomas Phillips",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:M_Faraday_Th_Phillips_oil_1842.jpg"
+  },
+  "nikola-tesla": {
+    "file": "Tesla circa 1890.jpeg",
+    "artist": "Napoleon Sarony",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg"
+  },
+  "srinivasa-ramanujan": {
+    "file": "Srinivasa Ramanujan - OPC - 1.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Srinivasa_Ramanujan_-_OPC_-_1.jpg"
+  }
+}

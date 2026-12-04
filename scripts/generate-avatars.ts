@@ -1,5 +1,6 @@
 /**
- * Generates portraits for the landing-page characters with fal.ai and saves
+ * Generates AI portraits with fal.ai for characters without a real one (see
+ * scripts/fetch-portraits.ts) and saves
  * them to public/characters/<id>.jpg, then updates the avatar manifest.
  *
  *   npm run avatars            # only characters without an image yet
@@ -12,6 +13,7 @@ import { avatarLooks } from "../src/data/avatar-looks";
 import { seedCharacters } from "../src/data/characters";
 import { buildAvatarPrompt } from "../src/lib/avatar-prompt";
 import { generateImage } from "../src/lib/images";
+import realPortraits from "../src/data/portrait-credits.json";
 
 const root = path.resolve(import.meta.dirname, "..");
 const outDir = path.join(root, "public", "characters");
@@ -26,8 +28,12 @@ async function main() {
   const manifest: string[] = JSON.parse(await readFile(manifestPath, "utf8").catch(() => "[]"));
   const done = new Set(manifest);
 
+  // Tutors with a real public-domain portrait (`npm run portraits`) are never replaced by AI
+  // images, even with --force; name one explicitly to override.
   const targets = seedCharacters.filter(
-    (c) => (only.length ? only.includes(c.id) : true) && (force || only.length || !done.has(c.id)),
+    (c) =>
+      (only.length ? only.includes(c.id) : !(c.id in realPortraits)) &&
+      (force || only.length || !done.has(c.id)),
   );
   if (!targets.length) {
     console.log("Nothing to generate. Use --force to regenerate.");

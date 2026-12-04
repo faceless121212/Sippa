@@ -1,9 +1,12 @@
 import Image from "next/image";
 import { withBase } from "@/lib/paths";
 import generated from "@/data/avatar-manifest.json";
+import credits from "@/data/portrait-credits.json";
 import { cn } from "@/lib/utils";
 
 const hasGenerated = new Set<string>(generated);
+/** Real paintings and photographs (public domain, from Wikimedia Commons) rather than AI images. */
+const isHistoricalPortrait = (id: string) => id in credits;
 
 function isTemporaryPreview(url: string) {
   try {
@@ -27,8 +30,9 @@ type Props = {
 };
 
 /**
- * Character portrait. Uses the AI-generated image in /public/characters when
- * one exists (see `npm run avatars`), otherwise a neutral initial tile.
+ * Character portrait. Uses the image in /public/characters when one exists — a real
+ * public-domain portrait (`npm run portraits`) or an AI one (`npm run avatars`) —
+ * otherwise a neutral initial tile.
  */
 export function CharacterAvatar({
   id,
@@ -59,7 +63,11 @@ export function CharacterAvatar({
     return (
       <Image
         src={url}
-        alt={`AI-generated portrait of ${name}`}
+        alt={
+          raw === `/characters/${id}.jpg` && isHistoricalPortrait(id)
+            ? `Portrait of ${name}`
+            : `AI-generated portrait of ${name}`
+        }
         width={768}
         height={1024}
         sizes={sizes}

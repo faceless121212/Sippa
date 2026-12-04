@@ -7,6 +7,7 @@ import { OwnerPanel } from "@/components/app/OwnerPanel";
 import { BondMeter } from "@/components/engage/BondMeter";
 import { bondLevel, SCENES } from "@/config/engagement";
 import { ReportButton } from "@/components/app/ReportButton";
+import portraitCredits from "@/data/portrait-credits.json";
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { buttonClass } from "@/components/ui/button";
 import { categories, categoryStyles } from "@/config/categories";
@@ -22,6 +23,9 @@ import { characterTitle, isIndexableCharacter, jsonLd, metaDescription, socialMe
 import { cn, formatCount } from "@/lib/utils";
 import { startChat, startScene } from "../../chats/actions";
 import { toggleFavorite } from "./actions";
+
+/** Who made a tutor's real portrait (written by `npm run portraits`). */
+type PortraitCredit = { artist: string; license: string; source: string };
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -98,6 +102,7 @@ export default async function CharacterPage({ params }: Props) {
   const category = categories.find((c) => c.id === character.category)!;
   const subject = subjectsOf(character.tags)[0];
   // Where the subject label and "More …" link point: the tutor's main subject, or its category.
+  const credit = (portraitCredits as Record<string, PortraitCredit | undefined>)[character.id];
   const shelf = subject
     ? { label: subject.label, emoji: subject.emoji, href: exploreHref({ tag: subject.tag }) }
     : { label: category.label, emoji: category.emoji, href: exploreHref({ category: character.category }) };
@@ -130,6 +135,17 @@ export default async function CharacterPage({ params }: Props) {
             priority
             sizes="(min-width: 768px) 380px, 100vw"
           />
+          {credit && (
+            <a
+              href={credit.source}
+              target="_blank"
+              rel="noopener"
+              className="absolute right-2 bottom-2 max-w-[90%] truncate rounded bg-black/55 px-1.5 py-0.5 text-[10px] text-white/85 hover:text-white"
+            >
+              {credit.artist === "Unknown author" ? "Portrait" : credit.artist} · {credit.license} · Wikimedia
+              Commons
+            </a>
+          )}
         </div>
 
         <div className="min-w-0">
