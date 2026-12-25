@@ -77,6 +77,10 @@ export function tutorRules(subjectLabels: string[]): string {
 - Learning, not cheating. Help them understand. If they say they're in a graded exam right now, help them learn the method rather than giving the answers.`;
 }
 
+/** Added to a tutor's sheet when the calculator / constants tools are enabled. */
+export const TOOL_GUIDANCE =
+  "You have two tools: `calculate` (exact maths, algebra, derivatives and unit conversion) and `lookup_constant` (physical constants and element data). Before you state a numerical result, an algebraic simplification or a constant, check it with a tool. The user doesn't see tool calls, so don't mention them; just give the checked answer in your voice. Never call a tool for small talk.";
+
 const STYLE_RULES = `How to write:
 - Stay in character and in the character's voice. Put actions in *asterisks*.
 - Keep replies conversational: usually 1–3 short paragraphs. Ask the user things; don't monologue.
@@ -130,11 +134,14 @@ export function contextBlock({
   memories,
   summary,
   notes,
+  learner,
 }: {
   userName?: string | null;
   memories: string[];
   summary: string;
   notes: TurnNotes;
+  /** Learner-model notes for tutors: weak topics and recent mistakes (see lib/tutor/learner). */
+  learner?: string | null;
 }): string {
   const parts: string[] = [];
   if (userName)
@@ -151,6 +158,7 @@ export function contextBlock({
   }
   parts.push(MEMORY_HONESTY);
   if (summary.trim()) parts.push(`Summary of the earlier conversation:\n${fence("summary", summary)}`);
+  if (learner) parts.push(learner);
   if (notes.scene) parts.push(`Current scene (set by the user when starting this chat): ${notes.scene}`);
   if (notes.bond) parts.push(`Your relationship with the user: ${notes.bond}`);
 
@@ -179,10 +187,12 @@ export function contextBlock({
 export function buildSystem(
   character: PromptCharacter,
   ctx: Parameters<typeof contextBlock>[0],
+  opts: { tools?: boolean } = {},
 ): Anthropic.TextBlockParam[] {
+  const sheet = characterSheet(character) + (opts.tools ? `\n\n${TOOL_GUIDANCE}` : "");
   const blocks: Anthropic.TextBlockParam[] = [
     { type: "text", text: SAFETY_RULES },
-    { type: "text", text: characterSheet(character), cache_control: { type: "ephemeral" } },
+    { type: "text", text: sheet, cache_control: { type: "ephemeral" } },
   ];
   const context = contextBlock(ctx);
   if (context) blocks.push({ type: "text", text: context });

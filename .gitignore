@@ -52,3 +52,7 @@ next-env.d.ts
 /playwright-report/
 !.env.example
 /e2e/.auth/
+
+# Eval runs (keep the ones you want to show by committing them on purpose)
+evals/results/*.json
+!evals/results/latest.json

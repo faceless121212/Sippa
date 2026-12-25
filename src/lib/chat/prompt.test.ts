@@ -5,6 +5,7 @@ import {
   characterSheet,
   MEMORY_HONESTY,
   SAFETY_RULES,
+  TOOL_GUIDANCE,
   type PromptCharacter,
 } from "./prompt";
 
@@ -133,5 +134,34 @@ describe("buildMessages", () => {
       { role: "user", content: "b" },
     ]);
     expect(merged).toEqual([{ role: "user", content: "a\n\nb" }]);
+  });
+});
+
+describe("tutor extras", () => {
+  const tutor: PromptCharacter = {
+    ...character,
+    category: "famous",
+    tags: ["Mathematics"],
+    name: "Leonhard Euler",
+  };
+
+  it("adds tool guidance to the cached sheet only when tools are on", () => {
+    const off = buildSystem(tutor, { memories: [], summary: "", notes: {} });
+    const on = buildSystem(tutor, { memories: [], summary: "", notes: {} }, { tools: true });
+    expect(off[1].text).not.toContain(TOOL_GUIDANCE);
+    expect(on[1].text).toContain(TOOL_GUIDANCE);
+    expect(on[1].cache_control).toEqual({ type: "ephemeral" });
+    expect(on).toHaveLength(off.length);
+  });
+
+  it("puts the learner note in the volatile context block", () => {
+    const b = buildSystem(tutor, {
+      memories: [],
+      summary: "",
+      notes: {},
+      learner: "<learner_model>x</learner_model>",
+    });
+    expect(b.at(-1)!.text).toContain("<learner_model>x</learner_model>");
+    expect(b[1].text).not.toContain("learner_model");
   });
 });
