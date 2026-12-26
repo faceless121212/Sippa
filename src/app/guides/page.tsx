@@ -26,6 +26,11 @@ const SECTIONS: { kinds: Guide["kind"][]; heading: string; blurb: string }[] = [
   },
   { kinds: ["best"], heading: "Best tools", blurb: "Ranked shortlists for each subject." },
   { kinds: ["howto"], heading: "Study with AI", blurb: "How chatbots and tutors make you better at STEM." },
+  {
+    kinds: ["explainer"],
+    heading: "STEM explained",
+    blurb: "Core ideas in maths, physics, chemistry and CS, made clear.",
+  },
 ];
 
 export default function GuidesIndex() {

@@ -359,3 +359,8 @@ body {
 .guide-prose em {
   opacity: 0.85;
 }
+.guide-math {
+  margin-top: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

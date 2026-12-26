@@ -1,3 +1,4 @@
+import katex from "katex";
 import { Marked } from "marked";
 import { siteConfig } from "@/config/site";
 import type { Guide } from "@/content/guides/types";
@@ -17,8 +18,28 @@ md.use({
   },
 });
 
+const tex = (src: string, displayMode: boolean) =>
+  katex.renderToString(src.trim(), { displayMode, throwOnError: false, output: "htmlAndMathml" });
+
+/**
+ * Math is \( … \) inline or \[ … \] display; a bare "$" is a price, not a formula. Each formula
+ * is swapped for a placeholder before Markdown runs (so TeX's _ and * are never read as
+ * emphasis) and typeset with KaTeX afterwards.
+ */
 export function renderMarkdown(src: string): string {
-  return md.parse(src.trim(), { async: false });
+  const math: string[] = [];
+  const hold = (html: string) => `@@MATH${math.push(html) - 1}@@`;
+  const withHolders = src
+    .trim()
+    .replace(
+      /\\\[([\s\S]+?)\\\]/g,
+      (_, m: string) => `\n\n${hold(`<div class="guide-math">${tex(m, true)}</div>`)}\n\n`,
+    )
+    .replace(/\\\(([\s\S]+?)\\\)/g, (_, m: string) => hold(tex(m, false)));
+  return md
+    .parse(withHolders, { async: false })
+    .replace(/<p>@@MATH(\d+)@@<\/p>/g, (_, i: string) => math[Number(i)])
+    .replace(/@@MATH(\d+)@@/g, (_, i: string) => math[Number(i)]);
 }
 
 /** "## Heading" lines become the table of contents; withHeadingIds gives the <h2>s the same ids. */

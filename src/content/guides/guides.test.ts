@@ -43,3 +43,16 @@ describe("guides", () => {
     });
   }
 });
+
+describe("renderMarkdown math", () => {
+  it("typesets \\( \\) and \\[ \\] with KaTeX and leaves prices alone", () => {
+    const html = renderMarkdown(String.raw`Costs $5. Inline \(a_1 * b_2\) here.
+
+\[ \frac{d}{dx} x^2 = 2x \]`);
+    expect(html).toContain("katex");
+    expect(html).toContain("guide-math");
+    expect(html).toContain("$5");
+    expect(html).not.toContain("@@MATH");
+    expect(html).not.toContain("<em>");
+  });
+});

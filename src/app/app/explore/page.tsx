@@ -19,7 +19,7 @@ const ALL_COPY = {
     "Learn STEM from AI portrayals of history's great scientists — Newton, Curie, Euler, Turing and more. Step-by-step help that remembers you.",
 };
 
-/** Search copy per subject: "Learn Physics with AI — Newton, Galileo, Faraday…". */
+/** Search copy per subject: "Physics Tutor Online: Learn with an AI Tutor", naming three tutors. */
 function subjectCopy(tag: string | undefined) {
   const subject = tag ? subjectByTag(tag) : undefined;
   if (!subject) return ALL_COPY;
@@ -28,7 +28,9 @@ function subjectCopy(tag: string | undefined) {
     .slice(0, 3)
     .join(", ");
   return {
-    title: `Learn ${subject.label} with an AI tutor`,
+    // "Physics tutor online" type queries carry far more buyer intent than "learn X with AI"
+    // (see docs/seo-guides-plan.md), so the title leads with them.
+    title: `${subject.label} Tutor Online: Learn with an AI Tutor`,
     description: `${subject.blurb} Study ${subject.topics.slice(0, 3).join(", ").toLowerCase()} and more with ${names} — step by step, at your pace.`,
   };
 }

@@ -1,12 +1,14 @@
 /**
  * Editorial guides (/guides): reviews, comparisons, "best of" lists and how-tos,
- * written in the style of a review site. Each one targets a researched search query
- * (see docs/seo-guides-plan.md). The body is Markdown, rendered on the server.
+ * written in the style of a review site, plus concept explainers. Each one targets a researched search query
+ * (see docs/seo-guides-plan.md). The body is Markdown, rendered on the server. Math goes in
+ * \( … \) (inline) or \[ … \] (display) and is typeset with KaTeX; write bodies with String.raw
+ * so the backslashes survive.
  *
  * Editorial rules: no invented hands-on testing claims, no unverified prices (link to the
  * official pricing page instead), and a disclosure whenever Sippa itself is mentioned.
  */
-export type GuideKind = "review" | "comparison" | "best" | "howto";
+export type GuideKind = "review" | "comparison" | "best" | "howto" | "explainer";
 
 export type GuidePick = {
   name: string;

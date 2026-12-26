@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: url("/"), changeFrequency: "weekly", priority: 1 },
     { url: url(exploreHref({})), changeFrequency: "daily", priority: 0.9 },
-    // One page per subject: "Learn Physics with an AI tutor".
+    // One page per subject: "Physics Tutor Online: Learn with an AI Tutor".
     ...subjects.map((s) => ({
       url: url(exploreHref({ tag: s.tag })),
       changeFrequency: "weekly" as const,
