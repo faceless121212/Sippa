@@ -34,7 +34,7 @@ describe("plans (owner decision 2026-10-14: deck prices + Ultra)", () => {
     expect(pricing.currency).toBe("USD");
   });
 
-  it("Ultra is paid and gives more memory, context and Flowers than Plus", async () => {
+  it("Ultra is paid and gives more memory, context and credits than Plus", async () => {
     const { isPaid, planLimits, pricing } = await import("./site");
     expect([isPaid("free"), isPaid("plus"), isPaid("ultra")]).toEqual([false, true, true]);
     expect(planLimits.ultra.memories).toBeGreaterThan(planLimits.plus.memories);

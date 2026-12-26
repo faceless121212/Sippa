@@ -45,7 +45,7 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 md:py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-muted text-xs font-bold tracking-[0.08em] uppercase">Plans & Flowers</p>
+          <p className="text-muted text-xs font-bold tracking-[0.08em] uppercase">Plans & credits</p>
           <h1 className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
             {isPaid(plan) ? `You're on ${planNames[plan]} ☕` : "Sip without limits"}
           </h1>
@@ -53,7 +53,7 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
         <div className="border-border bg-surface flex items-center gap-2 rounded-xl border px-4 py-2.5">
           <BrandIcon name="flowers" size={28} />
           <span className="text-sm">
-            <strong className="text-lg">{p?.beans ?? 0}</strong> Flowers
+            <strong className="text-lg">{p?.beans ?? 0}</strong> credits
           </span>
         </div>
       </div>
@@ -88,23 +88,22 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
             <li key={f}>{f}</li>
           ))}
         </ul>
-        <h3 className="mt-5 text-sm font-extrabold">What Flowers buy</h3>
+        <h3 className="mt-5 text-sm font-extrabold">What credits buy</h3>
         <ul className="text-muted mt-2 space-y-1.5 text-sm">
           <li>
-            <strong className="text-text">{beanCosts.creation} Flowers</strong> — one more character creation
+            <strong className="text-text">{beanCosts.creation} credits</strong> — one more character creation
           </li>
           <li>
-            <strong className="text-text">{beanCosts.message} Flower</strong> — one message past the daily
+            <strong className="text-text">{beanCosts.message} credit</strong> — one message past the daily
             limit (only when you choose)
           </li>
-          <li>Gifts in chat — 5, 20 or 50 Flowers</li>
         </ul>
       </section>
 
-      {/* Beans */}
+      {/* Credit packs (stored as "beans") */}
       <section aria-labelledby="beans">
         <h2 id="beans" className="text-xl font-extrabold tracking-[-0.02em]">
-          Flower packs
+          Credit packs
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           {beanPacks.map((pack) => (
@@ -123,7 +122,7 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
               <p className="flex items-center gap-2 text-2xl font-extrabold">
                 <BrandIcon name="flowers" size={36} /> {pack.beans}
               </p>
-              <p className="text-muted text-sm">Flowers · {formatPrice(pack.price)}</p>
+              <p className="text-muted text-sm">credits · {formatPrice(pack.price)}</p>
               <BuyButton item={pack.id} variant={pack.label ? "primary" : "secondary"} className="mt-4">
                 Buy for {formatPrice(pack.price)}
               </BuyButton>

@@ -88,7 +88,7 @@ export async function applySubscription(sub: Stripe.Subscription) {
     .eq("id", userId);
 }
 
-/** Paid plans include monthly Flowers (Plus 300, Ultra 1,000); yearly invoices get 12 months' worth. */
+/** Paid plans include monthly credits (Plus 300, Ultra 1,000); yearly invoices get 12 months' worth. */
 export async function grantPlusBonus(invoice: Stripe.Invoice) {
   if (invoice.status !== "paid" || !invoice.id) return;
   const subId = invoice.parent?.subscription_details?.subscription;

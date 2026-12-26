@@ -37,8 +37,7 @@ export async function requireCreator(): Promise<Creator> {
     .select("is_adult,banned_at,plan,free_creations_used,beans")
     .eq("id", user.id)
     .maybeSingle();
-  if (!p?.is_adult || p.banned_at)
-    throw new CreatorError("Your account can't create characters right now.", 403);
+  if (!p?.is_adult || p.banned_at) throw new CreatorError("Your account can't create tutors right now.", 403);
   return { userId: user.id, plan: p.plan, creationsUsed: p.free_creations_used, beans: p.beans, admin };
 }
 
@@ -51,7 +50,7 @@ export function creationsLeft(c: Creator): number | null {
 export function assertCanCreate(c: Creator) {
   if (creationsLeft(c) === 0 && c.beans < beanCosts.creation) {
     throw new CreatorError(
-      `You've used your ${siteConfig.freeCharacterCreations} free creations. Each new one costs ${beanCosts.creation} Flowers — or go unlimited with Sippa Plus.`,
+      `You've used your ${siteConfig.freeCharacterCreations} free tutors. Each new tutor costs ${beanCosts.creation} credits — or create unlimited tutors with Sippa Plus.`,
       402,
       { paywall: true },
     );
@@ -74,7 +73,7 @@ export async function chargeCreation(c: Creator): Promise<"free" | "beans"> {
     p_reason: "creation",
   });
   if (typeof data !== "number" || data < 0) {
-    throw new CreatorError(`You need ${beanCosts.creation} Flowers for another creation.`, 402, {
+    throw new CreatorError(`You need ${beanCosts.creation} credits to create another tutor.`, 402, {
       paywall: true,
     });
   }

@@ -1,19 +1,19 @@
 import { expect, test } from "./fixtures";
 
-test("home shows the Flowers balance, check-in and rankings", async ({ page }) => {
+test("home shows the credits balance, check-in and rankings", async ({ page }) => {
   await page.goto("/app");
   await expect(page.getByRole("heading", { name: "What are we learning today?" })).toBeVisible();
-  const chip = page.getByRole("link", { name: /\d+ Flowers — get more/ });
+  const chip = page.getByRole("link", { name: /\d+ credits — get more/ });
   await expect(chip).toBeVisible();
   // The chip sits inside the banner, not hidden behind it.
   await chip.click({ trial: true });
 
-  const checkin = page.getByRole("region", { name: /check-in|Checked in|Flowers — see you/ });
+  const checkin = page.getByRole("region", { name: /check-in|study streak|credits — see you/ });
   await expect(checkin).toBeVisible();
   const claim = checkin.getByRole("button", { name: /Claim \+\d+/ });
   if (await claim.isVisible()) {
     await claim.click();
-    await expect(checkin.getByRole("heading")).toHaveText(/Flowers — see you tomorrow|Checked in today/);
+    await expect(checkin.getByRole("heading")).toHaveText(/credits — see you tomorrow|study streak/);
   }
   // Claiming twice is refused server-side.
   const again = await page.request.post("/api/checkin");

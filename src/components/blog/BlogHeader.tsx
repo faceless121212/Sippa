@@ -12,7 +12,10 @@ export function BlogHeader() {
         <Link href="/" aria-label="Sippa home" className="shrink-0">
           <Logo />
         </Link>
-        <Link href="/blog" className="hover:bg-surface-2 ml-2 rounded-lg px-3 py-1.5 text-sm font-bold">
+        <Link href="/guides" className="hover:bg-surface-2 ml-2 rounded-lg px-3 py-1.5 text-sm font-bold">
+          Guides
+        </Link>
+        <Link href="/blog" className="hover:bg-surface-2 rounded-lg px-3 py-1.5 text-sm font-bold">
           Blog
         </Link>
         <div className="ml-auto flex items-center gap-1 sm:gap-2">

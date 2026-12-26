@@ -1,5 +1,8 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import type { PlotData, QuizData } from "@/lib/tutor/tools";
+
+type ToolData = PlotData | QuizData;
 
 /**
  * Provider wrapper (spec §8). Chat streams text deltas; `complete` is for
@@ -20,10 +23,10 @@ export type ChatRequest = {
   /** Client-side tools the model may call before answering (tutor calculator etc.). */
   tools?: {
     defs: Anthropic.Tool[];
-    run: (name: string, input: unknown) => Promise<{ content: string; isError?: boolean }>;
+    run: (name: string, input: unknown) => Promise<{ content: string; isError?: boolean; data?: ToolData }>;
   };
-  /** Called after each tool call, e.g. to show "checked ✓" in the chat. */
-  onTool?: (ev: { name: string; input: unknown; output: string; isError: boolean }) => void;
+  /** Called after each tool call, e.g. to show "checked ✓", a graph or a quiz card in the chat. */
+  onTool?: (ev: { name: string; input: unknown; output: string; isError: boolean; data?: ToolData }) => void;
 };
 
 /** Tool rounds per reply; the last round must answer in text. */
@@ -45,7 +48,8 @@ export class LlmUnavailableError extends Error {}
 export const aiLive = () => Boolean(process.env.ANTHROPIC_API_KEY) && process.env.SIPPA_OFFLINE_AI !== "1";
 
 let client: Anthropic | null = null;
-function anthropic() {
+/** The shared client, or null when AI is offline (no key, or SIPPA_OFFLINE_AI=1). */
+export function anthropic() {
   if (!aiLive()) return null;
   client ??= new Anthropic();
   return client;
@@ -121,10 +125,16 @@ export function streamChat(req: ChatRequest): StreamResult {
         const tools = req.tools;
         const results = await Promise.all(
           uses.map(async (u): Promise<Anthropic.ToolResultBlockParam> => {
-            const r = await tools
+            const r: { content: string; isError?: boolean; data?: ToolData } = await tools
               .run(u.name, u.input)
               .catch((e: Error) => ({ content: e.message, isError: true }));
-            req.onTool?.({ name: u.name, input: u.input, output: r.content, isError: Boolean(r.isError) });
+            req.onTool?.({
+              name: u.name,
+              input: u.input,
+              output: r.content,
+              isError: Boolean(r.isError),
+              data: r.data,
+            });
             return {
               type: "tool_result",
               tool_use_id: u.id,

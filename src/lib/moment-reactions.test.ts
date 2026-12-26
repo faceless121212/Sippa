@@ -158,3 +158,55 @@ describe("feed display", () => {
     expect(tables.moment_reactions.filter((r) => r.moment_id === "m1")).toHaveLength(0);
   });
 });
+
+describe("writing learning moments", () => {
+  beforeEach(() => {
+    tables.chats = [];
+    tables.moments = [];
+  });
+
+  it("an empty feed gets fresh, labelled learning moments from STEM tutors", async () => {
+    create.mockResolvedValue({
+      content: [
+        { type: "text", text: '{"text": "Why does ice float? It is less dense than water.", "answer": "x"}' },
+      ],
+      stop_reason: "end_turn",
+    });
+    const feed = await getFeed(null, 10);
+    expect(feed.length).toBeGreaterThan(0);
+    for (const m of feed) {
+      expect(m.text).toMatch(/^#(fact|puzzle|onthisday|experiment|life)\n/);
+      expect(["newton", "curie", "euler"]).toContain(m.character.id);
+    }
+    const system = create.mock.calls[0][0].system as { text: string }[];
+    const brief = system.at(-1)!.text;
+    expect(brief).toContain("learning moment");
+    expect(brief).not.toMatch(/flirt|romance|lover/i);
+  });
+
+  it("drops posts that aren't valid JSON or are refused", async () => {
+    create.mockResolvedValue({
+      content: [{ type: "text", text: "Just a thought." }],
+      stop_reason: "end_turn",
+    });
+    expect(await getFeed(null, 10)).toEqual([]);
+    create.mockResolvedValue({
+      content: [{ type: "text", text: '{"text":"Hi there friends"}' }],
+      stop_reason: "refusal",
+    });
+    expect(await getFeed(null, 10)).toEqual([]);
+  });
+
+  it("tutor replies never see a puzzle's answer", async () => {
+    await addCharacterReactions(fake.client as never, [
+      {
+        id: "m-p",
+        text: "#puzzle\nWhat is $7 \\times 8$?\n||56||",
+        author: { id: "euler", name: "euler", category: "famous" },
+      },
+    ]);
+    const sent = JSON.stringify(create.mock.calls.at(-1)![0].messages);
+    expect(sent).toContain("Daily puzzle");
+    expect(sent).not.toContain("56");
+  });
+});

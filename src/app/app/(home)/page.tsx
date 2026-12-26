@@ -71,12 +71,12 @@ export default async function HomePage() {
         {viewer?.profile && (
           <Link
             href="/app/plus"
-            aria-label={`${viewer.profile.beans} Flowers — get more`}
+            aria-label={`${viewer.profile.beans} credits — get more`}
             className="absolute top-3 right-3 z-20 flex items-center gap-2 rounded-xl bg-black/60 py-1.5 pr-3 pl-1.5 text-sm text-white ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-black/75"
           >
             <BrandIcon name="flowers" size={26} />
             <strong className="text-base">{viewer.profile.beans}</strong>
-            <span className="text-white/80">Flowers</span>
+            <span className="text-white/80">credits</span>
           </Link>
         )}
         <div className="relative z-10 max-w-md">
@@ -120,7 +120,7 @@ export default async function HomePage() {
       {/* rankings */}
       <section aria-labelledby="rankings-title">
         <h2 id="rankings-title" className="sr-only">
-          Character rankings
+          Tutor rankings
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Ranking

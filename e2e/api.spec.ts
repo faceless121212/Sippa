@@ -13,7 +13,6 @@ const PRIVATE: [method: "get" | "post", path: string, body?: unknown][] = [
   ["post", `/api/chats/${ID}/messages`, { content: "hi" }],
   ["post", `/api/chats/${ID}/regenerate`],
   ["post", `/api/chats/${ID}/edit`, { messageId: 1, content: "hi" }],
-  ["post", `/api/chats/${ID}/gift`, { size: 5 }],
   ["post", "/api/checkin"],
   ["post", "/api/creator/generate", { category: "friend", mode: "text", idea: "a kind baker" }],
   ["post", "/api/creator/field", {}],

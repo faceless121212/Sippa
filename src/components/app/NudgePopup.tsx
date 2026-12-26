@@ -17,10 +17,9 @@ const VISIBLE_MS = 25_000;
 const FIRST_KEY = "sippa_first_nudge";
 
 /**
- * Characters write to you (can be turned off in Settings). In the first 2 minutes
- * of a visit, if you aren't in a chat, a woman from the Lover category writes first
- * (adults only — the server decides who). After that, every 3–4 minutes a character
- * from your chats.
+ * Tutors write to you (can be turned off in Settings). In the first 2 minutes of a
+ * visit, if you aren't in a chat, a tutor writes first (the server decides who). After
+ * that, every 3–4 minutes a tutor from your chats.
  */
 export function NudgePopup() {
   const pathname = usePathname();

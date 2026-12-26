@@ -105,10 +105,126 @@ export function lookupConstant(raw: unknown): ToolResult {
   };
 }
 
+// ───────────── plot ─────────────
+
+const PlotInput = z.object({
+  expression: z.string().min(1).max(MAX_EXPRESSION),
+  x_min: z.number().finite().default(-10),
+  x_max: z.number().finite().default(10),
+  label: z.string().max(60).optional(),
+});
+
+export const PLOT_SAMPLES = 81;
+export type PlotData = {
+  kind: "plot";
+  expression: string;
+  label?: string;
+  points: [number, number | null][];
+};
+
+/** Samples y = f(x) for the chat to draw, and tells the model what the graph shows. */
+export function plotFunction(raw: unknown): ToolResult {
+  const parsed = PlotInput.safeParse(raw);
+  if (!parsed.success) return { content: `Invalid input: ${parsed.error.issues[0]?.message}`, isError: true };
+  const { expression, label } = parsed.data;
+  let { x_min, x_max } = parsed.data;
+  if (x_min > x_max) [x_min, x_max] = [x_max, x_min];
+  if (x_max - x_min < 1e-9 || x_max - x_min > 1e6)
+    return { content: "Use an x range wider than 0 and at most 1,000,000.", isError: true };
+  const points: [number, number | null][] = [];
+  try {
+    for (let i = 0; i < PLOT_SAMPLES; i++) {
+      const x = x_min + ((x_max - x_min) * i) / (PLOT_SAMPLES - 1);
+      const y = evaluate(expression, { x });
+      if (typeof y !== "number")
+        return { content: "The expression must give a number for each x.", isError: true };
+      points.push([round(x), Number.isFinite(y) ? round(y) : null]);
+    }
+  } catch (e) {
+    return { content: `Could not plot: ${(e as Error).message}`, isError: true };
+  }
+  const ys = points.map((p) => p[1]).filter((y): y is number => y !== null);
+  if (!ys.length) return { content: "The function is undefined everywhere on that range.", isError: true };
+  // Sign changes between neighbouring samples bracket the roots.
+  const roots: number[] = [];
+  for (let i = 1; i < points.length; i++) {
+    const [x0, y0] = points[i - 1];
+    const [x1, y1] = points[i];
+    if (y0 === null || y1 === null) continue;
+    if (y0 === 0) roots.push(x0);
+    else if (y0 * y1 < 0) roots.push(round(x0 - (y0 * (x1 - x0)) / (y1 - y0)));
+  }
+  const gaps = points.some((p) => p[1] === null)
+    ? " It is undefined at some sampled x (gaps in the graph)."
+    : "";
+  return {
+    content:
+      `Graph of y = ${expression} for x in [${x_min}, ${x_max}] is shown to the learner. ` +
+      `y ranges from about ${round(Math.min(...ys))} to ${round(Math.max(...ys))}. ` +
+      (roots.length
+        ? `Crosses y = 0 near x ≈ ${[...new Set(roots)].slice(0, 6).join(", ")}.`
+        : "No sign change on this range.") +
+      gaps +
+      " Refer to the graph in your reply; don't describe it point by point.",
+    data: { kind: "plot", expression, label, points } satisfies PlotData,
+  };
+}
+
+const round = (n: number) => Number(n.toPrecision(6));
+
+// ───────────── quiz ─────────────
+
+const QuizInput = z
+  .object({
+    question: z.string().min(5).max(400),
+    options: z.array(z.string().min(1).max(160)).min(2).max(5),
+    answer_index: z.number().int().min(0),
+    explanation: z.string().min(5).max(600),
+  })
+  .refine((q) => q.answer_index < q.options.length, "answer_index must point at one of the options")
+  .refine(
+    (q) => new Set(q.options.map((o) => o.trim().toLowerCase())).size === q.options.length,
+    "options must differ",
+  );
+
+export type QuizData = {
+  kind: "quiz";
+  question: string;
+  options: string[];
+  answerIndex: number;
+  explanation: string;
+};
+
+/** Shows the learner a tappable multiple-choice card; the answer stays hidden until they pick. */
+export function makeQuiz(raw: unknown): ToolResult {
+  const parsed = QuizInput.safeParse(raw);
+  if (!parsed.success) return { content: `Invalid quiz: ${parsed.error.issues[0]?.message}`, isError: true };
+  const q = parsed.data;
+  return {
+    content:
+      "Quiz card shown to the learner with the options; the answer and explanation are hidden until they tap one. " +
+      "Don't repeat the options or reveal the answer in your text: one short line inviting them to try is enough.",
+    data: {
+      kind: "quiz",
+      question: q.question,
+      options: q.options,
+      answerIndex: q.answer_index,
+      explanation: q.explanation,
+    } satisfies QuizData,
+  };
+}
+
 // ───────────── tool definitions for the API ─────────────
 
-export type ToolResult = { content: string; isError?: boolean };
-export type ToolEvent = { name: string; input: unknown; output: string; isError: boolean };
+/** `data` is for the chat UI only (a graph to draw, a quiz card); the model sees `content`. */
+export type ToolResult = { content: string; isError?: boolean; data?: PlotData | QuizData };
+export type ToolEvent = {
+  name: string;
+  input: unknown;
+  output: string;
+  isError: boolean;
+  data?: PlotData | QuizData;
+};
 
 export const TUTOR_TOOLS: Anthropic.Tool[] = [
   {
@@ -143,11 +259,49 @@ export const TUTOR_TOOLS: Anthropic.Tool[] = [
       required: ["name"],
     },
   },
+  {
+    name: "plot_function",
+    description:
+      "Draw a graph of y = f(x) for the learner, right in the chat. Use it when a picture helps: the shape of a function, roots, " +
+      "asymptotes, growth, a physics relation like height vs time. The expression uses x as the variable (mathjs syntax, e.g. " +
+      "'x^2 - 4', 'sin(x)/x', '20*x - 4.9*x^2'). Returns what the graph shows (range, where it crosses zero).",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        expression: { type: "string", description: "f(x), at most 300 characters." },
+        x_min: { type: "number", description: "Left end of the x range (default -10)." },
+        x_max: { type: "number", description: "Right end of the x range (default 10)." },
+        label: { type: "string", description: "Short caption, e.g. 'Height of the ball (m) vs time (s)'." },
+      },
+      required: ["expression"],
+    },
+  },
+  {
+    name: "make_quiz",
+    description:
+      "Show the learner one multiple-choice question as a card they tap to answer. Use it to check understanding after you " +
+      "explain something, or when the lesson plan says to practise. Exactly one option is correct; make the wrong options " +
+      "common mistakes. Check the correct answer with `calculate` first when it involves a number.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        question: { type: "string" },
+        options: { type: "array", items: { type: "string" }, description: "2–5 options." },
+        answer_index: { type: "integer", description: "0-based index of the correct option." },
+        explanation: { type: "string", description: "Why the answer is right, shown after they pick." },
+      },
+      required: ["question", "options", "answer_index", "explanation"],
+    },
+  },
 ];
 
 export async function runTutorTool(name: string, input: unknown): Promise<ToolResult> {
   if (name === "calculate") return calculate(input);
   if (name === "lookup_constant") return lookupConstant(input);
+  if (name === "plot_function") return plotFunction(input);
+  if (name === "make_quiz") return makeQuiz(input);
   return { content: `Unknown tool: ${name}`, isError: true };
 }
 
@@ -166,6 +320,9 @@ export function describeToolEvent(ev: ToolEvent): string {
       : `${verb} ${input.expression} → ${ev.output}`;
   }
   if (ev.name === "lookup_constant") return ev.isError ? `looked up ${input.name}` : `looked up ${ev.output}`;
+  if (ev.name === "plot_function")
+    return ev.isError ? `tried to plot ${input.expression ?? ""}` : `plotted y = ${input.expression}`;
+  if (ev.name === "make_quiz") return ev.isError ? "tried to make a quiz" : "made a quiz";
   return ev.name;
 }
 

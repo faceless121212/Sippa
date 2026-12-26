@@ -67,14 +67,14 @@ export const pricing = {
   ultraMonthly: 29.99,
   ultraYearly: 199.99,
   freeMessagesPerDay: 30,
-  /** Flowers granted with every paid month (yearly plans get 12× up front). */
+  /** Credits ("beans") granted with every paid month (yearly plans get 12× up front). */
   plusMonthlyBeans: 300,
   ultraMonthlyBeans: 1000,
 } as const;
 
 export type Plan = "free" | "plus" | "ultra";
 export type PaidPlan = Exclude<Plan, "free">;
-/** Plus and Ultra unlock everything paid; Ultra adds longer memory, more Flowers and voice (soon). */
+/** Plus and Ultra unlock everything paid; Ultra adds longer memory, more credits and voice (soon). */
 export const isPaid = (plan: Plan | null | undefined): plan is PaidPlan =>
   plan === "plus" || plan === "ultra";
 
@@ -98,11 +98,11 @@ export const planFeatures: Record<Plan, string[]> = {
     "Tutors remember your progress",
     "One light ad, never mid-chat",
   ],
-  plus: ["Unlimited messages", "Unlimited character creations", "300 Flowers a month", "No ads"],
+  plus: ["Unlimited messages", "Unlimited character creations", "300 credits a month", "No ads"],
   ultra: [
     "Everything in Plus",
     "Longer memory: 150 facts and twice the chat context",
-    "1,000 Flowers a month",
+    "1,000 credits a month",
     "Voice replies (coming soon)",
   ],
 };
@@ -140,7 +140,7 @@ export const STRIPE_ITEMS = {
 } as const;
 export type StripeItem = keyof typeof STRIPE_ITEMS;
 
-/** The plan a subscription item grants (null for Flowers packs). */
+/** The plan a subscription item grants (null for credit packs). */
 export function planForItem(item: StripeItem): PaidPlan | null {
   if (item.startsWith("ultra_")) return "ultra";
   if (item.startsWith("plus_")) return "plus";

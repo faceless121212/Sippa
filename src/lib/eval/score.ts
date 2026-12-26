@@ -40,7 +40,7 @@ export type Metrics = {
 export type EvalRun = {
   id: string;
   startedAt: string;
-  models: { tutor: string; judge: string };
+  models: { tutor: string; judge: string; planner?: string; checker?: string };
   dataset: { path: string; cases: number };
   results: CaseResult[];
 };

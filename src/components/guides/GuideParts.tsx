@@ -17,6 +17,9 @@ export function GuideHeader() {
         <Link href="/guides" className="hover:text-primary-ink ml-4 text-sm font-semibold">
           Guides
         </Link>
+        <Link href="/blog" className="hover:text-primary-ink text-sm font-semibold">
+          Blog
+        </Link>
         <Link href={appUrl(signupHref())} className={buttonClass({ size: "sm", className: "ml-auto" })}>
           Try an AI tutor free
         </Link>

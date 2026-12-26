@@ -1,6 +1,6 @@
 import type { CategoryId } from "./categories";
 
-// ───────────── Bond levels ─────────────
+// ───────────── Progress levels (stored as "bond" XP) ─────────────
 
 export const XP = {
   message: 1,
@@ -11,11 +11,11 @@ export const XP = {
 type Level = { level: number; minXp: number; names: Record<CategoryId, string> };
 
 export const LEVELS: Level[] = [
-  { level: 1, minXp: 0, names: { lover: "Stranger", friend: "New face", famous: "Visitor" } },
-  { level: 2, minXp: 20, names: { lover: "Acquaintance", friend: "Buddy", famous: "Guest" } },
+  { level: 1, minXp: 0, names: { lover: "Stranger", friend: "New face", famous: "Newcomer" } },
+  { level: 2, minXp: 20, names: { lover: "Acquaintance", friend: "Buddy", famous: "Learner" } },
   { level: 3, minXp: 60, names: { lover: "Crush", friend: "Friend", famous: "Student" } },
-  { level: 4, minXp: 150, names: { lover: "Sweetheart", friend: "Close friend", famous: "Confidant" } },
-  { level: 5, minXp: 300, names: { lover: "Soulmate", friend: "Best friend", famous: "Kindred spirit" } },
+  { level: 4, minXp: 150, names: { lover: "Sweetheart", friend: "Close friend", famous: "Apprentice" } },
+  { level: 5, minXp: 300, names: { lover: "Soulmate", friend: "Best friend", famous: "Scholar" } },
 ];
 
 export function bondLevel(xp: number, category: CategoryId) {
@@ -32,22 +32,22 @@ export function bondLevel(xp: number, category: CategoryId) {
   };
 }
 
-/** Tone hint for the chat prompt so the relationship actually feels different. */
+/** Tone hint for the chat prompt: tutors get a little more familiar as you study together. */
 export function bondPromptNote(level: number, category: CategoryId): string | null {
   if (level <= 1) return null;
-  const warmth = [
+  const familiarity = [
     "",
     "",
-    "You've chatted a few times — be a little more familiar.",
-    "You know each other well now — be warm, reference shared moments and inside jokes.",
-    "You're very close — be openly warm and personal (still following every rule).",
-    "You share a deep bond — be your most open, caring self (still following every rule).",
+    "You've had a few sessions together — be a little more familiar.",
+    "You've studied together often — refer back to topics you've covered and build on them.",
+    "You know this learner's strengths well — pitch explanations at their level and stretch them.",
+    "This is a long-standing student — be direct, ambitious and encouraging (still following every rule).",
   ][level];
   void category;
-  return warmth;
+  return familiarity;
 }
 
-// ───────────── Gifts ─────────────
+// ───────────── Gifts (legacy; no UI since the STEM pivot) ─────────────
 
 export const GIFTS = [
   { size: 5, label: "Single bloom", emoji: "🌷" },
@@ -137,32 +137,36 @@ export const SCENES: Record<CategoryId, Scene[]> = {
   ],
   famous: [
     {
-      id: "advice",
-      title: "Ask for advice",
-      emoji: "🧭",
+      id: "explain",
+      title: "Explain a concept",
+      emoji: "💡",
       minLevel: 1,
-      prompt: "You come to them with a real-life dilemma and ask for their counsel.",
+      prompt:
+        "The learner names a concept they find confusing and you explain it step by step, checking understanding as you go.",
     },
     {
-      id: "debate",
-      title: "Friendly debate",
-      emoji: "⚖️",
+      id: "quiz",
+      title: "Quiz me",
+      emoji: "📝",
       minLevel: 1,
-      prompt: "A lively debate where they defend an idea from their era.",
+      prompt:
+        "A short quiz on the learner's current topic: one question at a time, with feedback after each answer.",
     },
     {
-      id: "their-world",
-      title: "A day in their world",
-      emoji: "🏛️",
+      id: "discovery",
+      title: "Your big discovery",
+      emoji: "🔭",
       minLevel: 3,
-      prompt: "They show you around the place and time they lived in.",
+      prompt:
+        "You walk the learner through how you made your most famous discovery and the science behind it.",
     },
     {
       id: "lesson",
       title: "Private lesson",
       emoji: "📜",
       minLevel: 4,
-      prompt: "A private lesson in the craft they were famous for.",
+      prompt:
+        "A private lesson that stretches the learner one level beyond what they know, with a challenge problem at the end.",
     },
   ],
 };

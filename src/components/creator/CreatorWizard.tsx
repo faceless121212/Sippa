@@ -1,11 +1,19 @@
 "use client";
 
-import { ArrowLeft, ArrowUp, Bot, Check, Coffee, ImageIcon, RotateCcw, Sparkles } from "@/components/icons";
+import { ArrowUp, Bot, Check, ImageIcon, RotateCcw, Sparkles } from "@/components/icons";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { categories, categoryStyles, type CategoryId } from "@/config/categories";
 import { beanCosts } from "@/config/site";
-import { QUIZ, type Dials, type Draft } from "@/lib/creator/schema";
+import { subjects, type SubjectId } from "@/config/subjects";
+import {
+  LEVELS,
+  STYLES,
+  TRAIT_OPTIONS,
+  type Dials,
+  type Draft,
+  type LevelId,
+  type StyleId,
+} from "@/lib/creator/schema";
 import type { Helpline } from "@/lib/safety/crisis";
 import { cn } from "@/lib/utils";
 import { CharacterCard } from "../CharacterCard";
@@ -15,25 +23,13 @@ import { MessageText } from "../chat/MessageText";
 const GROW_FIELD = "min-h-20 max-h-56 resize-y leading-relaxed [field-sizing:content]";
 import { buttonClass } from "../ui/button";
 
-type Step = "category" | "describe" | "brewing" | "tune";
-type FamousType = "historical" | "inspired";
+type Step = "setup" | "brewing" | "tune";
 
-const EXAMPLES: Record<CategoryId, string[]> = {
-  lover: [
-    "a grumpy lighthouse keeper who secretly writes poetry",
-    "my rival at the office who keeps leaving coffee on my desk",
-    "a charming violinist I met on a night train to Vienna",
-  ],
-  friend: [
-    "a chaotic gamer who hypes me up before exams",
-    "a retired sea captain with a story for every problem",
-    "a calm yoga teacher who's secretly hilarious",
-  ],
-  famous: [
-    "Marie Curie",
-    "a Renaissance inventor amazed by smartphones",
-    "Cleopatra as my negotiation coach",
-  ],
+const SPECIALTY_EXAMPLES: Record<SubjectId, string[]> = {
+  math: ["calculus for engineers", "statistics for data science", "algebra from scratch"],
+  physics: ["mechanics and forces", "electricity and circuits", "intro quantum physics"],
+  chemistry: ["organic chemistry", "stoichiometry and moles", "acids, bases and pH"],
+  cs: ["Python for beginners", "algorithms and Big O", "how computers work"],
 };
 
 const REGEN_LABEL = "Regenerate";
@@ -51,33 +47,29 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
 }
 
 export function CreatorWizard({
-  initialCategory,
-  adult,
   creationsLeft,
   beans,
   helplines,
 }: {
-  initialCategory?: CategoryId;
-  adult: boolean;
   creationsLeft: number | null;
   beans: number;
   helplines: Helpline[];
 }) {
   const router = useRouter();
-  const [step, setStep] = useState<Step>(initialCategory ? "describe" : "category");
-  const [category, setCategory] = useState<CategoryId>(initialCategory ?? "friend");
-  const [famousType, setFamousType] = useState<FamousType>("historical");
-  const [mode, setMode] = useState<"text" | "quiz">("text");
-  const [text, setText] = useState("");
-  const [answers, setAnswers] = useState<Record<string, string[]>>({});
+  const [step, setStep] = useState<Step>("setup");
+  const [subject, setSubject] = useState<SubjectId>("math");
+  const [specialty, setSpecialty] = useState("");
+  const [level, setLevel] = useState<LevelId>("beginner");
+  const [style, setStyle] = useState<StyleId>("socratic");
+  const [traits, setTraits] = useState<string[]>(["Patient", "Warm", "Precise"]);
+  const [name, setName] = useState("");
+  const [backstory, setBackstory] = useState("");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [avatars, setAvatars] = useState<string[]>([]);
   const [avatar, setAvatar] = useState<string | null>(null);
   const [avatarsBusy, setAvatarsBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [paywall, setPaywall] = useState(false);
-
-  const visible = categories.filter((c) => adult || !c.adultsOnly);
 
   const loadAvatars = async (d: Draft) => {
     setAvatarsBusy(true);
@@ -92,15 +84,22 @@ export function CreatorWizard({
     }
   };
 
+  const ready = specialty.trim().length >= 2 && traits.length >= 3 && traits.length <= 5;
+
   const brew = async (e?: FormEvent) => {
     e?.preventDefault();
+    if (!ready) return;
     setError(null);
     setStep("brewing");
     try {
       const { draft: d } = await postJson<{ draft: Draft }>("/api/creator/generate", {
-        category,
-        ...(mode === "text" ? { text } : { answers }),
-        ...(category === "famous" ? { famousType } : {}),
+        subject,
+        specialty,
+        level,
+        style,
+        traits,
+        ...(name.trim() ? { name: name.trim() } : {}),
+        ...(backstory.trim() ? { backstory: backstory.trim() } : {}),
       });
       setDraft(d);
       setAvatars([]);
@@ -110,24 +109,27 @@ export function CreatorWizard({
     } catch (err) {
       setError((err as Error).message);
       setPaywall(Boolean((err as { paywall?: boolean }).paywall));
-      setStep("describe");
+      setStep("setup");
     }
   };
+
+  const toggleTrait = (t: string) =>
+    setTraits((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : cur.length >= 5 ? cur : [...cur, t]));
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 md:py-8">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-muted text-xs font-bold tracking-[0.08em] uppercase">AI Character Creator</p>
+          <p className="text-muted text-xs font-bold tracking-[0.08em] uppercase">Tutor creator</p>
           <h1 className="text-3xl font-extrabold tracking-[-0.03em]">
-            {step === "tune" ? "Make it yours" : "Brew a character"}
+            {step === "tune" ? "Make it yours" : "Create your own tutor"}
           </h1>
         </div>
         {creationsLeft !== null && (
           <span className="bg-surface-2 rounded-lg px-2.5 py-1 text-xs font-semibold">
             {creationsLeft > 0
-              ? `${creationsLeft} free creation${creationsLeft === 1 ? "" : "s"} left`
-              : `${beanCosts.creation} Flowers per creation · you have ${beans}`}
+              ? `${creationsLeft} free tutor${creationsLeft === 1 ? "" : "s"} left`
+              : `${beanCosts.creation} credits per tutor · you have ${beans}`}
           </span>
         )}
       </div>
@@ -139,190 +141,158 @@ export function CreatorWizard({
           <p className="font-semibold">{error}</p>
           {paywall && (
             <a href="/app/plus" className={buttonClass({ size: "sm", className: "mt-3" })}>
-              Get Flowers or Plus
+              Get credits or Plus
             </a>
           )}
         </div>
       )}
 
-      {step === "category" && (
-        <section aria-labelledby="step-cat" className="mt-6">
-          <h2 id="step-cat" className="text-lg font-extrabold">
-            1. Pick a category
+      {step === "setup" && (
+        <form onSubmit={brew} className="mt-6 max-w-2xl space-y-6" aria-labelledby="step-setup">
+          <h2 id="step-setup" className="sr-only">
+            Set up your tutor
           </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {visible.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => {
-                  setCategory(c.id);
-                  setStep("describe");
-                }}
-                className="border-border bg-bg hover:bg-surface rounded-xl border p-5 text-left transition-colors"
-              >
-                <span className="flex items-center gap-2">
-                  <span
-                    className={cn(
-                      "flex h-9 w-9 items-center justify-center rounded-lg text-lg",
-                      categoryStyles[c.id].softBg,
-                    )}
-                    aria-hidden="true"
+
+          <fieldset>
+            <legend className="text-sm font-extrabold">1. Subject</legend>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {subjects.map((s) => (
+                <Choice
+                  key={s.id}
+                  active={subject === s.id}
+                  onClick={() => setSubject(s.id)}
+                  title={`${s.emoji} ${s.label}`}
+                  body={s.blurb}
+                />
+              ))}
+            </div>
+          </fieldset>
+
+          <div>
+            <label htmlFor="specialty" className="text-sm font-extrabold">
+              2. Specialty
+            </label>
+            <input
+              id="specialty"
+              value={specialty}
+              onChange={(e) => setSpecialty(e.target.value)}
+              maxLength={80}
+              placeholder={`e.g. ${SPECIALTY_EXAMPLES[subject][0]}`}
+              className="border-border bg-surface focus:border-text mt-2 w-full rounded-xl border p-3 text-base focus:outline-none"
+            />
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {SPECIALTY_EXAMPLES[subject].map((ex) => (
+                <li key={ex}>
+                  <button
+                    type="button"
+                    onClick={() => setSpecialty(ex)}
+                    className="border-border text-muted hover:text-text hover:bg-surface rounded-md border px-2.5 py-1 text-xs"
                   >
-                    {c.emoji}
-                  </span>
-                  <span className={cn("text-xl font-bold", categoryStyles[c.id].ink)}>{c.label}</span>
-                  {c.adultsOnly && <span className="text-muted ml-auto text-[11px] font-medium">18+</span>}
-                </span>
-                <span className="text-muted mt-2 block text-sm">{c.blurb}</span>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {step === "describe" && (
-        <section aria-labelledby="step-desc" className="mt-6 max-w-2xl">
-          <button
-            type="button"
-            onClick={() => setStep("category")}
-            className="text-muted hover:text-text mb-3 flex items-center gap-1 text-sm"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            {categories.find((c) => c.id === category)!.label}
-          </button>
-          <h2 id="step-desc" className="text-lg font-extrabold">
-            2. Describe them — or take the quiz
-          </h2>
-
-          {category === "famous" && (
-            <fieldset className="mt-4">
-              <legend className="text-sm font-semibold">What kind?</legend>
-              <div className="mt-2 grid gap-2 sm:grid-cols-3">
-                <Choice
-                  active={famousType === "historical"}
-                  onClick={() => setFamousType("historical")}
-                  title="Historical figure"
-                  body="Real, died 70+ years ago"
-                />
-                <Choice
-                  active={famousType === "inspired"}
-                  onClick={() => setFamousType("inspired")}
-                  title="Inspired-by"
-                  body="Fictional archetype"
-                />
-                <div className="border-border text-muted rounded-xl border border-dashed p-3 text-left text-sm opacity-60">
-                  <span className="block font-semibold">Verified creator</span>
-                  <span className="text-xs">Coming soon</span>
-                </div>
-              </div>
-              <p className="text-muted mt-2 text-xs">No living celebrities or real people — ever.</p>
-            </fieldset>
-          )}
-
-          <div
-            role="tablist"
-            aria-label="How to describe"
-            className="bg-surface-2 mt-5 inline-flex rounded-lg p-0.5"
-          >
-            {(["text", "quiz"] as const).map((m) => (
-              <button
-                key={m}
-                role="tab"
-                type="button"
-                aria-selected={mode === m}
-                onClick={() => setMode(m)}
-                className={cn(
-                  "rounded-md px-3 py-1.5 text-sm font-semibold",
-                  mode === m ? "bg-bg shadow-sm" : "text-muted",
-                )}
-              >
-                {m === "text" ? "Describe" : "Quick quiz"}
-              </button>
-            ))}
+                    {ex}
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <form onSubmit={brew} className="mt-4 space-y-4">
-            {mode === "text" ? (
+          <fieldset>
+            <legend className="text-sm font-extrabold">3. Level</legend>
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              {LEVELS.map((l) => (
+                <Choice
+                  key={l.id}
+                  active={level === l.id}
+                  onClick={() => setLevel(l.id)}
+                  title={l.label}
+                  body={l.text}
+                />
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend className="text-sm font-extrabold">4. Teaching style</legend>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+              {STYLES.map((st) => (
+                <Choice
+                  key={st.id}
+                  active={style === st.id}
+                  onClick={() => setStyle(st.id)}
+                  title={st.label}
+                  body={st.text}
+                />
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend className="text-sm font-extrabold">
+              5. Personality <span className="text-muted font-normal">(pick 3–5)</span>
+            </legend>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {TRAIT_OPTIONS.map((t) => {
+                const on = traits.includes(t);
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => toggleTrait(t)}
+                    className={cn(
+                      "rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
+                      on ? "border-text bg-text text-bg" : "border-border hover:bg-surface",
+                    )}
+                  >
+                    {t}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <details className="border-border rounded-xl border p-4">
+            <summary className="cursor-pointer text-sm font-extrabold">Optional: name and backstory</summary>
+            <div className="mt-3 space-y-3">
               <div>
-                <label htmlFor="idea" className="sr-only">
-                  Describe your character
+                <label htmlFor="tutor-name" className="text-sm font-semibold">
+                  Name
+                </label>
+                <input
+                  id="tutor-name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  maxLength={60}
+                  placeholder="Leave empty and we'll suggest one"
+                  className="border-border bg-surface focus:border-text mt-1 w-full rounded-lg border p-2.5 text-sm focus:outline-none"
+                />
+              </div>
+              <div>
+                <label htmlFor="tutor-backstory" className="text-sm font-semibold">
+                  Backstory
                 </label>
                 <textarea
-                  id="idea"
-                  value={text}
-                  onChange={(e) => setText(e.target.value)}
-                  rows={3}
+                  id="tutor-backstory"
+                  value={backstory}
+                  onChange={(e) => setBackstory(e.target.value)}
                   maxLength={400}
-                  placeholder={`e.g. ${EXAMPLES[category][0]}`}
-                  className="border-border bg-surface focus:border-text w-full resize-none rounded-xl border p-4 text-base focus:outline-none"
+                  rows={3}
+                  placeholder="e.g. a retired rocket engineer who loves explaining with real launches"
+                  className="border-border bg-surface focus:border-text mt-1 w-full resize-none rounded-lg border p-2.5 text-sm focus:outline-none"
                 />
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {EXAMPLES[category].map((ex) => (
-                    <li key={ex}>
-                      <button
-                        type="button"
-                        onClick={() => setText(ex)}
-                        className="border-border text-muted hover:text-text hover:bg-surface rounded-md border px-2.5 py-1 text-xs"
-                      >
-                        {ex}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
               </div>
-            ) : (
-              <div className="space-y-4">
-                {QUIZ[category].map((q) => (
-                  <fieldset key={q.id}>
-                    <legend className="text-sm font-semibold">
-                      {q.label} {q.multi && <span className="text-muted font-normal">(pick up to 3)</span>}
-                    </legend>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {q.options.map((o) => {
-                        const on = (answers[q.id] ?? []).includes(o);
-                        return (
-                          <button
-                            key={o}
-                            type="button"
-                            aria-pressed={on}
-                            onClick={() =>
-                              setAnswers((a) => {
-                                const cur = a[q.id] ?? [];
-                                const next = on
-                                  ? cur.filter((x) => x !== o)
-                                  : q.multi
-                                    ? [...cur, o].slice(-3)
-                                    : [o];
-                                return { ...a, [q.id]: next };
-                              })
-                            }
-                            className={cn(
-                              "rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
-                              on ? "border-text bg-text text-bg" : "border-border hover:bg-surface",
-                            )}
-                          >
-                            {o}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </fieldset>
-                ))}
-              </div>
-            )}
-            <button
-              type="submit"
-              disabled={
-                mode === "text" ? text.trim().length < 3 : Object.values(answers).every((a) => !a.length)
-              }
-              className={buttonClass({ size: "lg", className: "w-full sm:w-auto" })}
-            >
-              <Coffee className="h-4 w-4" aria-hidden="true" />
-              Brew my character
-            </button>
-          </form>
-        </section>
+              <p className="text-muted text-xs">Tutors are original characters — no real living people.</p>
+            </div>
+          </details>
+
+          <button
+            type="submit"
+            disabled={!ready}
+            className={buttonClass({ size: "lg", className: "w-full sm:w-auto" })}
+          >
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            Create my tutor
+          </button>
+        </form>
       )}
 
       {step === "brewing" && <Brewing />}
@@ -337,7 +307,7 @@ export function CreatorWizard({
           avatarsBusy={avatarsBusy}
           reloadAvatars={() => loadAvatars(draft)}
           onRestart={() => {
-            setStep("describe");
+            setStep("setup");
             setDraft(null);
           }}
           onSaved={(id) => router.push(`/app/c/${id}`)}
@@ -349,8 +319,8 @@ export function CreatorWizard({
 }
 
 function Stepper({ step }: { step: Step }) {
-  const steps = ["Category", "Describe", "Brew", "Tune & test", "Save"];
-  const current = step === "category" ? 0 : step === "describe" ? 1 : step === "brewing" ? 2 : 3;
+  const steps = ["Subject & style", "Create", "Tune & test", "Save"];
+  const current = step === "setup" ? 0 : step === "brewing" ? 1 : 2;
   return (
     <ol className="no-scrollbar mt-5 flex gap-2 overflow-x-auto" aria-label="Steps">
       {steps.map((s, i) => (
@@ -414,9 +384,9 @@ function Brewing() {
         <path d="M96 14 h6 a12 12 0 0 1 0 24 h-8" stroke="var(--text)" strokeWidth="7" fill="none" />
         <rect x="16" y="12" width="74" height="30" rx="4" fill="var(--primary)" className="animate-pulse" />
       </svg>
-      <p className="mt-6 text-lg font-extrabold">Brewing your character…</p>
+      <p className="mt-6 text-lg font-extrabold">Creating your tutor…</p>
       <p className="text-muted mt-1 text-sm">
-        Name, personality, backstory and a first message. ~10 seconds.
+        Name, teaching style, example lessons and a first message. ~10 seconds.
       </p>
     </div>
   );
@@ -600,13 +570,13 @@ function TuneStep(props: TuneProps) {
                 className={inputCls}
               />
             </Field>
-            <Field label={draft.category === "lover" ? "Age (21+)" : "Age"}>
+            <Field label="Age">
               <input
                 type="number"
-                min={draft.category === "lover" ? 21 : 18}
+                min={18}
                 max={120}
                 value={draft.age ?? ""}
-                placeholder={draft.category === "famous" ? "—" : ""}
+                placeholder="—"
                 onChange={(e) => set("age", e.target.value ? Number(e.target.value) : null)}
                 className={inputCls}
               />
@@ -662,7 +632,7 @@ function TuneStep(props: TuneProps) {
             />
           </Field>
           <Field
-            label="Speaking style"
+            label="Teaching style"
             onRegen={() => regen("speakingStyle")}
             busy={busyField === "speakingStyle"}
           >
@@ -673,7 +643,11 @@ function TuneStep(props: TuneProps) {
               className={inputCls}
             />
           </Field>
-          <Field label="Backstory" onRegen={() => regen("backstory")} busy={busyField === "backstory"}>
+          <Field
+            label="Teaching background"
+            onRegen={() => regen("backstory")}
+            busy={busyField === "backstory"}
+          >
             <textarea
               value={draft.backstory}
               maxLength={1000}
@@ -701,7 +675,7 @@ function TuneStep(props: TuneProps) {
           {/* save */}
           <section aria-labelledby="publish" className="border-border rounded-xl border p-4">
             <h2 id="publish" className="text-sm font-extrabold">
-              Who can chat with them?
+              Who can learn from them?
             </h2>
             <div className="mt-3 grid gap-2 sm:grid-cols-3">
               <Choice
@@ -736,7 +710,7 @@ function TuneStep(props: TuneProps) {
                 className={buttonClass({ size: "lg" })}
               >
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                {saving ? "Checking & saving…" : "Save character"}
+                {saving ? "Checking & saving…" : "Save tutor"}
               </button>
               <button
                 type="button"
@@ -747,7 +721,7 @@ function TuneStep(props: TuneProps) {
               </button>
             </div>
             <p className="text-muted mt-2 text-xs">
-              Every character gets an automatic safety review before it&apos;s saved.
+              Every tutor gets an automatic safety review before it&apos;s saved.
             </p>
           </section>
         </div>
@@ -796,7 +770,7 @@ function Field({
             aria-label={`${REGEN_LABEL} ${label.toLowerCase()}`}
           >
             <RotateCcw className={cn("h-3 w-3", busy && "animate-spin")} aria-hidden="true" />
-            {busy ? "Brewing…" : REGEN_LABEL}
+            {busy ? "Writing…" : REGEN_LABEL}
           </button>
         )}
       </span>
@@ -806,15 +780,14 @@ function Field({
 }
 
 function Dials({ draft, onChange }: { draft: Draft; onChange: (d: Dials) => void }) {
-  const items: { key: keyof Dials; label: string }[] = [
+  const items: { key: Exclude<keyof Dials, "flirtiness">; label: string }[] = [
     { key: "warmth", label: "Warmth" },
     { key: "humor", label: "Humour" },
     { key: "talkativeness", label: "Talkativeness" },
-    ...(draft.category === "lover" ? [{ key: "flirtiness" as const, label: "Flirtiness" }] : []),
   ];
   return (
     <fieldset className="grid gap-4 sm:grid-cols-2">
-      <legend className="mb-2 text-sm font-extrabold">Personality dials</legend>
+      <legend className="mb-2 text-sm font-extrabold">Teaching tone</legend>
       {items.map(({ key, label }) => (
         <label key={key} className="block text-xs font-semibold">
           <span className="flex justify-between">

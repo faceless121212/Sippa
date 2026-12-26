@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
 
-/** Daily check-in: 5 Flowers a day, +30 on every 7th day in a row. Once per UTC day. */
+/** Daily check-in: 5 credits a day, +30 on every 7th day in a row. Once per UTC day. */
 export async function POST() {
   const supabase = await createClient();
   const {

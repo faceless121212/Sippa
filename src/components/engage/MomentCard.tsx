@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toggleMomentLike } from "@/app/app/moments/actions";
+import { MOMENT_KINDS, parseMoment } from "@/lib/moment-format";
 import type { Moment } from "@/lib/moments";
 import { cn, timeAgo } from "@/lib/utils";
 import { CharacterAvatar } from "../CharacterAvatar";
@@ -20,6 +21,8 @@ export function MomentCard({ moment, signedIn }: { moment: Moment; signedIn: boo
   const [count, setCount] = useState(moment.likeCount);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState(false);
+  const post = parseMoment(moment.text);
 
   const like = async () => {
     setLiked(!liked);
@@ -64,9 +67,30 @@ export function MomentCard({ moment, signedIn }: { moment: Moment; signedIn: boo
           <p className="text-muted text-xs">AI · {timeAgo(moment.createdAt)}</p>
         </div>
       </header>
-      <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-wrap">
-        <MessageText text={moment.text} />
+      {post.kind && (
+        <p className="text-primary-ink mt-3 text-xs font-bold tracking-[0.08em] uppercase">
+          <span aria-hidden="true">{MOMENT_KINDS[post.kind].emoji} </span>
+          {MOMENT_KINDS[post.kind].label}
+        </p>
+      )}
+      <p className={cn("text-[15px] leading-relaxed whitespace-pre-wrap", post.kind ? "mt-1" : "mt-3")}>
+        <MessageText text={post.body} dim={false} />
       </p>
+      {post.answer &&
+        (revealed ? (
+          <p className="bg-surface-2 mt-3 rounded-xl px-3 py-2 text-sm leading-relaxed">
+            <span className="font-bold">Answer: </span>
+            <MessageText text={post.answer} dim={false} />
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setRevealed(true)}
+            className="border-border hover:border-primary mt-3 rounded-xl border border-dashed px-3 py-2 text-sm font-semibold"
+          >
+            Tap to reveal the answer
+          </button>
+        ))}
       <LikedBy characters={moment.reactions.likedBy} />
       <div className="mt-3 flex items-center gap-1">
         {signedIn ? (

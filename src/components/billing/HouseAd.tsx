@@ -24,7 +24,7 @@ export function HouseAd() {
             Sip without limits.
           </p>
           <p className="mt-1.5 text-sm font-medium text-black/70">
-            Unlimited chats · {pricing.plusMonthlyBeans} Flowers every month · zero ads
+            Unlimited chats · {pricing.plusMonthlyBeans} credits every month · zero ads
           </p>
           <Link
             href="/app/plus"
