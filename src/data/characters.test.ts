@@ -64,14 +64,17 @@ describe("seed characters (spec §6 rules)", () => {
     }
   });
 
-  // Tutors are real people: their portraits are real public-domain paintings and photos
-  // (`npm run portraits`), not AI images, and each one is credited.
-  it("every tutor has a public-domain portrait on disk, credited", () => {
+  // Owner decision 2026-12-26: tutors use AI-painted portraits (`npm run avatars -- --tutors`).
+  // Any tutor still on a real painting must carry its public-domain Wikimedia credit.
+  it("every tutor has a portrait on disk, AI-made or credited", () => {
     for (const c of seedCharacters) {
       expect(manifest, c.id).toContain(c.id);
       expect(existsSync(path.join(process.cwd(), "public", "characters", `${c.id}.jpg`)), c.id).toBe(true);
       const credit = (credits as Record<string, { artist: string; license: string; source: string }>)[c.id];
-      expect(credit, c.id).toBeDefined();
+      if (!credit) {
+        expect(avatarLooks[c.id], c.id).toBeDefined();
+        continue;
+      }
       expect(credit.license, c.id).toBe("Public domain");
       expect(credit.source, c.id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
     }
