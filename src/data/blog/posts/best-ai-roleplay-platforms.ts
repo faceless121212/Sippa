@@ -78,14 +78,14 @@ export const bestAiRoleplay: BlogPost = {
     },
     {
       type: "p",
-      text: "Try a slow-burn with [Theo Hart](/app/c/theo-hart), your office rival who's always one step ahead, or a fake-dating setup with [Jae Han](/app/c/jae-han), who needs a date for his sister's wedding.",
+      text: "Try a slow-burn with Theo Hart, your office rival who's always one step ahead, or a fake-dating setup with Jae Han, who needs a date for his sister's wedding.",
     },
     {
       type: "cta",
-      title: "Start a story tonight",
-      text: "Answer a few quick questions about the stories you like and we'll match you with three characters and an opening scene.",
-      href: "/quiz/love",
-      label: "Take the 2-minute quiz",
+      title: "Create your own character",
+      text: "Describe a character, give them a personality and start chatting. Free to start, always private.",
+      href: "/app/create",
+      label: "Create a character",
     },
     { type: "h2", text: "Best for variety: Character AI" },
     {

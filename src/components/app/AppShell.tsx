@@ -9,6 +9,7 @@ import {
   PanelLeftOpen,
   Plus,
   ShieldCheck,
+  TrendingUp,
   User,
 } from "@/components/icons";
 import Link from "next/link";
@@ -27,6 +28,7 @@ const NAV = [
   { href: "/app/explore", label: "Explore", icon: Compass },
   { href: "/app/moments", label: "Moments", icon: Newspaper },
   { href: "/app/chats", label: "Chats", icon: MessageCircle },
+  { href: "/app/progress", label: "Progress", icon: TrendingUp },
   { href: "/app/create", label: "Create", icon: Plus },
   { href: "/app/profile", label: "Profile", icon: User },
 ] as const;

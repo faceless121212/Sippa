@@ -84,7 +84,7 @@ export const characterAiAlternatives: BlogPost = {
     },
     {
       type: "p",
-      text: "Instead of scrolling through endless bots, you start with 40 hand-written characters in three groups: [Lovers](/love) (18+), [Friends](/friends) and [Famous minds](/history) like [Marie Curie](/app/c/marie-curie) or [Marcus Aurelius](/app/c/marcus-aurelius). If nobody fits, describe a character in one sentence, like “a grumpy barista who secretly writes poetry”, and Sippa writes the personality, backstory and first message and paints four portraits to choose from.",
+      text: "Instead of scrolling through endless bots, you start with 40 hand-written characters in three groups: Lovers (18+), Friends and Famous minds like [Marie Curie](/app/c/marie-curie) or Marcus Aurelius. If nobody fits, describe a character in one sentence, like “a grumpy barista who secretly writes poetry”, and Sippa writes the personality, backstory and first message and paints four portraits to choose from.",
     },
     {
       type: "ul",
@@ -96,10 +96,10 @@ export const characterAiAlternatives: BlogPost = {
     },
     {
       type: "cta",
-      title: "Find your first character in 2 minutes",
-      text: "Take the short quiz and we'll match you with three characters who fit your mood. Free to start, always private.",
-      href: "/quiz/friends",
-      label: "Take the quiz",
+      title: "Create your own character",
+      text: "Describe a character, give them a personality and start chatting. Free to start, always private.",
+      href: "/app/create",
+      label: "Create a character",
     },
     { type: "h2", text: "2. Janitor AI: the biggest community library" },
     {

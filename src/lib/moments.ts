@@ -1,4 +1,5 @@
 import "server-only";
+import { isStemCharacter, subjectTags } from "@/config/subjects";
 import Anthropic from "@anthropic-ai/sdk";
 import { after } from "next/server";
 import { characterSheet, SAFETY_RULES } from "@/lib/chat/prompt";
@@ -32,11 +33,12 @@ const reactionsOf = (m: { moment_reactions?: unknown }) =>
   (m.moment_reactions as unknown as ReactionRow[] | null) ?? [];
 
 /** Only what the feed shows about each character (plus what visibility checks need). */
-const FEED_CHAR_COLUMNS = "id,name,category,avatar_url,status,visibility,creator_id";
+const FEED_CHAR_COLUMNS = "id,name,category,tags,avatar_url,status,visibility,creator_id";
 type FeedChar = {
   id: string;
   name: string;
   category: "lover" | "friend" | "famous";
+  tags: string[] | null;
   avatar_url: string | null;
   status: string;
   visibility: string;
@@ -53,6 +55,7 @@ type ReactionRow = {
     name: string;
     avatar_url: string | null;
     category: string;
+    tags: string[] | null;
     status: string;
     visibility: string;
   } | null;
@@ -172,7 +175,10 @@ export async function addCharacterReactions(
     )
     .is("creator_id", null)
     .eq("status", "approved")
-    .eq("visibility", "public");
+    .eq("visibility", "public")
+    // Only STEM tutors react (see isStemCharacter).
+    .eq("category", "famous")
+    .overlaps("tags", subjectTags);
   const pool = (cast ?? []) as CharRow[];
 
   const rows: { moment_id: string; character_id: string; kind: "like" | "reply"; text?: string }[] = [];
@@ -207,12 +213,13 @@ export async function getFeed(
   const admin = createAdminClient();
   // Round 1: the viewer's recent characters and the most popular public ones, with
   // just the columns the feed displays (full sheets are only needed to write new moments).
-  let popular = admin
+  const popular = admin
     .from("characters")
     .select(FEED_CHAR_COLUMNS)
     .eq("status", "approved")
-    .eq("visibility", "public");
-  if (!viewer?.adult) popular = popular.neq("category", "lover");
+    .eq("visibility", "public")
+    .eq("category", "famous")
+    .overlaps("tags", subjectTags);
   const [{ data: chats }, { data: top }] = await Promise.all([
     viewer
       ? admin
@@ -234,7 +241,7 @@ export async function getFeed(
     (c) =>
       c.status === "approved" &&
       (c.visibility !== "private" || c.creator_id === viewer?.userId) &&
-      (viewer?.adult || c.category !== "lover"),
+      isStemCharacter(c),
   );
   if (!allowed.length) return [];
   const allowedIds = allowed.map((c) => c.id);
@@ -247,7 +254,7 @@ export async function getFeed(
       .from("moments")
       // Reactions and the viewer's own like ride along in the same query: no extra round-trip.
       .select(
-        "id,character_id,text,created_at,like_count,moment_likes(user_id),moment_reactions(id,kind,text,created_at,characters(id,name,avatar_url,category,status,visibility))",
+        "id,character_id,text,created_at,like_count,moment_likes(user_id),moment_reactions(id,kind,text,created_at,characters(id,name,avatar_url,category,tags,status,visibility))",
       )
       .in("character_id", allowedIds)
       // Filters the embedded likes to the viewer's own (not the moments themselves).
@@ -318,7 +325,7 @@ export async function getFeed(
       r.characters &&
       r.characters.status === "approved" &&
       r.characters.visibility === "public" &&
-      (viewer?.adult || r.characters.category !== "lover"),
+      isStemCharacter(r.characters),
     );
   const asCharacter = (r: ReactionRow): ReactingCharacter => ({
     id: r.characters!.id,

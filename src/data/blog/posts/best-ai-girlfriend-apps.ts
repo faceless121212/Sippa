@@ -69,7 +69,7 @@ export const bestAiGirlfriendApps: BlogPost = {
     { type: "h2", text: "Sippa: romance that's written, not generated on the spot" },
     {
       type: "p",
-      text: "Sippa's [Lover characters](/love) are fictional adults, all 21 or older, each with a full backstory, speaking style and their own way of flirting. There's [Mara](/app/c/mara-vellin), the night-shift florist who saves you the last bouquet; [Rowan](/app/c/rowan-hale), the tattoo artist who won't admit she saved your spot; and [Yuna](/app/c/yuna-seo), the webtoon artist next door who's put you in her next chapter.",
+      text: "Sippa's Lover characters are fictional adults, all 21 or older, each with a full backstory, speaking style and their own way of flirting. There's Mara, the night-shift florist who saves you the last bouquet; Rowan, the tattoo artist who won't admit she saved your spot; and Yuna, the webtoon artist next door who's put you in her next chapter.",
     },
     {
       type: "p",
@@ -81,15 +81,15 @@ export const bestAiGirlfriendApps: BlogPost = {
     },
     {
       type: "cta",
-      title: "Meet your match",
-      text: "Answer a few questions about what you're looking for and we'll introduce you to three characters. 18+ only.",
-      href: "/quiz/love",
-      label: "Find my match",
+      title: "Create your own character",
+      text: "Describe a character, give them a personality and start chatting. Free to start, always private.",
+      href: "/app/create",
+      label: "Create a character",
     },
     { type: "h2", text: "AI boyfriend apps" },
     {
       type: "p",
-      text: "Everything above applies to AI boyfriends too, and most good apps offer both. On Sippa you'll find characters like [Kai](/app/c/kai-moreno), a firefighter who runs toward danger, [Theo](/app/c/theo-hart), the office rival who's always one step ahead, and [Ren](/app/c/ren-kaito), who remembers your coffee order and your bad days. You can also create your own.",
+      text: "Everything above applies to AI boyfriends too, and most good apps offer both. On Sippa you'll find characters like Kai, a firefighter who runs toward danger, Theo, the office rival who's always one step ahead, and Ren, who remembers your coffee order and your bad days. You can also create your own.",
     },
     { type: "h2", text: "Is it healthy to have an AI girlfriend?" },
     {

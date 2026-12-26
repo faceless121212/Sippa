@@ -1,8 +1,16 @@
 import type { CategoryId } from "@/config/categories";
 import { photoCharacters } from "./characters-photo";
+import { stemCharacters } from "./characters-stem";
 
 /**
- * Seed characters: the original 40 (painted portraits) plus 20 fictional ones with
+ * Pivot (2026-12): Sippa is now a STEM study companion. `seedCharacters` — the roster the app,
+ * the database seed and the landing page use — is the scientists in characters-stem.ts.
+ *
+ * `legacyCharacters` below are the pre-pivot cast (Lover / Friend / Famous). They are no longer
+ * shown anywhere; they are kept only because the retired Love/Friends/History quiz code still
+ * imports them, and can be deleted together with that code.
+ *
+ * Legacy seed characters: the original 40 (painted portraits) plus 20 fictional ones with
  * photo-realistic portraits (characters-photo.ts).
  * Single source of truth for the database seed (`npm run db:seed`) and the
  * landing page samples.
@@ -1152,6 +1160,10 @@ const originalCharacters: Character[] = [
   },
 ];
 
-export const characterById = (id: string) => seedCharacters.find((c) => c.id === id);
+/** Pre-pivot cast, used only by the retired quiz funnel. */
+export const legacyCharacters: Character[] = [...originalCharacters, ...photoCharacters];
 
-export const seedCharacters: Character[] = [...originalCharacters, ...photoCharacters];
+/** The live roster: history's great scientists, by subject. */
+export const seedCharacters: Character[] = stemCharacters;
+
+export const characterById = (id: string) => seedCharacters.find((c) => c.id === id);

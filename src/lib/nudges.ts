@@ -80,7 +80,7 @@ export async function writeNudge(c: Row, userName: string | null): Promise<strin
 }
 
 export const NUDGE_COLUMNS =
-  "id,name,age,category,famous_type,hook,description,personality,speaking_style,backstory,first_message,example_dialogues,avatar_url,status,visibility,creator_id";
+  "id,name,age,category,tags,famous_type,hook,description,personality,speaking_style,backstory,first_message,example_dialogues,avatar_url,status,visibility,creator_id";
 
 export type Admin = ReturnType<typeof createAdminClient>;
 

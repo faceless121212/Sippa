@@ -15,7 +15,7 @@ export const test = base.extend<{ requireAccount: void }>({
 });
 
 /** Starts (or reopens) a chat with a Friend character and returns its URL. */
-export async function openChat(page: import("@playwright/test").Page, characterId = "pip-marlow") {
+export async function openChat(page: import("@playwright/test").Page, characterId = "isaac-newton") {
   await page.goto(`/app/c/${characterId}`);
   await page.getByRole("button", { name: "Start chat" }).first().click();
   await expect(page).toHaveURL(/\/app\/chats\/[0-9a-f-]{36}$/, { timeout: 15_000 });

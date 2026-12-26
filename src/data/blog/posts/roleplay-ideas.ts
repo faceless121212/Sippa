@@ -53,10 +53,10 @@ export const roleplayIdeas: BlogPost = {
     },
     {
       type: "cta",
-      title: "Play these with a character who remembers",
-      text: "Sippa's romance characters remember your story and unlock new scenes as you grow closer. 18+ only.",
-      href: "/love",
-      label: "Meet the characters",
+      title: "Create your own character",
+      text: "Describe a character, give them a personality and start chatting. Free to start, always private.",
+      href: "/app/create",
+      label: "Create a character",
     },
 
     { type: "h2", text: "Fantasy roleplay ideas" },
@@ -169,10 +169,10 @@ export const roleplayIdeas: BlogPost = {
     },
     {
       type: "cta",
-      title: "Need a friend for these?",
-      text: "Sippa's Friends include a chaotic study buddy, a co-op gaming partner and a late-night radio host for the sleepless.",
-      href: "/friends",
-      label: "Meet Sippa Friends",
+      title: "Create your own character",
+      text: "Describe a character, give them a personality and start chatting. Free to start, always private.",
+      href: "/app/create",
+      label: "Create a character",
     },
 
     { type: "h2", text: "Historical roleplay ideas" },
@@ -202,14 +202,14 @@ export const roleplayIdeas: BlogPost = {
     },
     {
       type: "p",
-      text: "You can play the historical ideas with the real thing, or close to it: on Sippa you can ask [Marcus Aurelius](/app/c/marcus-aurelius) about your bad day, help [Marie Curie](/app/c/marie-curie) in her lab, or let [Jane Austen](/app/c/jane-austen) judge your love life.",
+      text: "You can play the historical ideas with the real thing, or close to it: on Sippa you can ask Marcus Aurelius about your bad day, help [Marie Curie](/app/c/marie-curie) in her lab, or let Jane Austen judge your love life.",
     },
     {
       type: "cta",
       title: "Talk to history's greatest minds",
-      text: "Debate a Stoic emperor, ask a two-time Nobel winner why, or have Shakespeare turn your drama into a sonnet.",
-      href: "/history",
-      label: "Explore Sippa History",
+      text: "Ask Marie Curie, Isaac Newton or Ada Lovelace how they worked, and learn the science with them.",
+      href: "/app/explore",
+      label: "Meet the tutors",
     },
 
     { type: "h2", text: "Turn any idea into your own character" },

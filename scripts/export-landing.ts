@@ -22,13 +22,6 @@ const OUT = process.env.OUT ?? "out-pages";
 
 const PAGES = [
   "/",
-  // Audience pages and their quizzes (one per ad campaign).
-  "/love",
-  "/friends",
-  "/history",
-  "/quiz/love",
-  "/quiz/friends",
-  "/quiz/history",
   "/legal/privacy",
   "/legal/terms",
   "/legal/cookies",

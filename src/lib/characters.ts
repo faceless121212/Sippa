@@ -5,6 +5,13 @@ import { supabaseConfigured } from "./supabase/config";
 import { unstable_cache } from "next/cache";
 import { createAdminClient } from "./supabase/admin";
 import { createClient } from "./supabase/server";
+import { createClient as createPlainClient } from "@supabase/supabase-js";
+import { isIndexableCharacter } from "./seo";
+import { supabaseEnv } from "./supabase/config";
+import { subjectTags } from "@/config/subjects";
+import generatedPortraits from "@/data/avatar-manifest.json";
+
+const hasPortrait = new Set<string>(generatedPortraits);
 
 /** What cards and lists need. Matches the shape CharacterCard expects. */
 export type CharacterSummary = {
@@ -119,7 +126,8 @@ function fromSeed(c: Character): CharacterSummary {
     tags: c.tags,
     messages: c.messages,
     badges: computeBadges(c.badges, c.messages, c.trending),
-    avatarUrl: `/characters/${c.id}.jpg`,
+    // No file yet (before `npm run avatars`) → null, so the card shows the initial tile.
+    avatarUrl: hasPortrait.has(c.id) ? `/characters/${c.id}.jpg` : null,
   };
 }
 
@@ -154,7 +162,10 @@ export async function listCharacters(
     .from("characters")
     .select(SUMMARY_COLUMNS)
     .eq("status", "approved")
-    .eq("visibility", "public");
+    .eq("visibility", "public")
+    // STEM tutors only (see isStemCharacter).
+    .eq("category", "famous")
+    .overlaps("tags", subjectTags);
   if (query.category) req = req.eq("category", query.category);
   if (query.tag) req = req.contains("tags", [query.tag]);
   if (query.gender) req = req.eq("gender", query.gender);
@@ -215,6 +226,53 @@ export async function getCharacter(id: string, viewerIsAdult: boolean): Promise<
     moderationNote: r.moderation_note ?? null,
     likeCount: r.like_count ?? 0,
   };
+}
+
+/**
+ * Characters whose pages belong in search results (see isIndexableCharacter), for the sitemap.
+ * Reads as a signed-out visitor (anon key, no cookies), so RLS hides exactly what a crawler
+ * can't see. Falls back to the seed list when Supabase isn't configured.
+ */
+export async function listIndexableCharacters(): Promise<{ id: string; lastModified?: Date }[]> {
+  if (!supabaseConfigured) {
+    return seedCharacters
+      .filter((c) =>
+        isIndexableCharacter({ ...c, visibility: "public", status: "approved", creatorId: null }),
+      )
+      .map((c) => ({ id: c.id }));
+  }
+  const { url, anonKey } = supabaseEnv();
+  const supabase = createPlainClient(url, anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await supabase
+    .from("characters")
+    .select("id,category,tags,visibility,status,creator_id,description,updated_at")
+    .eq("status", "approved")
+    .eq("visibility", "public")
+    .eq("category", "famous")
+    .overlaps("tags", subjectTags)
+    .order("message_count", { ascending: false })
+    .limit(5000);
+  if (error) throw error;
+  type IndexRow = Pick<
+    Row,
+    "id" | "category" | "tags" | "visibility" | "status" | "creator_id" | "description"
+  > & {
+    updated_at?: string | null;
+  };
+  return (data as IndexRow[])
+    .filter((r) =>
+      isIndexableCharacter({
+        category: r.category,
+        tags: r.tags ?? [],
+        visibility: r.visibility ?? "public",
+        status: r.status ?? "approved",
+        creatorId: r.creator_id ?? null,
+        description: r.description ?? "",
+      }),
+    )
+    .map((r) => ({ id: r.id, lastModified: r.updated_at ? new Date(r.updated_at) : undefined }));
 }
 
 /** Is the character a Lover one? Used to explain why a page is hidden. */

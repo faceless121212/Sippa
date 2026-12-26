@@ -18,11 +18,11 @@ vi.mock("@/lib/nudges", async (orig) => ({
 
 const { POST } = await import("./route");
 
-const char = (id: string, category: string, gender: string, extra: Record<string, unknown> = {}) => ({
+const char = (id: string, category: string, tags: string[], extra: Record<string, unknown> = {}) => ({
   id,
   name: id,
   category,
-  gender,
+  tags,
   status: "approved",
   visibility: "public",
   creator_id: null,
@@ -39,11 +39,12 @@ beforeEach(() => {
   Object.assign(tables, {
     profiles: [{ id: "u1", is_adult: true, banned_at: null, nudges_enabled: true, display_name: "Ilia" }],
     characters: [
-      char("mara", "lover", "female"),
-      char("elena", "lover", "female"),
-      char("theo", "lover", "male"),
-      char("pip", "friend", "female"),
-      char("mine", "lover", "female", { creator_id: "u2", visibility: "private" }),
+      char("newton", "famous", ["Physics", "Mathematics"]),
+      char("curie", "famous", ["Chemistry", "Physics"]),
+      // Retired since the STEM pivot: never writes first, even from an old chat.
+      char("mara", "lover", ["Sweet"]),
+      char("shakespeare", "famous", ["Writers"]),
+      char("mine", "famous", ["Physics"], { creator_id: "u2", visibility: "private" }),
     ],
     chats: [],
     nudges: [],
@@ -51,20 +52,31 @@ beforeEach(() => {
 });
 
 describe("the visit's first popup", () => {
-  it("comes from a woman in the Lover category", async () => {
+  it("comes from a STEM tutor", async () => {
     for (let i = 0; i < 15; i++) {
       tables.nudges = [];
       const res = await call({ first: true });
       expect(res.status).toBe(200);
-      expect(["mara", "elena"]).toContain((await res.json()).characterId);
+      expect(["newton", "curie"]).toContain((await res.json()).characterId);
+    }
+  });
+
+  it("never comes from a retired pre-pivot character, even one the user chatted with", async () => {
+    tables.chats = [{ id: "c1", user_id: "u1", character_id: "mara", updated_at: "2026-09-28" }];
+    for (let i = 0; i < 10; i++) {
+      tables.nudges = [];
+      for (const body of [{ first: true }, {}]) {
+        const res = await call(body);
+        if (res.status === 200) expect(["newton", "curie"]).toContain((await res.json()).characterId);
+      }
     }
   });
 
   it("prefers one the user already chats with", async () => {
-    tables.chats = [{ id: "c1", user_id: "u1", character_id: "elena", updated_at: "2026-09-28" }];
+    tables.chats = [{ id: "c1", user_id: "u1", character_id: "curie", updated_at: "2026-09-28" }];
     for (let i = 0; i < 5; i++) {
       tables.nudges = [];
-      expect((await (await call({ first: true })).json()).characterId).toBe("elena");
+      expect((await (await call({ first: true })).json()).characterId).toBe("curie");
     }
   });
 

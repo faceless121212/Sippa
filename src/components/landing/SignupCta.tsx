@@ -1,6 +1,6 @@
 import { ArrowRight } from "@/components/icons";
 import Link from "next/link";
-import { appComingSoon } from "@/lib/paths";
+import { appComingSoon, appUrl } from "@/lib/paths";
 import { signupHref } from "@/lib/signup";
 import { BrandIcon } from "../BrandIcon";
 
@@ -26,7 +26,9 @@ export function SignupCta() {
             >
               Your first cup is on us.
             </h2>
-            <p className="mt-3 max-w-md text-lg font-bold text-black">30 free messages a day. No card.</p>
+            <p className="mt-3 max-w-md text-lg font-bold text-black">
+              30 free messages a day with any tutor. No card.
+            </p>
             {appComingSoon ? (
               <p className="mt-6 inline-flex rounded-xl bg-black px-5 py-3 font-bold text-white">
                 Opening soon — the app launches shortly.
@@ -34,7 +36,7 @@ export function SignupCta() {
             ) : (
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href={signupHref("/app/create")}
+                  href={signupHref("/app/explore")}
                   className="group inline-flex items-center gap-2 rounded-xl bg-black px-5 py-3 font-bold text-white transition-transform hover:-translate-y-0.5"
                 >
                   Create free account
@@ -44,10 +46,10 @@ export function SignupCta() {
                   />
                 </Link>
                 <Link
-                  href={signupHref("/app/explore")}
+                  href={appUrl("/app/explore")}
                   className="inline-flex items-center rounded-xl border-2 border-black px-5 py-3 font-bold transition-colors hover:bg-black/5"
                 >
-                  Meet the characters
+                  Meet the tutors
                 </Link>
               </div>
             )}

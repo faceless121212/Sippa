@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { buildMessages, buildSystem, MEMORY_HONESTY, SAFETY_RULES, type PromptCharacter } from "./prompt";
+import {
+  buildMessages,
+  buildSystem,
+  characterSheet,
+  MEMORY_HONESTY,
+  SAFETY_RULES,
+  TOOL_GUIDANCE,
+  type PromptCharacter,
+} from "./prompt";
 
 const character: PromptCharacter = {
   name: "Ren Kaito",
@@ -78,6 +86,31 @@ describe("buildSystem", () => {
   });
 });
 
+describe("STEM tutors", () => {
+  const newton: PromptCharacter = {
+    ...character,
+    name: "Isaac Newton",
+    age: null,
+    category: "famous",
+    famousType: "historical",
+    tags: ["Physics", "Mathematics", "Scientists"],
+  };
+
+  it("get teaching rules naming their subjects, with accuracy first and LaTeX math", () => {
+    const sheet = characterSheet(newton);
+    expect(sheet).toContain("You are a tutor for Physics and Math on Sippa");
+    expect(sheet).toMatch(/Correctness first/);
+    expect(sheet).toMatch(/Guide by default/);
+    expect(sheet).toMatch(/\$\.\.\.\$/);
+  });
+
+  it("non-tutors (and characters without subject tags) don't", () => {
+    expect(characterSheet(character)).not.toMatch(/You are a tutor/);
+    expect(characterSheet({ ...newton, tags: ["Writers"] })).not.toMatch(/You are a tutor/);
+    expect(characterSheet({ ...newton, tags: undefined })).not.toMatch(/You are a tutor/);
+  });
+});
+
 describe("buildMessages", () => {
   it("starts with a user turn even though chats open with the character", () => {
     const msgs = buildMessages([
@@ -101,5 +134,34 @@ describe("buildMessages", () => {
       { role: "user", content: "b" },
     ]);
     expect(merged).toEqual([{ role: "user", content: "a\n\nb" }]);
+  });
+});
+
+describe("tutor extras", () => {
+  const tutor: PromptCharacter = {
+    ...character,
+    category: "famous",
+    tags: ["Mathematics"],
+    name: "Leonhard Euler",
+  };
+
+  it("adds tool guidance to the cached sheet only when tools are on", () => {
+    const off = buildSystem(tutor, { memories: [], summary: "", notes: {} });
+    const on = buildSystem(tutor, { memories: [], summary: "", notes: {} }, { tools: true });
+    expect(off[1].text).not.toContain(TOOL_GUIDANCE);
+    expect(on[1].text).toContain(TOOL_GUIDANCE);
+    expect(on[1].cache_control).toEqual({ type: "ephemeral" });
+    expect(on).toHaveLength(off.length);
+  });
+
+  it("puts the learner note in the volatile context block", () => {
+    const b = buildSystem(tutor, {
+      memories: [],
+      summary: "",
+      notes: {},
+      learner: "<learner_model>x</learner_model>",
+    });
+    expect(b.at(-1)!.text).toContain("<learner_model>x</learner_model>");
+    expect(b[1].text).not.toContain("learner_model");
   });
 });

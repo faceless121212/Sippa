@@ -317,4 +317,160 @@ export const avatarLooks: Record<string, AvatarLook> = {
     style: "photo",
     look: "Japanese, long black hair tied back, calm eyes, dark indigo traditional kimono and hakama, katana at his side, misty mountain road with a wooden torii gate",
   },
+  // STEM tutors (pivot 2026-12). Painted, never photos.
+  "leonhard-euler": {
+    subject: "man",
+    ageText: "in his fifties",
+    look: "Leonhard Euler as in 18th-century portraits: soft cloth turban-style cap, round kind face, dark coat with white cravat, study with quill, ink and pages of formulas",
+  },
+  "carl-friedrich-gauss": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Carl Friedrich Gauss as in his famous 1840 portrait: black velvet cap, white hair, piercing blue eyes, dark coat, observatory with brass telescope",
+  },
+  "srinivasa-ramanujan": {
+    subject: "man",
+    ageText: "in his late twenties",
+    look: "Srinivasa Ramanujan as in his 1913 photograph: short dark hair, round gentle face, dark Western suit with white collar and tie, notebook filled with formulas, warm Cambridge study light",
+  },
+  hypatia: {
+    subject: "woman",
+    ageText: "in her forties",
+    look: "Hypatia of Alexandria as imagined in classical paintings: dark hair pinned up, white Greek himation draped over one shoulder, holding an astrolabe, Library of Alexandria with scrolls and columns",
+  },
+  archimedes: {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Archimedes as imagined in Renaissance oil paintings: head-and-shoulders, grey curly hair and beard, thoughtful face, fully clothed in a draped wool himation covering both shoulders, holding a pair of brass drafting dividers, scrolls with geometric diagrams, warm study with stone columns, ancient Greek setting with no modern objects",
+  },
+  "isaac-newton": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "Isaac Newton as in Godfrey Kneller's 1689 portrait: long grey-white curly hair, sharp features, dark gown with white collar, glass prism splitting light into a rainbow",
+  },
+  "galileo-galilei": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Galileo Galilei as in Justus Sustermans' 1636 portrait: grey beard, receding hair, dark robe with white collar, holding a brass telescope, starry Venetian night sky",
+  },
+  "michael-faraday": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "Michael Faraday as in his 1840s portraits: wavy brown hair, long sideburns, kind face, dark Victorian frock coat, laboratory with copper coils and a magnet",
+  },
+  "dmitri-mendeleev": {
+    subject: "man",
+    ageText: "in his fifties",
+    look: "Dmitri Mendeleev as in his famous portraits: long flowing grey hair and long beard, intense eyes, dark coat, large handwritten periodic table on the wall",
+  },
+  "antoine-lavoisier": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "Antoine Lavoisier as in Jacques-Louis David's 1788 portrait: powdered white wig, elegant black suit with lace cuffs, laboratory with glass flasks and a brass balance",
+  },
+  "john-dalton": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "John Dalton as in his 1830s portraits: white hair, plain dark Quaker coat with white cravat, calm face, blackboard with circles representing atoms",
+  },
+  "alan-turing": {
+    subject: "man",
+    ageText: "in his late thirties",
+    look: "Alan Turing as in his 1951 photograph: short dark wavy hair parted on the side, tweed jacket, tie, faint smile, room with a 1940s valve computer and paper tape",
+  },
+  "charles-babbage": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Charles Babbage as in his 1860 photograph: receding grey hair, grey side whiskers, stern face, dark Victorian suit, polished brass gears of the Difference Engine",
+  },
+  "george-boole": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "George Boole as in his 1860s portraits: dark hair, mutton-chop sideburns, gentle earnest face, dark Victorian suit, chalkboard with logic symbols",
+  },
+  euclid: {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Euclid of Alexandria as imagined in Renaissance paintings: grey beard, white Greek himation, holding a compass over a geometric diagram, columns of the Library of Alexandria",
+  },
+  "rene-descartes": {
+    subject: "man",
+    ageText: "in his fifties",
+    look: "René Descartes as in the Frans Hals portrait: shoulder-length dark hair, thin moustache, white collar on black 17th-century clothes, coordinate grid sketched on paper",
+  },
+  "blaise-pascal": {
+    subject: "man",
+    ageText: "in his thirties",
+    look: "Blaise Pascal as in 17th-century portraits: long dark wavy hair, thoughtful pale face, plain white collar, dark coat, brass mechanical calculator on the desk",
+  },
+  "emmy-noether": {
+    subject: "woman",
+    ageText: "in her forties",
+    look: "Emmy Noether as in 1920s photographs: dark hair pulled back, round wire-rimmed glasses, warm smile, simple dark dress, Göttingen lecture hall with algebra on the blackboard",
+  },
+  "pierre-de-fermat": {
+    subject: "man",
+    ageText: "in his fifties",
+    look: "Pierre de Fermat as in 17th-century portraits: long curled dark hair, small moustache, white lace collar, dark magistrate's robe, book of Diophantus with notes in the margin",
+  },
+  "james-clerk-maxwell": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "James Clerk Maxwell as in his 1870s photographs: dark curly hair, full dark beard, kind eyes, Victorian frock coat, colour wheel and electromagnetic field lines",
+  },
+  "johannes-kepler": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "Johannes Kepler as in 1610 portraits: short dark hair, pointed beard and moustache, white ruff collar, dark doublet, model of planetary orbits",
+  },
+  "max-planck": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Max Planck as in 1920s photographs: bald head, grey moustache, round glasses, high starched collar and dark suit, blackboard with equations",
+  },
+  "ernest-rutherford": {
+    subject: "man",
+    ageText: "in his fifties",
+    look: "Ernest Rutherford as in 1920s photographs: grey hair, bushy moustache, broad friendly face, tweed suit, laboratory with glass vacuum tubes",
+  },
+  "robert-boyle": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "Robert Boyle as in 17th-century portraits: long curled light-brown periwig, white cravat, dark coat, glass air pump apparatus",
+  },
+  "amedeo-avogadro": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Amedeo Avogadro as in 19th-century portraits: grey hair, clean-shaven, high white collar and dark coat, glass gas flasks on a Turin desk",
+  },
+  "louis-pasteur": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Louis Pasteur as in his 1880s portraits: grey hair and beard, serious kind eyes, dark suit, swan-neck glass flasks in a laboratory",
+  },
+  "humphry-davy": {
+    subject: "man",
+    ageText: "in his thirties",
+    look: "Humphry Davy as in his 1803 portrait: curly dark hair, youthful face, high white cravat, dark Regency coat, glowing electric arc and miner's safety lamp",
+  },
+  "gottfried-leibniz": {
+    subject: "man",
+    ageText: "in his fifties",
+    look: "Gottfried Wilhelm Leibniz as in 1700 portraits: large dark curled periwig, white lace cravat, dark coat, stepped-reckoner calculating machine",
+  },
+  "herman-hollerith": {
+    subject: "man",
+    ageText: "in his forties",
+    look: "Herman Hollerith as in 1890s photographs: dark hair, large handlebar moustache, high collar and dark suit, wooden punched-card tabulating machine",
+  },
+  "joseph-marie-jacquard": {
+    subject: "man",
+    ageText: "in his sixties",
+    look: "Joseph Marie Jacquard as in 19th-century portraits: grey hair, clean-shaven, dark coat with high collar, wooden Jacquard loom with chains of punched cards",
+  },
+  "charles-sanders-peirce": {
+    subject: "man",
+    ageText: "in his fifties",
+    look: "Charles Sanders Peirce as in 1890s photographs: grey hair, full grey beard, intense eyes, dark Victorian suit, notebook of logic diagrams",
+  },
 };

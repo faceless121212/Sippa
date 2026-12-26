@@ -8,6 +8,10 @@ import { complete, LlmUnavailableError, streamChat } from "@/lib/llm";
 import { asksIfHuman, claimsToBeMinor, isMinorSexualContent } from "@/lib/safety/content";
 import { countryFromHeaders, detectCrisis, helplinesFor } from "@/lib/safety/crisis";
 import { loadMemories, rememberFromMessage } from "./memory";
+import { isStemCharacter, subjectsOf } from "@/config/subjects";
+import { learnerNote } from "@/lib/tutor/learner-model";
+import { loadLearner, observeExchange } from "@/lib/tutor/learner";
+import { describeToolEvent, tutorToolkit } from "@/lib/tutor/tools";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -74,7 +78,7 @@ export async function loadChatContext(chatId: string): Promise<ChatContext> {
   const { data: c } = await admin
     .from("characters")
     .select(
-      "id,name,age,category,famous_type,hook,description,personality,speaking_style,backstory,first_message,example_dialogues,status,visibility,creator_id",
+      "id,name,age,category,tags,famous_type,hook,description,personality,speaking_style,backstory,first_message,example_dialogues,status,visibility,creator_id",
     )
     .eq("id", chat.character_id)
     .maybeSingle();
@@ -93,6 +97,7 @@ export async function loadChatContext(chatId: string): Promise<ChatContext> {
       name: c.name,
       age: c.age,
       category: c.category as CategoryId,
+      tags: (c.tags as string[] | null) ?? [],
       famousType: c.famous_type,
       hook: c.hook,
       description: c.description,
@@ -201,6 +206,8 @@ export async function deliverToChat(userId: string, characterId: string, content
 type Event =
   | { t: "user"; id: number }
   | { t: "d"; v: string }
+  /** A tutor tool call finished (calculator, constants), shown as a small "checked" line. */
+  | { t: "tool"; name: string; label: string; ok: boolean }
   | { t: "done"; id: number; remaining: number | null; xp?: number }
   | {
       t: "crisis";
@@ -345,8 +352,12 @@ export async function streamReply(
     gift?: number;
   },
 ): Promise<Response> {
-  // History, long-term memory and bond load together.
-  const [{ messages, recentCrisis }, memory, { data: bond }] = await Promise.all([
+  // STEM tutors get the calculator/constants tools and the shared learner model.
+  const tutor = isStemCharacter({ category: ctx.character.category, tags: ctx.character.tags });
+  const subjectIds = tutor ? subjectsOf(ctx.character.tags ?? []).map((s) => s.id) : [];
+
+  // History, long-term memory, bond and learner model load together.
+  const [{ messages, recentCrisis }, memory, { data: bond }, learnerRows] = await Promise.all([
     history(ctx),
     loadMemories(ctx.admin, ctx.userId, ctx.character.id, planLimits[ctx.plan].memories),
     ctx.admin
@@ -355,29 +366,44 @@ export async function streamReply(
       .eq("user_id", ctx.userId)
       .eq("character_id", ctx.character.id)
       .maybeSingle(),
+    tutor ? loadLearner(ctx.admin, ctx.userId) : Promise.resolve([]),
   ]);
   const level = bondLevel(bond?.xp ?? 0, ctx.character.category).level;
 
-  const system = buildSystem(ctx.character, {
-    // The name the user gave in chat wins over the profile name.
-    userName: memory.name ?? displayName(ctx.userName),
-    memories: memory.facts,
-    summary: ctx.chat.summary,
-    notes: {
-      asksIfHuman: asksIfHuman(opts.lastUserText),
-      userClaimsMinor: claimsToBeMinor(opts.lastUserText),
-      recentCrisis,
-      bond: bondPromptNote(level, ctx.character.category),
-      scene: ctx.chat.scene,
+  const system = buildSystem(
+    ctx.character,
+    {
+      // The name the user gave in chat wins over the profile name.
+      userName: memory.name ?? displayName(ctx.userName),
+      memories: memory.facts,
+      summary: ctx.chat.summary,
+      notes: {
+        asksIfHuman: asksIfHuman(opts.lastUserText),
+        userClaimsMinor: claimsToBeMinor(opts.lastUserText),
+        recentCrisis,
+        bond: bondPromptNote(level, ctx.character.category),
+        scene: ctx.chat.scene,
+      },
+      learner: tutor ? learnerNote(learnerRows, subjectIds) : null,
     },
-  });
+    { tools: tutor },
+  );
 
+  // Tool calls happen between text deltas; they're sent to the client as they finish.
+  let emit: ((event: Event) => void) | null = null;
   let result;
   try {
     result = streamChat({
       system,
       messages: buildMessages(messages, planLimits[ctx.plan].historyWindow),
       signal: opts.signal,
+      ...(tutor
+        ? {
+            tools: tutorToolkit,
+            onTool: (ev) =>
+              emit?.({ t: "tool", name: ev.name, label: describeToolEvent(ev), ok: !ev.isError }),
+          }
+        : {}),
     });
   } catch (e) {
     if (e instanceof LlmUnavailableError)
@@ -387,6 +413,7 @@ export async function streamReply(
 
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
+      emit = (event) => controller.enqueue(line(event));
       if (opts.userMessageId) controller.enqueue(line({ t: "user", id: opts.userMessageId }));
       let text = "";
       try {
@@ -422,6 +449,18 @@ export async function streamReply(
           }),
         );
         after(() => maybeSummarize(ctx.chat.id).catch((e) => console.error("summary:", e)));
+        // Update the learner model from this exchange (tutors only).
+        if (tutor && opts.gift === undefined && !final.refused) {
+          after(() =>
+            observeExchange({
+              userId: ctx.userId,
+              subjects: subjectIds,
+              tutorName: ctx.character.name,
+              userText: opts.lastUserText,
+              reply,
+            }).catch((e) => console.error("learner:", e)),
+          );
+        }
         // Learn lasting facts from what the user just said (not for gifts).
         if (opts.gift === undefined) {
           const previousCharacterLine = [...messages]
@@ -445,6 +484,7 @@ export async function streamReply(
         console.error("chat stream:", e);
         controller.enqueue(line({ t: "error", message: "The reply was interrupted. Try regenerating." }));
       } finally {
+        emit = null;
         controller.close();
       }
     },

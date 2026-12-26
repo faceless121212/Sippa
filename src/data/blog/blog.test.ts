@@ -1,22 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { seedCharacters as characters } from "@/data/characters";
+// Only STEM tutors have public pages since the STEM pivot; other ids 404.
+import { stemCharacters as characters } from "@/data/characters-stem";
 import type { Block } from "./types";
 import { getPost, posts, readingMinutes, relatedPosts } from ".";
 
 /** Site pages an article may link to, besides other posts and character pages. */
-const KNOWN_PATHS = new Set([
-  "/",
-  "/love",
-  "/friends",
-  "/history",
-  "/quiz/love",
-  "/quiz/friends",
-  "/quiz/history",
-  "/blog",
-  "/app",
-  "/app/create",
-  "/app/explore",
-]);
+const KNOWN_PATHS = new Set(["/", "/blog", "/guides", "/app", "/app/create", "/app/explore"]);
 
 function texts(b: Block): string[] {
   switch (b.type) {

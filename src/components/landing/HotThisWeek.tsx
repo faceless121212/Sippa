@@ -1,7 +1,7 @@
 import { Flame, Sparkles } from "@/components/icons";
 import { showUsageStats } from "@/config/site";
 import Link from "next/link";
-import { signupHref } from "@/lib/signup";
+import { appUrl } from "@/lib/paths";
 import { hotThisWeek } from "@/data/landing";
 import { CharacterCard } from "../CharacterCard";
 
@@ -22,17 +22,21 @@ export function HotThisWeek() {
             {showUsageStats ? "Hot this week" : "Staff picks"}
           </h2>
         </div>
-        <Link
-          href={signupHref("/app/explore")}
-          className="text-primary-ink shrink-0 font-bold hover:underline"
-        >
+        <Link href={appUrl("/app/explore")} className="text-primary-ink shrink-0 font-bold hover:underline">
           View all
         </Link>
       </div>
       <ol className="no-scrollbar -mx-4 mt-6 flex snap-x gap-3 overflow-x-auto px-4 pt-3 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-6">
         {hotThisWeek.map((c, i) => (
           <li key={c.id} className="w-40 shrink-0 snap-start sm:w-auto">
-            <CharacterCard character={c} className="h-full" rank={showUsageStats ? i + 1 : undefined} minimal />
+            <Link href={appUrl(`/app/c/${c.id}`)} className="block h-full rounded-xl">
+              <CharacterCard
+                character={c}
+                className="h-full"
+                rank={showUsageStats ? i + 1 : undefined}
+                minimal
+              />
+            </Link>
           </li>
         ))}
       </ol>

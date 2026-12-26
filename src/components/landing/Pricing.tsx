@@ -19,7 +19,11 @@ export function Pricing() {
   const paid = (monthly: number, perYear: number) => ({
     price: formatPrice(yearly ? perYear : monthly),
     period: yearly ? "per year" : "per month",
-    note: yearly ? `${formatPrice(perYear / 12)} / month, billed yearly` : undefined,
+    // Both prices are always in the HTML, so crawlers and AI search (which don't click the
+    // toggle) still see the yearly plan.
+    note: yearly
+      ? `${formatPrice(perYear / 12)} / month, billed yearly`
+      : `or ${formatPrice(perYear)} per year (${formatPrice(perYear / 12)} / month)`,
   });
 
   return (

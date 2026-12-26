@@ -11,7 +11,7 @@ import { extractFacts } from "../src/lib/chat/memory";
 import { buildMessages, buildSystem } from "../src/lib/chat/prompt";
 import { CHAT_MODEL } from "../src/lib/llm";
 
-const character = characterById("ren-kaito")!;
+const character = characterById("isaac-newton")!;
 const sheet = {
   name: character.name,
   age: character.age ?? null,

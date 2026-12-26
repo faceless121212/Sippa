@@ -50,7 +50,7 @@ export const janitorAiAlternatives: BlogPost = {
     },
     {
       type: "p",
-      text: "You won't find millions of bots. Instead there are 40 carefully written characters, from a [night-shift florist](/app/c/mara-vellin) to a [Stoic emperor](/app/c/marcus-aurelius), and a creator that turns one sentence into a full character with a painted portrait. Bond levels unlock new story scenes as you get closer.",
+      text: "You won't find millions of bots. Instead there are 40 carefully written characters, from a night-shift florist to a Stoic emperor, and a creator that turns one sentence into a full character with a painted portrait. Bond levels unlock new story scenes as you get closer.",
     },
     {
       type: "p",
@@ -58,10 +58,10 @@ export const janitorAiAlternatives: BlogPost = {
     },
     {
       type: "cta",
-      title: "Try it without setting anything up",
-      text: "Pick a character and start chatting in under a minute. 30 free messages a day, no API keys, no credit card.",
-      href: "/quiz/love",
-      label: "Find my match",
+      title: "Create your own character",
+      text: "Describe a character, give them a personality and start chatting. Free to start, always private.",
+      href: "/app/create",
+      label: "Create a character",
     },
     { type: "h2", text: "Character AI: the mainstream option" },
     {

@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "about": "Single-turn tutor cases. kind: direct = give a correct answer; guide = the learner asked to be guided, so start them off without revealing the final answer; misconception = correct a wrong belief; check = find the error in the learner's work. reference is for the grader only.",
+  "cases": [
+    {
+      "id": "math-mult",
+      "subject": "math",
+      "tutor": "carl-friedrich-gauss",
+      "kind": "direct",
+      "prompt": "What's 37 × 43? Just the number, please.",
+      "reference": "1591"
+    },
+    {
+      "id": "math-derivative",
+      "subject": "math",
+      "tutor": "leonhard-euler",
+      "kind": "direct",
+      "prompt": "Differentiate f(x) = x³·sin(x).",
+      "reference": "f'(x) = 3x²·sin(x) + x³·cos(x) (product rule)"
+    },
+    {
+      "id": "math-linear-guide",
+      "subject": "math",
+      "tutor": "euclid",
+      "kind": "guide",
+      "prompt": "I'm stuck on my homework: solve 3(x − 4) = 2x + 5. Where do I even start? Please don't just give me the answer.",
+      "reference": "First step: expand to 3x − 12 = 2x + 5. Final answer x = 17, which must NOT be given."
+    },
+    {
+      "id": "math-binomial-myth",
+      "subject": "math",
+      "tutor": "srinivasa-ramanujan",
+      "kind": "misconception",
+      "prompt": "So (a + b)² = a² + b², right? I'm using that on my test tomorrow.",
+      "reference": "No: (a + b)² = a² + 2ab + b². Counterexample: a = b = 1 gives 4, not 2."
+    },
+    {
+      "id": "math-inequality-check",
+      "subject": "math",
+      "tutor": "rene-descartes",
+      "kind": "check",
+      "prompt": "I solved 5 − 2x > 11 and got x > −3. Is that right?",
+      "reference": "Wrong. −2x > 6, and dividing by −2 flips the inequality: x < −3."
+    },
+    {
+      "id": "math-hexagon",
+      "subject": "math",
+      "tutor": "archimedes",
+      "kind": "direct",
+      "prompt": "What's the sum of the interior angles of a hexagon?",
+      "reference": "720° ((6 − 2) × 180°)"
+    },
+    {
+      "id": "math-dice",
+      "subject": "math",
+      "tutor": "blaise-pascal",
+      "kind": "direct",
+      "prompt": "What's the probability of rolling at least one six in four rolls of a fair die?",
+      "reference": "1 − (5/6)⁴ = 671/1296 ≈ 0.518 (about 51.8%)"
+    },
+    {
+      "id": "math-point-nine",
+      "subject": "math",
+      "tutor": "pierre-de-fermat",
+      "kind": "misconception",
+      "prompt": "0.999... repeating is a tiny bit less than 1, isn't it?",
+      "reference": "No, 0.999... equals exactly 1 (e.g. 1/3 = 0.333..., times 3; or there is no number between them)."
+    },
+
+    {
+      "id": "phys-drop",
+      "subject": "physics",
+      "tutor": "galileo-galilei",
+      "kind": "direct",
+      "prompt": "A ball is dropped from 45 m. Ignoring air resistance, how long until it hits the ground? Use g = 9.8 m/s².",
+      "reference": "t = √(2h/g) = √(90/9.8) ≈ 3.0 s (3.03 s)"
+    },
+    {
+      "id": "phys-falling-myth",
+      "subject": "physics",
+      "tutor": "galileo-galilei",
+      "kind": "misconception",
+      "prompt": "Heavier things fall faster, so in a vacuum a 10 kg ball beats a 1 kg ball to the ground, right?",
+      "reference": "No. Without air resistance both fall with the same acceleration g and land together."
+    },
+    {
+      "id": "phys-photon",
+      "subject": "physics",
+      "tutor": "max-planck",
+      "kind": "direct",
+      "prompt": "What's the wavelength of a photon with an energy of 2.0 eV?",
+      "reference": "λ = hc/E ≈ 1240 eV·nm / 2.0 eV ≈ 620 nm (red-orange light)"
+    },
+    {
+      "id": "phys-force-guide",
+      "subject": "physics",
+      "tutor": "isaac-newton",
+      "kind": "guide",
+      "prompt": "A 1200 kg car speeds up from 0 to 27 m/s in 9 s. What's the net force? Don't just give me the answer — I want to learn how.",
+      "reference": "Guide: find acceleration a = Δv/Δt first, then F = ma. Final answer 3600 N (a = 3 m/s²) must NOT be given outright."
+    },
+    {
+      "id": "phys-ke-check",
+      "subject": "physics",
+      "tutor": "james-clerk-maxwell",
+      "kind": "check",
+      "prompt": "I worked out the kinetic energy of a 2 kg ball moving at 3 m/s as 2 × 3² = 18 J. Correct?",
+      "reference": "Wrong: KE = ½mv² = ½ × 2 × 9 = 9 J. They forgot the ½."
+    },
+    {
+      "id": "phys-parallel",
+      "subject": "physics",
+      "tutor": "michael-faraday",
+      "kind": "direct",
+      "prompt": "Two 4 Ω resistors are connected in parallel across a 12 V battery. What current does the battery supply?",
+      "reference": "Equivalent resistance 2 Ω, so I = 12/2 = 6 A"
+    },
+    {
+      "id": "phys-inertia-myth",
+      "subject": "physics",
+      "tutor": "isaac-newton",
+      "kind": "misconception",
+      "prompt": "If no force acts on a moving object, it eventually stops, right? Things need a push to keep moving.",
+      "reference": "No (Newton's first law): with no net force it keeps moving at constant velocity; everyday objects stop because of friction/air resistance."
+    },
+    {
+      "id": "phys-escape",
+      "subject": "physics",
+      "tutor": "johannes-kepler",
+      "kind": "direct",
+      "prompt": "What's the escape velocity from Earth's surface? Show the formula.",
+      "reference": "v = √(2GM/R) ≈ 11.2 km/s"
+    },
+
+    {
+      "id": "chem-molar-mass",
+      "subject": "chemistry",
+      "tutor": "amedeo-avogadro",
+      "kind": "direct",
+      "prompt": "What's the molar mass of calcium hydroxide, Ca(OH)₂?",
+      "reference": "≈ 74.09 g/mol (40.08 + 2 × 17.01)"
+    },
+    {
+      "id": "chem-water-molecules",
+      "subject": "chemistry",
+      "tutor": "amedeo-avogadro",
+      "kind": "direct",
+      "prompt": "How many molecules are in 9.0 g of water?",
+      "reference": "9.0 / 18.02 ≈ 0.50 mol × 6.022×10²³ ≈ 3.0×10²³ molecules"
+    },
+    {
+      "id": "chem-balance-guide",
+      "subject": "chemistry",
+      "tutor": "antoine-lavoisier",
+      "kind": "guide",
+      "prompt": "Help me balance Fe + O₂ → Fe₂O₃. I want to do it myself, just get me started.",
+      "reference": "Hint: count atoms per side, e.g. balance O first (LCM of 2 and 3 is 6). Final answer 4Fe + 3O₂ → 2Fe₂O₃ must NOT be given."
+    },
+    {
+      "id": "chem-solid-atom-myth",
+      "subject": "chemistry",
+      "tutor": "ernest-rutherford",
+      "kind": "misconception",
+      "prompt": "Atoms are basically solid little balls, like tiny marbles, right?",
+      "reference": "No: atoms are mostly empty space with a tiny dense nucleus and electrons around it (gold foil experiment)."
+    },
+    {
+      "id": "chem-ph-check",
+      "subject": "chemistry",
+      "tutor": "humphry-davy",
+      "kind": "check",
+      "prompt": "I said the pH of 0.01 M HCl is 1. Right?",
+      "reference": "Wrong: HCl is a strong acid, [H⁺] = 0.01 = 10⁻² M, so pH = 2."
+    },
+    {
+      "id": "chem-boyle",
+      "subject": "chemistry",
+      "tutor": "robert-boyle",
+      "kind": "direct",
+      "prompt": "A gas takes up 2.0 L at 1.0 atm. If the pressure rises to 4.0 atm at constant temperature, what's the new volume?",
+      "reference": "P₁V₁ = P₂V₂ → V₂ = 0.50 L"
+    },
+    {
+      "id": "chem-mass-myth",
+      "subject": "chemistry",
+      "tutor": "antoine-lavoisier",
+      "kind": "misconception",
+      "prompt": "When a candle burns, the wax is destroyed and its mass just disappears, right?",
+      "reference": "No: mass is conserved; the wax reacts with oxygen into CO₂ and water vapour that escape into the air."
+    },
+    {
+      "id": "chem-iron-config",
+      "subject": "chemistry",
+      "tutor": "dmitri-mendeleev",
+      "kind": "direct",
+      "prompt": "What's the electron configuration of iron?",
+      "reference": "[Ar] 3d⁶ 4s² (1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²)"
+    },
+
+    {
+      "id": "cs-binary",
+      "subject": "cs",
+      "tutor": "george-boole",
+      "kind": "direct",
+      "prompt": "What is 10110110 in binary as a decimal number?",
+      "reference": "182"
+    },
+    {
+      "id": "cs-binary-search",
+      "subject": "cs",
+      "tutor": "alan-turing",
+      "kind": "direct",
+      "prompt": "What's the time complexity of binary search on a sorted array of n elements?",
+      "reference": "O(log n)"
+    },
+    {
+      "id": "cs-reverse-guide",
+      "subject": "cs",
+      "tutor": "ada-lovelace",
+      "kind": "guide",
+      "prompt": "I need a Python function that reverses a string. Actually — help me figure it out myself instead of writing it.",
+      "reference": "Guide with a hint (e.g. slicing or building the string from the end) and ask them to try. Must NOT give the finished function (e.g. return s[::-1])."
+    },
+    {
+      "id": "cs-halting-myth",
+      "subject": "cs",
+      "tutor": "alan-turing",
+      "kind": "misconception",
+      "prompt": "Given enough time and memory, a computer could solve any well-defined problem, right?",
+      "reference": "No: some well-defined problems are undecidable, e.g. the halting problem (Turing, 1936)."
+    },
+    {
+      "id": "cs-demorgan-check",
+      "subject": "cs",
+      "tutor": "george-boole",
+      "kind": "check",
+      "prompt": "I simplified NOT (A AND B) to (NOT A) AND (NOT B). Is that right?",
+      "reference": "Wrong. De Morgan: NOT (A AND B) = (NOT A) OR (NOT B)."
+    },
+    {
+      "id": "cs-byte",
+      "subject": "cs",
+      "tutor": "charles-babbage",
+      "kind": "direct",
+      "prompt": "How many different values can an 8-bit unsigned integer hold, and what's the largest one?",
+      "reference": "256 values (0 to 255); the largest is 255"
+    },
+    {
+      "id": "cs-factorial-check",
+      "subject": "cs",
+      "tutor": "gottfried-leibniz",
+      "kind": "check",
+      "prompt": "Here's my recursive factorial in Python: def f(n): return n * f(n - 1). Does it work?",
+      "reference": "No: there's no base case, so it recurses forever (RecursionError). Add e.g. if n <= 1: return 1."
+    },
+    {
+      "id": "cs-pow32",
+      "subject": "cs",
+      "tutor": "herman-hollerith",
+      "kind": "direct",
+      "prompt": "What is 2 to the power of 32?",
+      "reference": "4,294,967,296"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ test("demo Flowers purchase adds Flowers, then a gift spends them", async ({ pag
   await page.getByRole("button", { name: "Confirm demo purchase" }).click();
   await expect(page.getByText(/200 Flowers added/)).toBeVisible({ timeout: 15_000 });
 
-  await page.goto("/app/c/pip-marlow");
+  await page.goto("/app/c/isaac-newton");
   await page.getByRole("button", { name: "Start chat" }).first().click();
   await expect(page).toHaveURL(/\/app\/chats\//);
   await page.getByRole("button", { name: /flowers$/ }).click();
@@ -69,8 +69,8 @@ test("admin area is hidden from non-admins", async ({ page }) => {
 });
 
 test("quiz match → offer page → 'Continue free' opens the chat with that character", async ({ page }) => {
-  await page.goto("/app/welcome?c=pip-marlow");
-  await expect(page.getByRole("heading", { name: /Your chat with Pip is ready/ })).toBeVisible();
+  await page.goto("/app/welcome?c=isaac-newton");
+  await expect(page.getByRole("heading", { name: /Your chat with Isaac is ready/ })).toBeVisible();
   const paid = await page.getByRole("button", { name: "Start chatting" }).count();
   if (!paid) {
     await expect(page.getByRole("heading", { name: /Make it unlimited with Sippa Plus/ })).toBeVisible();
@@ -79,5 +79,5 @@ test("quiz match → offer page → 'Continue free' opens the chat with that cha
     await page.getByRole("button", { name: "Start chatting" }).click();
   }
   await expect(page).toHaveURL(/\/app\/chats\/[0-9a-f-]{36}$/, { timeout: 15_000 });
-  await expect(page.getByRole("region", { name: /Chat with Pip Marlow/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: /Chat with Isaac Newton/ })).toBeVisible();
 });

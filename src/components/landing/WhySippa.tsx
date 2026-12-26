@@ -1,9 +1,9 @@
-import { Ban, Brain, Lock } from "@/components/icons";
+import { Brain, Lock, Sparkles } from "@/components/icons";
 import { whySippa } from "@/data/landing";
 
 const icons = {
   brain: Brain,
-  ban: Ban,
+  sparkles: Sparkles,
   lock: Lock,
 } as const;
 
@@ -14,7 +14,7 @@ export function WhySippa() {
         id="why-title"
         className="font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-[44px] sm:leading-[1.05]"
       >
-        Built for long conversations
+        A tutor that knows you
       </h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-3">
         {whySippa.map((item) => {

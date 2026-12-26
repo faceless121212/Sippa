@@ -44,9 +44,9 @@ function siteUrl(): string {
 
 export const siteConfig = {
   name: "Sippa",
-  tagline: "Brew your perfect companion.",
+  tagline: "Learn STEM from the greatest minds.",
   description:
-    "Chat with AI characters who feel real — or brew your own in seconds. Lovers, friends and famous minds, on web and phone.",
+    "AI tutors for math, physics, chemistry and computer science — learn step by step from Newton, Curie, Euler, Turing and more. Free to start.",
   url: siteUrl(),
   minimumAge: 18,
   loverMinimumCharacterAge: 21,
@@ -95,7 +95,7 @@ export const planFeatures: Record<Plan, string[]> = {
   free: [
     "30 messages a day",
     "3 free character creations",
-    "Characters remember what you tell them",
+    "Tutors remember your progress",
     "One light ad, never mid-chat",
   ],
   plus: ["Unlimited messages", "Unlimited character creations", "300 Flowers a month", "No ads"],

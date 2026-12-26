@@ -33,7 +33,9 @@ function seed() {
   const characters = ["pip", "marie", "mara"].map((id, i) => ({
     id,
     name: id,
-    category: id === "mara" ? "lover" : "friend",
+    // "mara" is a retired pre-pivot Lover character; the others are STEM tutors.
+    category: id === "mara" ? "lover" : "famous",
+    tags: id === "mara" ? ["Sweet"] : ["Physics"],
     status: "approved",
     visibility: "public",
     creator_id: null,
@@ -76,7 +78,7 @@ describe("page loaders stay within their round-trip budget", () => {
   it("Moments feed: 2 rounds for a signed-in user, with likes and age rules applied", async () => {
     const { result, rounds } = await fake.rounds(() => getFeed({ userId: "u1", adult: false }, 10));
     expect(rounds).toBeLessThanOrEqual(2);
-    expect(result.map((m) => m.character.id)).not.toContain("mara"); // Lover hidden from non-verified
+    expect(result.map((m) => m.character.id)).not.toContain("mara"); // retired since the STEM pivot
     expect(result.find((m) => m.id === "m0")?.liked).toBe(true);
   });
 

@@ -55,4 +55,21 @@ describe("AI provider switch", () => {
     );
     expect(text).toMatch(/I'm an AI character/);
   });
+
+  it("demo replies check arithmetic with the real calculator when tools are on", async () => {
+    vi.stubEnv("SIPPA_OFFLINE_AI", "1");
+    const { tutorToolkit } = await import("./tutor/tools");
+    const events: { name: string; output: string }[] = [];
+    const out = streamChat({
+      ...req("what is 37 * 43?"),
+      tools: tutorToolkit,
+      onTool: (e) => events.push(e),
+    });
+    let text = "";
+    for await (const d of out.deltas) text += d;
+    expect(events).toEqual([
+      { name: "calculate", input: { expression: "37 * 43" }, output: "1591", isError: false },
+    ]);
+    expect(text).toContain("Checked: 37 * 43 = 1591");
+  });
 });

@@ -1,10 +1,13 @@
 /**
- * Upserts the 24 official seed characters (src/data/characters.ts).
+ * Upserts the official seed characters (the STEM tutors) (src/data/characters.ts).
  *   npm run db:seed
  * Safe to re-run: existing rows are updated, counts included.
  */
 import postgres from "postgres";
 import { seedCharacters } from "../src/data/characters";
+import generatedPortraits from "../src/data/avatar-manifest.json";
+
+const hasPortrait = new Set<string>(generatedPortraits);
 
 async function main() {
   const url = process.env.SUPABASE_DB_URL;
@@ -27,7 +30,8 @@ async function main() {
       first_message: c.firstMessage,
       example_dialogues: sql.json(c.exampleDialogues),
       tags: c.tags,
-      avatar_url: `/characters/${c.id}.jpg`,
+      // Only point at portraits that exist; re-run after `npm run avatars` to fill the rest.
+      avatar_url: hasPortrait.has(c.id) ? `/characters/${c.id}.jpg` : null,
       visibility: "public",
       status: "approved",
       message_count: c.messages,

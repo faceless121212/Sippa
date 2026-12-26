@@ -4,7 +4,7 @@ test.beforeEach(async ({ context }) => {
   await context.addCookies([{ name: "sippa_consent", value: "essential", url: "http://localhost:3100" }]);
 });
 
-test("explore lists characters, filters by category and loads more on scroll", async ({ page }) => {
+test("explore lists tutors, filters by subject and loads more on scroll", async ({ page }) => {
   await page.goto("/app/explore");
   await expect(page.getByRole("heading", { name: "Explore" })).toBeVisible();
   const cards = page.locator("main li a[href^='/app/c/']");
@@ -13,29 +13,28 @@ test("explore lists characters, filters by category and loads more on scroll", a
   await expect(cards).not.toHaveCount(12); // infinite scroll fetched more
 
   await page
-    .getByRole("link", { name: /Famous/ })
-    .first()
+    .getByRole("navigation", { name: "Subjects" })
+    .getByRole("link", { name: /Computer Science/ })
     .click();
-  await expect(page).toHaveURL(/category=famous/);
-  await expect(page.getByText("Marcus Aurelius")).toBeVisible();
-  await expect(page.getByText("Pip Marlow")).toHaveCount(0);
+  await expect(page).toHaveURL(/tag=Computer\+Science/);
+  await expect(page.getByText("Alan Turing")).toBeVisible();
+  await expect(page.getByText("Michael Faraday")).toHaveCount(0);
 });
 
-test("Lover is hidden from signed-out visitors (18+ gate)", async ({ page }) => {
-  await page.goto("/app/explore");
-  await expect(page.getByRole("navigation", { name: "Categories" }).getByText("Lover")).toHaveCount(0);
-  await expect(page.getByText("Mara Vellin")).toHaveCount(0);
-
+test("retired pre-pivot characters are gone", async ({ page }) => {
   await page.goto("/app/explore?category=lover");
-  await expect(page.getByText("Lover is 18+")).toBeVisible();
-
-  await page.goto("/app/c/mara-vellin");
-  await expect(page.getByText("This character is 18+")).toBeVisible();
+  await expect(page.getByText("Mara Vellin")).toHaveCount(0);
+  expect((await page.goto("/app/c/mara-vellin"))?.status()).toBe(404);
+  expect((await page.goto("/app/c/william-shakespeare"))?.status()).toBe(404);
 });
 
 test("character page shows sheet, AI disclosure and actions", async ({ page }) => {
   await page.goto("/app/c/marie-curie");
   await expect(page.getByRole("heading", { level: 1, name: /Marie Curie/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Chemistry · Historical" })).toHaveAttribute(
+    "href",
+    "/app/explore?tag=Chemistry",
+  );
   await expect(page.getByText("You're chatting with an AI character")).toBeVisible();
   // Visitors are sent to sign-up (new accounts), with a way back to this character.
   await expect(page.getByRole("link", { name: "Start chat" })).toHaveAttribute("href", /\/signup\?next=/);

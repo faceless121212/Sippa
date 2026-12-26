@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowUp,
   Bot,
+  Check,
   Brain,
   Pencil,
   Plus,
@@ -36,6 +37,8 @@ export type ChatMessage = {
   content: string;
   rating?: 1 | -1 | null;
   streaming?: boolean;
+  /** Tutor tool checks made while writing this reply ("calculated 3*4 → 12"). Session only. */
+  checks?: { label: string; ok: boolean }[];
   /** Stable React key for messages created in this session (ids change when the server confirms them). */
   ckey?: string;
 };
@@ -170,6 +173,14 @@ export function ChatView(props: Props) {
               setMessages((m) => m.map((x) => (x.id === optimisticUser.id ? { ...x, id: e.id } : x)));
             } else if (e.t === "d") {
               setMessages((m) => m.map((x) => (x.id === replyId ? { ...x, content: x.content + e.v } : x)));
+            } else if (e.t === "tool") {
+              setMessages((m) =>
+                m.map((x) =>
+                  x.id === replyId
+                    ? { ...x, checks: [...(x.checks ?? []), { label: e.label, ok: e.ok }] }
+                    : x,
+                ),
+              );
             } else if (e.t === "done") {
               setMessages((m) => m.map((x) => (x.id === replyId ? { ...x, id: e.id, streaming: false } : x)));
               if (e.remaining !== undefined && e.remaining !== null) setRemaining(e.remaining);
@@ -233,7 +244,12 @@ export function ChatView(props: Props) {
     if (!start || start.c !== character.id) return;
     clearQuizStart();
     const fresh = messages.length === 1 && messages[0].role === "assistant";
-    if (start.r && fresh) run(`/api/chats/${chatId}/messages`, { content: start.r, useBeans }, { id: tempId--, role: "user", content: start.r });
+    if (start.r && fresh)
+      run(
+        `/api/chats/${chatId}/messages`,
+        { content: start.r, useBeans },
+        { id: tempId--, role: "user", content: start.r },
+      );
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on open
   }, []);
 
@@ -429,6 +445,7 @@ export function ChatView(props: Props) {
                           <MessageText text={m.content} />
                         )}
                       </div>
+                      {m.checks?.length ? <ToolChecks checks={m.checks} /> : null}
                       {!m.streaming && m.id > 0 && (
                         <div className="text-muted mt-1 flex items-center gap-0.5">
                           <IconButton
@@ -877,4 +894,23 @@ function SmoothText({ text }: { text: string }) {
   }, [text]);
 
   return <MessageText text={text.slice(0, shown)} />;
+}
+
+/** What the tutor verified with its tools while writing the reply. */
+function ToolChecks({ checks }: { checks: { label: string; ok: boolean }[] }) {
+  return (
+    <details className="text-muted mt-1 text-xs">
+      <summary className="hover:text-text inline-flex cursor-pointer list-none items-center gap-1 select-none">
+        <Check className="text-primary h-3.5 w-3.5" aria-hidden />
+        Checked with {checks.length === 1 ? "a tool" : `${checks.length} tools`}
+      </summary>
+      <ul className="mt-1 space-y-0.5 pl-5">
+        {checks.map((c, i) => (
+          <li key={i} className="font-mono break-words">
+            {c.ok ? "✓" : "–"} {c.label.slice(0, 160)}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
 }

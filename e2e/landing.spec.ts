@@ -7,35 +7,38 @@ test.beforeEach(async ({ context }) => {
 
 test("renders all landing sections without horizontal scroll", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("remember you");
-  for (const id of ["vibes", "creator", "why", "hot", "pricing", "faq", "join"]) {
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("greatest minds");
+  for (const id of ["subjects", "why", "hot", "pricing", "faq", "join"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
-test("category tabs switch sample characters and deep links", async ({ page }) => {
+test("subject tabs switch tutors and link to that subject", async ({ page }) => {
   await page.goto("/");
   const panel = page.getByRole("tabpanel");
-  await expect(page.getByRole("tab", { name: /Lover/ })).toHaveAttribute("aria-selected", "true");
-  await expect(panel).toContainText("Mara Vellin");
+  await expect(page.getByRole("tab", { name: /Math/ })).toHaveAttribute("aria-selected", "true");
+  await expect(panel).toContainText("Leonhard Euler");
 
-  await page.getByRole("tab", { name: /Famous/ }).click();
-  await expect(panel).toContainText("Ada Lovelace");
-  await expect(panel.getByRole("link", { name: /2-minute quiz/ })).toHaveAttribute("href", "/quiz/history");
+  await page.getByRole("tab", { name: /Chemistry/ }).click();
+  await expect(panel).toContainText("Marie Curie");
+  await expect(panel.getByRole("link", { name: /Learn Chemistry/ })).toHaveAttribute(
+    "href",
+    "/app/explore?tag=Chemistry",
+  );
 
   // Arrow-key navigation (WAI-ARIA tabs pattern).
-  await page.getByRole("tab", { name: /Famous/ }).press("ArrowLeft");
-  await expect(page.getByRole("tab", { name: /Friend/ })).toBeFocused();
-  await expect(panel).toContainText("Pip Marlow");
+  await page.getByRole("tab", { name: /Chemistry/ }).press("ArrowLeft");
+  await expect(page.getByRole("tab", { name: /Physics/ })).toBeFocused();
+  await expect(panel).toContainText("Isaac Newton");
 });
 
-test("creator demo brews a pre-made character", async ({ page }) => {
+test("the hero's sample lesson renders real math", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("Who do you want to talk to?").fill("someone to date who runs a bookshop");
-  await page.getByRole("button", { name: "Brew", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Isla Maren/ })).toBeVisible();
+  const lesson = page.getByRole("figure", { name: /Sample lesson/ });
+  await expect(lesson).toContainText("Isaac Newton");
+  await expect(lesson.locator(".katex").first()).toBeVisible();
 });
 
 test("pricing toggle shows yearly price", async ({ page }) => {
@@ -57,7 +60,7 @@ test("FAQ answers expand", async ({ page }) => {
   await expect(page.getByText(/Adults 18\+/)).toBeVisible();
 });
 
-test("every call-to-action on the landing page leads to sign-up or a quiz", async ({ page }) => {
+test("every call-to-action on the landing page leads to sign-up or into the app", async ({ page }) => {
   await page.goto("/");
   const ctas = page.locator(
     "main a[class*='rounded'], header a[class*='bg-primary'], main a:has-text('View all')",
@@ -66,13 +69,20 @@ test("every call-to-action on the landing page leads to sign-up or a quiz", asyn
   expect(count).toBeGreaterThan(8);
   for (let i = 0; i < count; i++) {
     const href = await ctas.nth(i).getAttribute("href");
-    if (href?.startsWith("#")) continue; // in-page anchors (nav) aren't CTAs
-    // Sign-up, or the no-sign-up quiz funnel (ad → quiz → match → sign-up).
-    expect(href, await ctas.nth(i).innerText()).toMatch(/^(\/signup\?next=|\/quiz\/(love|friends|history)$)/);
+    if (href?.startsWith("#")) continue; // in-page anchors (nav, "Pick a subject") aren't CTAs
+    // Sign-up, or straight to the public tutors (Explore and tutor pages need no account).
+    expect(href, await ctas.nth(i).innerText()).toMatch(/^(\/signup\?next=|\/app\/(explore|c\/))/);
   }
-  await page.getByRole("link", { name: "Create your character" }).first().click();
-  await expect(page).toHaveURL(/\/signup\?next=%2Fapp%2Fcreate/);
+  await page.getByRole("link", { name: "Start free" }).first().click();
+  await expect(page).toHaveURL(/\/signup\?next=%2Fapp%2Fexplore/);
   await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
+});
+
+test("retired audience pages redirect home", async ({ page }) => {
+  for (const path of ["/love", "/friends", "/history", "/quiz/love"]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL(/\/$/);
+  }
 });
 
 test("waitlist API rejects bad input", async ({ request }) => {
