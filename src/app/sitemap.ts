@@ -4,6 +4,7 @@ import { listIndexableCharacters } from "@/lib/characters";
 import { exploreHref } from "@/lib/explore-params";
 import { subjects } from "@/config/subjects";
 import { legalSlugs } from "./legal/[slug]/content";
+import { guides } from "@/content/guides";
 
 // Rebuilt hourly so new public characters show up without a deploy.
 export const revalidate = 3600;
@@ -38,6 +39,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(c.lastModified ? { lastModified: c.lastModified } : {}),
       changeFrequency: "weekly" as const,
       priority: 0.7,
+    })),
+    { url: url("/guides"), changeFrequency: "weekly" as const, priority: 0.8 },
+    ...guides.map((g) => ({
+      url: url(`/guides/${g.slug}`),
+      lastModified: g.updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     ...legalSlugs.map((slug) => ({
       url: url(`/legal/${slug}`),

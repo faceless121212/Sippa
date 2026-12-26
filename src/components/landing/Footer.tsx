@@ -5,6 +5,13 @@ import { appUrl } from "@/lib/paths";
 import { siteConfig } from "@/config/site";
 import { Logo } from "../Logo";
 
+const learn = [
+  { href: "/guides", label: "All guides" },
+  { href: "/guides/brilliant-review", label: "Brilliant review" },
+  { href: "/guides/best-ai-for-math", label: "Best AI for math" },
+  { href: "/guides/ai-for-learning", label: "How to learn with AI" },
+];
+
 const legal = [
   { href: "/legal/privacy", label: "Privacy Policy" },
   { href: "/legal/terms", label: "Terms of Service" },
@@ -17,7 +24,7 @@ export function Footer() {
   const socials = siteConfig.socials.filter((s) => s.href !== "#");
   return (
     <footer className="border-border border-t">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-3 max-w-xs font-semibold">{siteConfig.tagline}</p>
@@ -35,6 +42,18 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+          </ul>
+        </nav>
+        <nav aria-label="Guides">
+          <h2 className="text-sm font-semibold">Guides</h2>
+          <ul className="mt-3 space-y-2">
+            {learn.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-primary-ink text-sm font-semibold">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <nav aria-label="Legal">

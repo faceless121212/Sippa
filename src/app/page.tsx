@@ -9,7 +9,7 @@ import { Pricing } from "@/components/landing/Pricing";
 import { SignupCta } from "@/components/landing/SignupCta";
 import { WhySippa } from "@/components/landing/WhySippa";
 import { faqs } from "@/data/landing";
-import { siteConfig } from "@/config/site";
+import { pricing, siteConfig } from "@/config/site";
 import { jsonLd as serializeJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -42,7 +42,19 @@ const jsonLd = [
     description: siteConfig.description,
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    // Every plan, so AI search answers "how much does Sippa cost?" from the page itself.
+    offers: [
+      { name: "Free", price: 0 },
+      { name: "Sippa Plus, monthly", price: pricing.plusMonthly },
+      { name: "Sippa Plus, yearly", price: pricing.plusYearly },
+      { name: "Sippa Ultra, monthly", price: pricing.ultraMonthly },
+      { name: "Sippa Ultra, yearly", price: pricing.ultraYearly },
+    ].map((o) => ({
+      "@type": "Offer",
+      name: o.name,
+      price: String(o.price),
+      priceCurrency: pricing.currency,
+    })),
     publisher: { "@id": `${siteConfig.url}/#organization` },
   },
   {
