@@ -101,6 +101,33 @@ Since it's free, the real question is whether it's worth your *time*, and for mo
 
 **It's less ideal if** you need advanced university material, want a highly interactive or gamified experience, or need personalised explanations of your own problems without using Khanmigo.
 
+## Who Khan Academy is for (and who should skip it)
+
+**Good fit:**
+
+- **School and college students** who want extra explanations and practice for exactly what their class covers.
+- **Adults going back to maths**, because you can start at any level, even arithmetic, without anyone watching.
+- **Parents and teachers** who want free, trackable practice they can assign.
+- **Self-learners on a budget** who want a complete path from algebra to calculus without paying.
+
+**Probably skip it if:**
+
+- You need advanced university material beyond introductory courses. Full courses on Coursera or edX, or a good textbook, go further.
+- You only stay motivated with game-like apps. You may stick with Brilliant longer.
+- You want someone to explain the specific problem on your own worksheet and don't want to use Khanmigo. An AI tutor or office hours fit better.
+
+## A typical study session
+
+Here's how a learner rebuilding algebra might use Khan Academy in 30 minutes:
+
+1. **Pick the skill.** Open the Algebra 1 course and choose the unit you're on, say solving linear equations.
+2. **Watch or read once.** Take one short video or article on the skill. Pause and try the example yourself before the narrator solves it.
+3. **Practise until it sticks.** Do the exercise set. Use a hint only after a genuine attempt, and read the full worked solution for anything you get wrong.
+4. **Check mastery later.** Take the unit quiz a few days afterwards. Spacing the check is what makes the mastery points meaningful.
+5. **Ask when stuck.** If one idea won't click, ask Khanmigo, a teacher or an AI tutor to question you through it, then come back and redo the exercise.
+
+The habit that matters most is doing more practice than watching. A video feels like learning, but working the exercises is what builds skill. Our guide on [how to get better at math](/guides/how-to-get-better-at-math) has more on this.
+
 ## Khan Academy vs the alternatives
 
 - **[Brilliant](/guides/brilliant-review)** is more interactive and habit-forming but paid, and it doesn't follow a curriculum. See [Brilliant vs Khan Academy](/guides/brilliant-vs-khan-academy).

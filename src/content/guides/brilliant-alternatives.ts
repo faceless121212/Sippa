@@ -126,6 +126,29 @@ Exercism offers **free** coding exercises in dozens of languages, with optional 
 
 Duolingo Math applies the familiar streaks-and-bite-size formula to arithmetic and basic maths. It's **free** and good for sharpening mental maths in a few minutes a day, but it's much shallower than Brilliant, so it's not a real replacement if you want to learn algebra, calculus or coding.
 
+## Comparison at a glance
+
+| Alternative | Free option | Best for | Format |
+|---|---|---|---|
+| Khan Academy | Fully free | School and early-university maths and science | Videos and practice |
+| Sippa | Free tier | Your own questions | AI tutor chat |
+| Coursera and edX | Many courses can be audited free | University-level depth | Lectures and problem sets |
+| 3Blue1Brown | Free on YouTube | Visual intuition | Videos |
+| Art of Problem Solving | Free community and Alcumus | Hard problems and competitions | Courses, books and practice |
+| freeCodeCamp | Fully free | Web development and Python | Projects |
+| Exercism | Free | Coding practice | Exercises with tests |
+| Duolingo Math | Free | Light daily practice | Bite-size lessons |
+
+## Combining alternatives
+
+You don't have to pick just one. Some combinations work especially well:
+
+- **Rebuilding school maths for free:** Khan Academy for structure, 3Blue1Brown for intuition, and an AI tutor when an exercise won't click.
+- **Learning to code:** freeCodeCamp for the path, Exercism for practice, and an AI tutor that explains errors rather than fixing them.
+- **Preparing for university STEM:** Khan Academy to fill gaps, then an audited Coursera or edX course in the subject you'll study. Our guide to the [order of math classes](/guides/order-of-math-classes) shows what usually comes before what.
+
+Whichever you choose, the habit matters more than the tool. Short, regular sessions with real practice beat long bursts of watching.
+
 ## How to choose
 
 - **Want it free?** Khan Academy for maths and science, freeCodeCamp or Exercism for coding.

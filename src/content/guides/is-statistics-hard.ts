@@ -83,6 +83,24 @@ The answer is **2**. The p-value is calculated *assuming* the null hypothesis (n
 
 It is not the probability that there's no effect. Getting this right puts you ahead of many published researchers.
 
+## Concepts that trip people up
+
+A handful of ideas cause most of the confusion in a first statistics course.
+
+- **Standard deviation vs standard error.** Standard deviation measures how spread out individual values are. Standard error measures how much a *sample mean* would vary from sample to sample. It's the standard deviation divided by \(\sqrt{n}\), so it shrinks as samples grow.
+- **Correlation vs causation.** Ice cream sales and drownings rise together, but neither causes the other; hot weather drives both. A correlation alone never proves cause.
+- **The sampling distribution.** It's the distribution of a statistic (like the mean) across many hypothetical samples, not the distribution of your data. Most of inference rests on it.
+- **Conditional probability.** \(P(A \mid B)\) is usually not the same as \(P(B \mid A)\). Mixing them up is behind many misread test results; see [Bayes' theorem](/guides/bayes-theorem-explained).
+
+## A quick self-check
+
+1. **Find the mean and median of 2, 4, 4, 10.** **Answer:** mean \(= 20/4 = 5\); median \(= 4\). The 10 pulls the mean up but not the median.
+2. **A sample has standard deviation 10 and size 25. What's the standard error of the mean?** **Answer:** \(10 / \sqrt{25} = 2\).
+3. **A study finds that people who drink more coffee live longer. Does coffee extend life?** **Answer:** not from this alone. Other factors, such as income or health, could explain both.
+4. **True or false: a 95% confidence interval contains 95% of the data.** **Answer:** false. It's a range of plausible values for the population *parameter*, not for individual data points.
+
+If these felt approachable, you're well placed for an introductory course. For the basics, start with [descriptive statistics](/guides/descriptive-statistics).
+
 ## How an AI tutor helps with statistics
 
 Statistics is a subject where talking things through helps enormously, which makes AI tutors a strong fit:

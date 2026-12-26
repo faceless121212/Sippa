@@ -78,6 +78,24 @@ Conditional probability leads directly to [Bayes' theorem](/guides/bayes-theorem
 
 slightly better than even odds, as you'll see in the history below.
 
+## Expected value: what you win on average
+
+Probability tells you how likely each outcome is. **Expected value** tells you what happens on average if you repeat something many times. Multiply each outcome by its probability and add them up.
+
+Suppose a game costs $1 to play. You roll a die, and a six pays $5 (your dollar isn't returned). The expected value per game is
+
+\[ \tfrac{1}{6} \times 5 - 1 \approx -0.17 \]
+
+On average you lose about 17 cents each time. Any single game might win, but over hundreds of games the average will settle close to that figure. Casinos, insurance companies and lotteries all rely on this: each bet has an expected value that favours the house.
+
+## Practice problems
+
+1. **What's the probability of rolling a total of 7 with two dice?** **Answer:** 6 of the 36 equally likely pairs sum to 7, so \(\tfrac{6}{36} = \tfrac{1}{6}\).
+2. **Three coin flips, all heads?** **Answer:** the flips are independent, so \(\left(\tfrac{1}{2}\right)^{3} = \tfrac{1}{8}\).
+3. **Draw two cards without replacement. Both aces?** **Answer:** \(\tfrac{4}{52} \times \tfrac{3}{51} = \tfrac{1}{221} \approx 0.0045\). The second fraction changes because one ace is gone.
+4. **There's a 30% chance of rain. What's the chance of no rain?** **Answer:** the complement, \(1 - 0.3 = 0.7\).
+5. **A raffle sells 500 tickets for one $100 prize. Tickets cost $1. Expected value per ticket?** **Answer:** \(\tfrac{1}{500} \times 100 - 1 = -0.80\), a loss of 80 cents on average.
+
 ## Common mistakes
 
 - **The gambler's fallacy.** After five reds on a roulette wheel, black is not "due". Independent events have no memory.

@@ -150,6 +150,20 @@ A generator would have handed you fixed code. The tutor taught you to trace a lo
 
 For a free, rigorous start: **CS50** with its Duck. For web development: **freeCodeCamp**. For practice: **Exercism**. For explanations whenever you're stuck: **ChatGPT** or **Claude**, used as tutors. If you prefer short, interactive lessons, Brilliant also has programming courses; see our [Brilliant review](/guides/brilliant-review).
 
+## Common mistakes beginners make with AI
+
+- **Accepting code you can't explain.** If you couldn't rewrite it from memory, you haven't learned it. Ask the AI to explain each line, then close the chat and rewrite it yourself.
+- **Skipping error messages.** Reading errors is half of programming. Paste the error and ask what it means before asking for a fix.
+- **Switching languages too often.** Pick one, such as Python, and stay with it until you can build a small project on your own. See [how long it takes to learn Python](/guides/how-long-does-it-take-to-learn-python).
+- **Never coding without help.** Do at least one exercise a week with every AI tool switched off, to see what you really know.
+
+## A four-week starter plan with AI
+
+1. **Week 1:** variables, conditions and loops in Python. Write five tiny programs yourself, and use AI only to explain errors.
+2. **Week 2:** functions and lists. Ask the AI to show you short snippets and quiz you on what they print before you run them.
+3. **Week 3:** a small project, such as a quiz game or a budget tracker. Ask for a code review once it works.
+4. **Week 4:** rewrite the project from scratch without looking, then add one new feature.
+
 ## The bottom line
 
 The best AI for learning to code is one that makes *you* write the code: CS50's Duck, ChatGPT in study mode or Claude in tutor mode, paired with a structured course like CS50, freeCodeCamp or Exercism. Save code generators like Copilot until you can read and judge what they write. For more on studying with AI, see [how to use AI for learning](/guides/ai-for-learning).

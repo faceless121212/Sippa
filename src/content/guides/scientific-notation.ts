@@ -85,6 +85,31 @@ To add or subtract, the powers of ten must match first, just as you need a commo
 - **Calculators and code:** a display of "1.5E11" or "1.5e11" means \(1.5 \times 10^{11}\).
 - **Measurement:** scientific notation makes [significant figures](/guides/significant-figures-rules) unambiguous. Writing \(1.20 \times 10^{3}\) says you measured three significant figures; "1200" leaves it unclear.
 
+## Orders of magnitude: a size table
+
+Scientific notation makes it easy to compare things of wildly different sizes. Each step of one in the exponent is a factor of ten.
+
+| Object | Approximate size |
+| --- | --- |
+| Hydrogen atom (diameter) | \(1 \times 10^{-10}\) m |
+| Human hair (width) | \(1 \times 10^{-4}\) m |
+| Adult person (height) | \(1.7 \times 10^{0}\) m |
+| Earth (diameter) | \(1.27 \times 10^{7}\) m |
+| Earth to the Sun | \(1.50 \times 10^{11}\) m |
+| One light-year | \(9.46 \times 10^{15}\) m |
+
+To compare two sizes, divide them and subtract the exponents. The Earth–Sun distance is about \(10^{11} / 10^{7} = 10^{4}\), or roughly ten thousand, Earth diameters.
+
+## Practice problems
+
+1. **Write 0.000045 in scientific notation.** **Answer:** \(4.5 \times 10^{-5}\). The decimal moves 5 places right, so the exponent is \(-5\).
+2. **Write 6,020,000.** **Answer:** \(6.02 \times 10^{6}\).
+3. **\((3 \times 10^{4}) \times (5 \times 10^{6})\).** **Answer:** \(15 \times 10^{10}\), which normalises to \(1.5 \times 10^{11}\).
+4. **\((8 \times 10^{9}) \div (2 \times 10^{-3})\).** **Answer:** \(4 \times 10^{12}\). Subtracting a negative exponent adds: \(9 - (-3) = 12\).
+5. **\(2.5 \times 10^{3} + 4 \times 10^{2}\).** **Answer:** rewrite as \(2.5 \times 10^{3} + 0.4 \times 10^{3} = 2.9 \times 10^{3}\).
+
+If problem 3 caught you out, remember the last step: the number in front must be at least 1 and less than 10.
+
 ## Common mistakes
 
 - **Coefficient out of range.** \(15 \times 10^{10}\) and \(0.5 \times 10^{3}\) are correct values but not proper scientific notation. Adjust to \(1.5 \times 10^{11}\) and \(5 \times 10^{2}\).

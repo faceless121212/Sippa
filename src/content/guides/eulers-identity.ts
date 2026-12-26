@@ -106,6 +106,30 @@ Try these before reading the answers.
 
 If those felt natural, you understand the identity better than most people who can recite it.
 
+## Using Euler's formula: trig identities for free
+
+Euler's formula turns trigonometry into algebra. Since \(e^{2i\theta} = (e^{i\theta})^{2}\), we can write
+
+\[ \cos 2\theta + i\sin 2\theta = (\cos\theta + i\sin\theta)^{2} = \cos^{2}\theta - \sin^{2}\theta + 2i\sin\theta\cos\theta \]
+
+Match the real parts and the imaginary parts on each side and two double-angle formulas drop out at once:
+
+\[ \cos 2\theta = \cos^{2}\theta - \sin^{2}\theta, \qquad \sin 2\theta = 2\sin\theta\cos\theta \]
+
+The same trick with \(e^{i(a+b)} = e^{ia}e^{ib}\) gives the angle-addition formulas. Many students find this easier than memorising them.
+
+## Roots of unity
+
+Euler's formula also answers "which numbers, raised to the power \(n\), give 1?" Since \(e^{2\pi i} = 1\), the answers are
+
+\[ z = e^{2\pi i k / n}, \quad k = 0, 1, \ldots, n - 1 \]
+
+These \(n\) points sit evenly spaced around the unit circle, like the vertices of a regular polygon. For \(n = 3\), the cube roots of 1 are
+
+\[ 1, \quad -\tfrac{1}{2} + \tfrac{\sqrt{3}}{2}i, \quad -\tfrac{1}{2} - \tfrac{\sqrt{3}}{2}i \]
+
+Roots of unity are the foundation of the fast Fourier transform, the algorithm behind audio compression, image processing and much of modern signal processing.
+
 ## A short history
 
 **Leonhard Euler** published the formula \(e^{ix} = \cos x + i\sin x\) in his *Introductio in analysin infinitorum* in 1748. Roger Cotes had found an equivalent logarithmic result decades earlier. Interestingly, there's no record of Euler writing the famous form \(e^{i\pi} + 1 = 0\) himself; it became popular later. Euler was astonishingly prolific: he introduced the notation \(e\), \(i\) and \(f(x)\), and popularised \(\pi\). You can ask him about it among our [Math tutors](/app/explore?tag=Mathematics).

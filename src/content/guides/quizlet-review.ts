@@ -104,6 +104,24 @@ Quizlet uses a freemium model. The free tier lets you create sets and use basic 
 
 **It's not worth paying for if** your main challenge is problem-solving in STEM. Spend that time on practice problems and get feedback on your working instead.
 
+## Who Quizlet is for (and who should skip it)
+
+**Good fit:** language learners, students in memorisation-heavy courses such as anatomy, biology or history, and anyone who wants to drill formulas, units or element symbols in short bursts. Teachers running class review games also get a lot out of it.
+
+**Skip it, or use it lightly, if** your course is mostly problem-solving, such as calculus, mechanics or stoichiometry. Flashcards will help you remember the formulas but not apply them, and an hour of Quizlet can crowd out the practice problems you actually need.
+
+## How to use Quizlet well for STEM
+
+Flashcards can help in maths and science if you make the right kind of cards:
+
+1. **Make your own sets.** Writing the cards is half the learning, and your own cards match your course. Borrow shared sets only after checking them.
+2. **Put concepts on cards, not just definitions.** Instead of a card that says "[Ohm's law](/guides/ohms-law): V = IR", try "If resistance doubles at a fixed voltage, what happens to the current?" That makes you reason, not just recognise.
+3. **Add units and conditions.** A formula card should say what each symbol means, its units, and when the formula applies.
+4. **Keep sessions short.** Ten to fifteen minutes a day in Learn mode beats an hour the night before. Spacing is what moves facts into long-term memory.
+5. **Follow up with problems.** After a flashcard session, solve two or three problems that use those cards. That's the step that turns recall into skill.
+
+For more on study methods that stick, see the [Feynman technique](/guides/feynman-technique) and our guide on [how to get smarter](/guides/how-to-get-smarter).
+
 ## Quizlet vs the alternatives
 
 - **Anki:** free on desktop and Android (the iOS app is paid), with powerful, configurable spaced repetition. Steeper learning curve, uglier interface, better for long-term retention.

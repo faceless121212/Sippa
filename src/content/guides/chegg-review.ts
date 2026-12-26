@@ -94,13 +94,36 @@ AI tools also make mistakes, particularly with arithmetic and long calculations,
 
 ## Is Chegg legit?
 
-Yes, Chegg is a real, long-established, publicly traded company, not a scam. The questions are whether it's good value and whether it helps you learn. On both counts, we think there are better options for most students in 2027.
+Yes, Chegg is a real, long-established, publicly traded company, not a scam. The questions are whether it's good value and whether it helps you learn. On both counts, we think there are better options for most students today.
 
 ## Is Chegg worth it?
 
 **It may be worth it if** your course uses a textbook with problems Chegg covers well, you use it strictly to check finished work, and you'd use it often enough to justify the subscription.
 
 **It's not worth it if** you want to understand the material, you're tempted to copy, or you could get the same help free from your textbook's worked examples, office hours or an AI tutor.
+
+## Who Chegg is for (and who should skip it)
+
+**It can make sense for** students in courses with standard textbooks that Chegg covers well, who already finish their work on their own and want a quick way to check their method on ungraded practice problems.
+
+**Skip it if:**
+
+- You're tempted to look at solutions before you've tried the problem.
+- Your course forbids outside help on assignments, or you're not sure whether it does.
+- Your main need is understanding concepts, not checking answers.
+- You'd only use it a few times a term. A monthly subscription is poor value for occasional use.
+
+## How to check your work without copying
+
+If you use Chegg or any other solution source, a simple routine keeps it on the right side of both learning and your course rules:
+
+1. **Finish the problem first**, on paper, without looking anything up.
+2. **Compare only the final answer.** If it matches, move on.
+3. **If it doesn't, look at one step at a time.** Find the first line where the solution differs from yours, close the solution, and redo the problem from there.
+4. **Write down the mistake** in a short error log, such as "forgot to convert mL to L". Reviewing that log before exams is one of the best uses of study time.
+5. **Do a similar problem without help.** If you can't, you haven't learned it yet.
+
+The same routine works with an AI tutor or your textbook's answer key, and both of those are free.
 
 ## Better alternatives
 

@@ -81,6 +81,30 @@ The same method answers real questions: how long until an investment doubles, or
 - **Computer science:** binary search takes about \(\log_2 n\) steps; that's why it's fast.
 - **Data:** log scales on graphs make exponential growth look like a straight line.
 
+## Exponents and logarithms side by side
+
+Every exponent fact can be rewritten as a logarithm fact, and back. The table shows the same statement both ways.
+
+| Exponent form | Logarithm form |
+| --- | --- |
+| \(2^{3} = 8\) | \(\log_2 8 = 3\) |
+| \(10^{-1} = 0.1\) | \(\log_{10} 0.1 = -1\) |
+| \(e^{0} = 1\) | \(\ln 1 = 0\) |
+| \(5^{1/2} = \sqrt{5}\) | \(\log_5 \sqrt{5} = \tfrac{1}{2}\) |
+
+If you can switch between the two columns quickly, most logarithm problems become exponent problems you already know how to solve.
+
+## What the graph looks like
+
+The graph of \(y = \log_b x\) (for \(b > 1\)) has a recognisable shape:
+
+- It passes through \((1, 0)\), because \(b^{0} = 1\), and through \((b, 1)\).
+- It's only defined for \(x > 0\). You can't take the log of zero or a negative number.
+- As \(x\) approaches 0, the curve drops towards \(-\infty\), hugging the \(y\)-axis (a vertical asymptote).
+- It keeps rising but ever more slowly. Going from 10 to 100 to 1,000 adds only 1 each time to \(\log_{10} x\).
+
+The log graph is the exponential graph \(y = b^{x}\) reflected in the line \(y = x\), because the two functions undo each other. That slow growth is exactly why log scales are useful: they squeeze huge ranges, like a sound 1,000 times more intense being only 30 decibels louder, onto a readable axis.
+
 ## Test yourself
 
 1. **\(\log_3 81 = ?\)** Since \(3^4 = 81\), the answer is 4.

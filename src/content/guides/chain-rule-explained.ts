@@ -93,6 +93,36 @@ The chain rule also powers machine learning: **backpropagation**, the algorithm 
 - **Using the chain rule on a product.** \(x^{2}\sin x\) is a product, not a composition; it needs the product rule.
 - **Mixing up the order.** \(\sin(x^{2})\) and \(\sin^{2}(x)\) are different functions with different derivatives.
 
+## Checking your answer numerically
+
+You can test any derivative with a calculator. Take Example 1 at \(x = 1\). The chain rule says the slope is \(30(1)(3 + 1)^{4} = 30 \cdot 256 = 7680\).
+
+Now estimate it directly: evaluate the function just either side of 1 and divide the change by the gap.
+
+\[ \frac{f(1.001) - f(0.999)}{0.002} \approx 7680.06 \]
+
+The two agree, so the derivative is right. If you forget the inside derivative \(6x\), you'd predict 1280, which is far off. This check takes a minute and catches most chain rule slips.
+
+## The chain rule in prime notation
+
+Leibniz notation, \(\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}\), is easiest to remember. Many textbooks also write it with primes:
+
+\[ \big(f(g(x))\big)' = f'(g(x)) \cdot g'(x) \]
+
+Read it as "the derivative of the outside, evaluated at the inside, times the derivative of the inside". For \(f(u) = u^{5}\) and \(g(x) = 3x^{2} + 1\), that is \(5(3x^{2}+1)^{4} \cdot 6x\), the same answer as Example 1. Both notations say the same thing; use whichever makes the layers clearer to you.
+
+## Practice problems
+
+Try each one, then check the answer.
+
+1. \(y = (2x - 5)^{3}\). **Answer:** \(6(2x - 5)^{2}\).
+2. \(y = \cos(4x)\). **Answer:** \(-4\sin(4x)\).
+3. \(y = \ln(x^{2} + 1)\). **Answer:** \(\dfrac{2x}{x^{2} + 1}\).
+4. \(y = e^{x^{2}}\). **Answer:** \(2x\,e^{x^{2}}\).
+5. \(y = (x^{3} + 2x)^{-2}\). **Answer:** \(-2(x^{3} + 2x)^{-3}(3x^{2} + 2)\).
+
+If one went wrong, name the outside and inside functions out loud before differentiating again.
+
 ## A short history
 
 The chain rule is as old as calculus itself. An early form appears in **Gottfried Wilhelm Leibniz**'s notes from 1676, and his \(dy/dx\) notation makes the rule look natural. It then appeared in the first calculus textbook, by Guillaume de l'Hôpital in 1696. **Isaac Newton** developed calculus independently, and the long dispute over who came first is told in [who invented calculus](/guides/who-invented-calculus). You can ask [Leibniz](/app/c/gottfried-leibniz) to explain his notation, or [Newton](/app/c/isaac-newton) about rates of change; both are among our [Math tutors](/app/explore?tag=Mathematics).

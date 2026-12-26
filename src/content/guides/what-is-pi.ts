@@ -57,6 +57,28 @@ Fractions like \(\tfrac{22}{7} \approx 3.1429\) and \(\tfrac{355}{113} \approx 3
 
 Computers have calculated π to more than 100 trillion digits, mostly to test hardware and algorithms. For practical work you need very few. NASA's Jet Propulsion Laboratory has explained that it uses about 15 decimal places (3.141592653589793) for interplanetary navigation, and that even 40 digits would be enough to compute the circumference of the visible universe to within the width of a hydrogen atom.
 
+## Estimating pi yourself
+
+You don't need a supercomputer to find π. Three classic methods work with pencil, paper or a few lines of code.
+
+- **Measure it.** Wrap string around a can, measure it, and divide by the can's diameter. Careful measurements usually land between 3.1 and 3.2.
+- **Add up a series.** The Leibniz series says
+
+\[ \frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots \]
+
+It's beautiful but slow: the first 1,000 terms give only 3.1406. Modern record-setting calculations use much faster series.
+- **Throw darts.** Picture a quarter circle of radius 1 inside a 1-by-1 square. Its area is \(\pi/4\). Scatter random points over the square; the fraction landing inside the quarter circle approaches \(\pi/4\). This is called a **Monte Carlo** method, and it's a popular first coding exercise.
+
+## Practice problems
+
+1. **A bike wheel is 26 inches across.** How far does it roll in one turn? **Answer:** \(26\pi \approx 81.7\) inches. In 100 turns, about 8,168 inches, or roughly 681 feet.
+2. **Pizza deal.** Is one 12-inch pizza more food than two 8-inch pizzas? **Answer:** yes. \(\pi \times 6^{2} \approx 113.1\) square inches versus \(2 \times \pi \times 4^{2} \approx 100.5\). Area grows with the square of the radius.
+3. **A circular garden has area 50 m².** What's its radius? **Answer:** \(r = \sqrt{50/\pi} \approx 3.99\) m.
+
+## Pi Day
+
+Fans celebrate π on **March 14** (3/14), often with pie. By coincidence it is also Albert Einstein's birthday.
+
 ## Common mistakes
 
 - **Thinking π equals 22/7.** It's close, but 22/7 is slightly too big (3.142857…).

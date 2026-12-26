@@ -26,7 +26,7 @@ describe("guides", () => {
       });
 
       it("has a substantial body, sections and FAQ", () => {
-        expect(g.body.split(/\s+/).length).toBeGreaterThan(700);
+        expect(g.body.split(/\s+/).length).toBeGreaterThan(900);
         expect(headings(g.body).length).toBeGreaterThanOrEqual(4);
         expect(g.faq.length).toBeGreaterThanOrEqual(4);
       });

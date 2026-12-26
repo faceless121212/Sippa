@@ -88,6 +88,25 @@ NotebookLM is excellent for subjects heavy in reading and concepts. For STEM pro
 
 For those jobs, pair it with a worked-problem resource or an AI tutor that teaches interactively. Our guides to the [best AI for math](/guides/best-ai-for-math) and [best AI for chemistry](/guides/best-ai-for-chemistry) compare options.
 
+## Example: a chemistry unit in NotebookLM
+
+Here's how a student might set up a notebook for a unit on [stoichiometry](/guides/what-is-stoichiometry) and [limiting reactants](/guides/limiting-reactant):
+
+1. **Sources:** the lecture slides, the OpenStax chapter on stoichiometry, their own notes (typed or photographed), and last year's problem sheet.
+2. **First question:** "What are the steps for solving a limiting reactant problem, according to these sources? Cite each step." They compare the answer with the slides and fill any gaps in their notes.
+3. **Self-test:** "Ask me five conceptual questions about mole ratios, one at a time." These catch misunderstandings, such as using mass ratios instead of mole ratios.
+4. **Practice:** they close NotebookLM and work the problem sheet by hand. Where they get stuck, they ask which part of the notes covers that step, not for the answer.
+5. **Review:** they ask it to turn their mistakes into flashcards for next week.
+
+That's about an hour, and most of it is spent answering questions and solving problems rather than reading summaries.
+
+## Common mistakes with NotebookLM
+
+- **Uploading everything.** A notebook with dozens of loosely related files gives vague answers. Keep it to one topic.
+- **Trusting summaries without clicking citations.** The citations are the point, so use them.
+- **Listening instead of practising.** Audio Overviews are great for a first pass and poor as your only revision.
+- **Leaving out the hard sources.** If you skip the problem sheets because they're tough, the study guide will be easy and much less useful.
+
 ## A study routine that works
 
 1. **Before the lecture:** skim an Audio Overview or summary so the lecture isn't your first contact.

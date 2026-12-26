@@ -97,6 +97,26 @@ One caution: chatbots can make arithmetic slips in long calculations. Check fina
 
 *Disclosure: Sippa publishes this guide and makes an AI tutor app, where you can learn calculus from AI portrayals of Newton and Leibniz among our [Math tutors](/app/explore?tag=Mathematics).*
 
+## The usual sticking points, and how to get past them
+
+Most students struggle at the same few places. Knowing them in advance makes them less of a shock.
+
+| Sticking point | Why it's hard | What helps |
+| --- | --- | --- |
+| Limits | The formal epsilon-delta definition is abstract | Build intuition from tables and graphs first; the formal version can come later |
+| Chain rule | Functions inside functions | Write the inside as \(u\) explicitly until it becomes automatic |
+| Related rates | Several changing quantities at once | Draw a diagram, label every variable, differentiate *before* substituting numbers |
+| Integration techniques | Choosing a method isn't mechanical | Practise recognising patterns; sort problems by method before solving them |
+| Algebra slips | Fractions, exponents and signs | Slow down on algebra; it causes more lost marks than calculus itself |
+
+The last row matters most. Teachers often say most calculus mistakes are really algebra mistakes. If you keep losing marks, spend a week reviewing algebra; it can raise your calculus scores faster than more calculus practice.
+
+## How much time to plan for
+
+A common guideline for college courses is two to three hours of study outside class for every hour in class. For a typical first calculus course, that means several hours a week on top of lectures. Short daily sessions beat one long weekend cram: calculus builds on itself, and a small gap in week three becomes a large one by week eight.
+
+For a gentle first look at the core ideas, see [what is calculus](/guides/what-is-calculus) and [what is a derivative](/guides/what-is-a-derivative).
+
 ## Is calculus harder than statistics or linear algebra?
 
 It depends on how your brain works. Calculus is about change and curves and leans on algebra skills. [Statistics](/guides/is-statistics-hard) uses lighter algebra but demands careful reasoning about uncertainty and wording. [Linear algebra](/guides/is-linear-algebra-hard) is more abstract but often feels cleaner. Many students find calculus the hardest of the three at first and the most rewarding once it clicks.

@@ -85,6 +85,22 @@ Some tools have Socratic modes built in. ChatGPT has a study mode and Khan Acade
 - **Summarise at the end.** Explain the solution back in your own words. That's the [Feynman technique](/guides/feynman-technique) in action.
 - **Check facts.** AI tutors can make mistakes, especially with arithmetic. Verify key numbers yourself.
 
+## Common mistakes with Socratic AI
+
+- **Asking for Socratic help, then demanding the answer.** If you break the rules every time you're stuck, the tutor turns back into an answer machine. Ask for a smaller hint instead.
+- **Giving one-word replies.** The more of your reasoning you type, the better the next question. "I think it's 12 because the speed goes up by 3 each second" gives the tutor far more to work with than "12".
+- **Running marathon sessions.** Socratic dialogue is tiring. Twenty to thirty focused minutes on one or two problems is usually enough.
+- **Never trying the problem alone.** The real test comes afterwards: solve a similar problem with no help. If you can't, go back to the step where you got lost.
+
+## A ready-made practice routine
+
+1. Pick one problem from your homework or textbook.
+2. Write down your attempt, even if it's incomplete.
+3. Start the session with the Socratic prompt above and paste your attempt.
+4. Answer each question in full sentences.
+5. Once you reach the answer, explain the whole solution back in your own words.
+6. The next day, try a similar problem with no help at all.
+
 ## When an answer is fine
 
 Socratic learning isn't always the right tool. If you are checking a solution you already worked out, looking up a definition, or reviewing a topic you know well, a direct answer saves time. The rule of thumb: use questions while learning something new, answers while checking.

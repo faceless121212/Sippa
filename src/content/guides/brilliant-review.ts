@@ -99,6 +99,28 @@ Yes. Brilliant is an established company with millions of learners, and its Trus
 
 **It's not worth it if** you need syllabus-matched exam prep, step-by-step help with your own homework, or deep coverage of advanced topics. Brilliant teaches its own problems; it doesn't explain the one your teacher set.
 
+## Who Brilliant is for (and who should skip it)
+
+**Good fit:**
+
+- **Adults rebuilding maths** who want something lighter and more engaging than a textbook.
+- **Curious learners** who enjoy puzzles and want intuition for probability, logic or how AI works.
+- **Beginner programmers** who want a gentle, visual introduction before a bigger course.
+- **Students who want intuition alongside class**, as long as they still do their set problems.
+
+**Skip it if:**
+
+- You're preparing for a specific exam and need syllabus coverage and past-paper practice.
+- You need help with your own homework problems.
+- You're at upper-university level, where the courses will feel too short.
+- You know you won't use it most days. A subscription you forget about is the most expensive kind.
+
+## What a Brilliant session is like
+
+A typical lesson takes 10 to 20 minutes. Say you open a probability lesson. It starts with a small question, such as which of two games gives better odds, and asks you to guess before any theory. Then it lets you try a few cases with an interactive widget, shows you the pattern, and asks you to apply it to a slightly harder version. If you get it wrong, the explanation focuses on the step where your reasoning went off.
+
+By the end you've answered perhaps a dozen questions and seen one idea from several angles. That's the strength of the format: you're never passive for long. The weakness is that the problems are designed to be solved inside the app, so they're more guided than an exam question. To check the learning has stuck, try a few unguided problems from a textbook or [Khan Academy](/guides/khan-academy-review) afterwards.
+
 ## Brilliant vs the alternatives
 
 - **[Khan Academy](https://www.khanacademy.org)** is free, follows school curricula and has videos plus practice for almost every topic. It's better for exam prep, less fun day to day. See our [Brilliant vs Khan Academy](/guides/brilliant-vs-khan-academy) comparison.

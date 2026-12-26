@@ -72,6 +72,28 @@ About **9.2%**, matching the head count. The test is useful (it raised the proba
 
 Two positives take you to about 50%. This is Bayesian updating: **yesterday's posterior becomes today's prior**. It's why doctors confirm surprising results with a second test.
 
+## Second worked example: a spam filter
+
+Suppose 40% of the email you receive is spam. The word "free" appears in 25% of spam emails but only 2% of genuine ones. An email arrives containing "free". How likely is it to be spam?
+
+1. **Prior:** \(P(\text{spam}) = 0.40\), so \(P(\text{not spam}) = 0.60\).
+2. **Likelihoods:** \(P(\text{free} \mid \text{spam}) = 0.25\) and \(P(\text{free} \mid \text{not spam}) = 0.02\).
+3. **Evidence:** \(P(\text{free}) = 0.25 \times 0.40 + 0.02 \times 0.60 = 0.100 + 0.012 = 0.112\).
+4. **Posterior:**
+
+\[ P(\text{spam} \mid \text{free}) = \frac{0.25 \times 0.40}{0.112} \approx 0.893 \]
+
+One word moves the estimate from 40% to about 89%. A real filter combines many words this way, updating after each one, which is why the method is often called "naive Bayes".
+
+## Practice problems
+
+1. **Two machines.** Machine A makes 60% of a factory's parts and 3% of its parts are defective. Machine B makes 40%, with 5% defective. A part is defective. What's the chance it came from B?
+   **Answer:** \(\dfrac{0.40 \times 0.05}{0.60 \times 0.03 + 0.40 \times 0.05} = \dfrac{0.020}{0.038} \approx 0.53\). B makes fewer parts but more of the defective ones.
+2. **The weather forecast.** It rains on 10% of days. On rainy days the forecast predicted rain 90% of the time; on dry days it wrongly predicted rain 20% of the time. The forecast says rain. How likely is rain?
+   **Answer:** \(\dfrac{0.09}{0.09 + 0.18} = \tfrac{1}{3}\). Because dry days are so common, most rain forecasts come on dry days.
+3. **Spot the trap.** "The test is 99% accurate, so a positive result means a 99% chance of disease." What's missing?
+   **Answer:** the prior. Without knowing how common the disease is, you can't turn accuracy into a posterior.
+
 ## Where Bayes' theorem is used
 
 - **Medicine:** interpreting screening tests and diagnoses.

@@ -56,7 +56,7 @@ export const bestAiForPhysics: Guide = {
     },
     {
       name: "Sippa",
-      bestFor: "Learning mechanics from an AI Newton or relativity from an AI Einstein",
+      bestFor: "Learning mechanics from an AI Newton or electromagnetism from an AI Faraday",
       price: "Free to start + paid plan",
       url: "/",
       ours: true,
@@ -107,7 +107,7 @@ Khanmigo is designed not to give away answers and sits alongside Khan Academy's 
 
 ### Sippa: best for learning from the physicists themselves
 
-*Disclosure: Sippa publishes this guide.* On Sippa you learn physics from AI portrayals of historical physicists: mechanics with Newton, electromagnetism with Faraday or Maxwell, relativity with Einstein. The tutors ask you questions, look up physical constants and check calculations with a built-in calculator, and track the topics you struggle with on a Progress page. Sippa is unrated in this list.
+*Disclosure: Sippa publishes this guide.* On Sippa you learn physics from AI portrayals of historical physicists: mechanics with Newton, electromagnetism with Faraday or Maxwell, quantum ideas with Planck. The tutors ask you questions, look up physical constants and check calculations with a built-in calculator, and track the topics you struggle with on a Progress page. Sippa is unrated in this list.
 
 ## How to use AI to actually learn physics
 
@@ -136,6 +136,21 @@ Khanmigo is designed not to give away answers and sits alongside Khan Academy's 
 > **Tutor:** Exactly. With g = 9.81 m/s squared and h = 20 m, that gives v of about 19.8 m/s. Does it make sense that the mass didn't matter?
 
 The tutor didn't just output 19.8 m/s. It made you find the principle, notice the mass cancelling and check that the answer is sensible.
+
+## Common mistakes when using AI for physics
+
+- **Pasting the problem before thinking.** You skip the setup, which is the part exams test most.
+- **Accepting numbers without units.** If an answer has no units, or the wrong ones, something has gone wrong.
+- **Using a formula outside its conditions.** Chatbots occasionally apply the right-looking formula to the wrong situation, such as constant-acceleration equations when the acceleration is changing. Ask why the formula applies.
+- **Trusting one tool for everything.** Use a tutor for the reasoning and a calculator or Wolfram Alpha for the arithmetic.
+
+## Practice prompts to try
+
+- "Give me an introductory projectile problem. Don't solve it. Wait for my attempt, then point out only the first mistake."
+- "I'll explain why a satellite stays in orbit. Tell me what's wrong or missing."
+- "Give me three questions on conservation of energy, from easy to hard, one at a time."
+
+To pair with these prompts, see our explainers on [projectile motion](/guides/projectile-motion), [energy](/guides/what-is-energy) and [free-body diagrams](/guides/free-body-diagrams).
 
 ## The bottom line
 

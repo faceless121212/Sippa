@@ -101,6 +101,29 @@ The same steps work for population growth, cooling, and radioactive decay (see [
 - **Rounding too early.** Keep the full \(\ln\) values in your calculator until the last step.
 - **Not checking.** Substitute your answer back; it takes ten seconds.
 
+## Worked example: exponential decay
+
+A patient takes 200 mg of a drug, and the body removes 15% of what remains each hour. When does the amount fall below 50 mg?
+
+1. **Model:** each hour 85% remains, so the amount is \(200 \times 0.85^{t}\).
+2. **Set up:** \(200 \times 0.85^{t} = 50\), so \(0.85^{t} = 0.25\).
+3. **Take logs:** \(t \ln 0.85 = \ln 0.25\).
+4. **Solve:** \(t = \dfrac{\ln 0.25}{\ln 0.85} \approx 8.53\) hours.
+
+Both logarithms are negative, so the answer is positive, as it should be. Decay problems always look like this: isolate the power, then take a log.
+
+## Check your answer
+
+Substitute your answer back into the original equation. For the decay example, \(200 \times 0.85^{8.53} \approx 50.0\). It works. For substitution problems, check every solution and reject any that need \(b^{x}\) to be zero or negative, because an exponential is always positive.
+
+## Practice problems
+
+1. \(2^{x+1} = 32\). **Answer:** \(32 = 2^{5}\), so \(x + 1 = 5\) and \(x = 4\).
+2. \(5^{x} = 20\). **Answer:** \(x = \dfrac{\ln 20}{\ln 5} \approx 1.861\).
+3. \(e^{2x} = 7\). **Answer:** \(2x = \ln 7\), so \(x \approx 0.973\).
+4. \(3 \cdot 4^{x} = 48\). **Answer:** divide first: \(4^{x} = 16\), so \(x = 2\).
+5. \(4^{x} - 6 \cdot 2^{x} + 8 = 0\). **Answer:** let \(u = 2^{x}\). Then \(u^{2} - 6u + 8 = 0\), so \(u = 2\) or \(u = 4\), giving \(x = 1\) or \(x = 2\).
+
 ## Which method should I use?
 
 | If the equation looks like… | Use |

@@ -127,6 +127,26 @@ Apps work best inside a simple plan:
 
 Our guide on [how to get better at math](/guides/how-to-get-better-at-math) goes deeper, and [AI for learning](/guides/ai-for-learning) explains how to use chatbots without letting them think for you.
 
+## Comparison at a glance
+
+| App | Cost | Typical session | Best for |
+|---|---|---|---|
+| Brilliant | Paid subscription, some free lessons | 10–20 min | Interactive maths, science and coding |
+| Khan Academy | Free | 10–30 min | Structured maths and science from any level |
+| Sippa | Free tier and paid plan | Any length | Your own questions |
+| Coursera | Audit many courses free, pay for certificates | A few hours a week | Career-focused courses |
+| freeCodeCamp | Free | 30 min or more | Learning to code through projects |
+| Duolingo Math | Free | About 5 min | Mental maths warm-up |
+| Anki | Free on desktop and Android, paid on iOS | 5–15 min | Remembering formulas and facts |
+
+## Common mistakes adults make with learning apps
+
+- **Starting too high.** Skipping the basics to save face leads to confusion three lessons later. Start lower than you think you need to.
+- **Collecting apps instead of using one.** Five apps opened once a week teach less than one app opened every day.
+- **Watching instead of doing.** Videos feel productive, but practice is what builds skill.
+- **Quitting after a missed day.** Streaks motivate until you break one. Just restart the next day.
+- **Never testing yourself.** Every week or two, try a few problems without hints to see what has really stuck.
+
 ## The bottom line
 
 For most adults, the best setup is **Khan Academy or Brilliant for structure, plus an AI tutor for your own questions**, with Anki to make it stick. Add Coursera or freeCodeCamp if you're learning for a career. The right app is the one you'll open tomorrow, so pick the format you enjoy.
