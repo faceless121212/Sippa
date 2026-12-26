@@ -19,6 +19,8 @@ import { supabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import { showUsageStats, siteConfig } from "@/config/site";
 import { CharacterGrid } from "@/components/app/CharacterGrid";
+import { personJsonLd, TutorBio } from "@/components/app/TutorBio";
+import { tutorBio } from "@/data/tutor-bios";
 import { characterTitle, isIndexableCharacter, jsonLd, metaDescription, socialMeta } from "@/lib/seo";
 import { cn, formatCount } from "@/lib/utils";
 import { startChat, startScene } from "../../chats/actions";
@@ -108,6 +110,8 @@ export default async function CharacterPage({ params }: Props) {
     : { label: category.label, emoji: category.emoji, href: exploreHref({ category: character.category }) };
   const style = categoryStyles[character.category];
   const more = related.filter((c) => c.id !== character.id).slice(0, 6);
+  // Only the built-in tutors have bios; user-made characters never match a seed id.
+  const bio = character.creatorId ? undefined : tutorBio(character.id);
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -310,6 +314,8 @@ export default async function CharacterPage({ params }: Props) {
         </div>
       </div>
 
+      {bio && <TutorBio name={character.name} bio={bio} />}
+
       {more.length > 0 && (
         <section aria-labelledby="more-like" className="border-border mt-10 border-t pt-6">
           <h2 id="more-like" className="text-xl font-extrabold tracking-[-0.02em]">
@@ -321,6 +327,14 @@ export default async function CharacterPage({ params }: Props) {
         </section>
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }} />
+      {bio && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLd(personJsonLd(character.name, bio, `${siteConfig.url}/app/c/${character.id}`)),
+          }}
+        />
+      )}
     </div>
   );
 }
