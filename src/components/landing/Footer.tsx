@@ -10,6 +10,7 @@ const learn = [
   { href: "/guides/brilliant-review", label: "Brilliant review" },
   { href: "/guides/best-ai-for-math", label: "Best AI for math" },
   { href: "/guides/ai-for-learning", label: "How to learn with AI" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const legal = [

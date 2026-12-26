@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import { listIndexableCharacters } from "@/lib/characters";
 import { exploreHref } from "@/lib/explore-params";
 import { subjects } from "@/config/subjects";
+import { posts } from "@/data/blog";
 import { legalSlugs } from "./legal/[slug]/content";
 import { guides } from "@/content/guides";
 
@@ -46,6 +47,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: g.updated,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    { url: url("/blog"), changeFrequency: "weekly" as const, priority: 0.6 },
+    ...posts.map((p) => ({
+      url: url(`/blog/${p.slug}`),
+      lastModified: new Date(p.updated ?? p.published),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
     })),
     ...legalSlugs.map((slug) => ({
       url: url(`/legal/${slug}`),
