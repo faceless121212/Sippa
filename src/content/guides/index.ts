@@ -69,6 +69,48 @@ import { whatIsStoichiometry } from "./what-is-stoichiometry";
 import { whatIsTorque } from "./what-is-torque";
 import { whatIsTrigonometry } from "./what-is-trigonometry";
 import { whoInventedCalculus } from "./who-invented-calculus";
+import { bayesTheoremExplained } from "./bayes-theorem-explained";
+import { binaryExplained } from "./binary-explained";
+import { booleanAlgebra } from "./boolean-algebra";
+import { chainRuleExplained } from "./chain-rule-explained";
+import { cheggReview } from "./chegg-review";
+import { dimensionalAnalysisChemistry } from "./dimensional-analysis-chemistry";
+import { dopplerEffect } from "./doppler-effect";
+import { famousChemists } from "./famous-chemists";
+import { feynmanTechnique } from "./feynman-technique";
+import { halfLifeExplained } from "./half-life-explained";
+import { howDoComputersWork } from "./how-do-computers-work";
+import { howLongDoesItTakeToLearnPython } from "./how-long-does-it-take-to-learn-python";
+import { howToGetSmarter } from "./how-to-get-smarter";
+import { howToSolveExponentialEquations } from "./how-to-solve-exponential-equations";
+import { howToStudyOrganicChemistry } from "./how-to-study-organic-chemistry";
+import { isCodingHardToLearn } from "./is-coding-hard-to-learn";
+import { isOrganicChemistryHard } from "./is-organic-chemistry-hard";
+import { keplersLaws } from "./keplers-laws";
+import { noethersTheorem } from "./noethers-theorem";
+import { notebooklmForStudying } from "./notebooklm-for-studying";
+import { ohmsLaw } from "./ohms-law";
+import { quantumPhysicsForBeginners } from "./quantum-physics-for-beginners";
+import { quizletReview } from "./quizlet-review";
+import { riemannHypothesisExplained } from "./riemann-hypothesis-explained";
+import { scientificNotation } from "./scientific-notation";
+import { socraticAi } from "./socratic-ai";
+import { typesOfChemicalReactions } from "./types-of-chemical-reactions";
+import { unitCircleExplained } from "./unit-circle-explained";
+import { whatIsABlackHole } from "./what-is-a-black-hole";
+import { whatIsABufferInChemistry } from "./what-is-a-buffer-in-chemistry";
+import { whatIsAChemicalReaction } from "./what-is-a-chemical-reaction";
+import { whatIsATuringMachine } from "./what-is-a-turing-machine";
+import { whatIsAWave } from "./what-is-a-wave";
+import { whatIsAnAtom } from "./what-is-an-atom";
+import { whatIsComputerScience } from "./what-is-computer-science";
+import { whatIsElectricity } from "./what-is-electricity";
+import { whatIsGravity } from "./what-is-gravity";
+import { whatIsMagnetism } from "./what-is-magnetism";
+import { whatIsPh } from "./what-is-ph";
+import { whatIsPi } from "./what-is-pi";
+import { whatIsProbability } from "./what-is-probability";
+import { whatIsThermodynamics } from "./what-is-thermodynamics";
 
 /** Every published guide, most important first. Add new guides here. */
 export const guides: Guide[] = [
@@ -142,6 +184,48 @@ export const guides: Guide[] = [
   whatIsTorque,
   whatIsTrigonometry,
   whoInventedCalculus,
+  bayesTheoremExplained,
+  binaryExplained,
+  booleanAlgebra,
+  chainRuleExplained,
+  cheggReview,
+  dimensionalAnalysisChemistry,
+  dopplerEffect,
+  famousChemists,
+  feynmanTechnique,
+  halfLifeExplained,
+  howDoComputersWork,
+  howLongDoesItTakeToLearnPython,
+  howToGetSmarter,
+  howToSolveExponentialEquations,
+  howToStudyOrganicChemistry,
+  isCodingHardToLearn,
+  isOrganicChemistryHard,
+  keplersLaws,
+  noethersTheorem,
+  notebooklmForStudying,
+  ohmsLaw,
+  quantumPhysicsForBeginners,
+  quizletReview,
+  riemannHypothesisExplained,
+  scientificNotation,
+  socraticAi,
+  typesOfChemicalReactions,
+  unitCircleExplained,
+  whatIsABlackHole,
+  whatIsABufferInChemistry,
+  whatIsAChemicalReaction,
+  whatIsATuringMachine,
+  whatIsAWave,
+  whatIsAnAtom,
+  whatIsComputerScience,
+  whatIsElectricity,
+  whatIsGravity,
+  whatIsMagnetism,
+  whatIsPh,
+  whatIsPi,
+  whatIsProbability,
+  whatIsThermodynamics,
 ];
 
 export const guideSlugs = guides.map((g) => g.slug);

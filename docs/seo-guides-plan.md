@@ -139,3 +139,55 @@ The OpenSEO project has no saved keywords and no domain set yet, so actual ranki
 - Sippa is never rated, and every mention carries a disclosure.
 - Worked examples are checked numerically before publishing.
 - Refresh `updated` only when the content really changes.
+
+## Batch 3 (42 guides, added 2026-12-26)
+
+Same method as above. KD over 45 uses position ~15 (1% CTR), so those numbers are conservative.
+
+| Guide | Keyword | Searches/mo | KD | Est. visits/mo | Ceiling (#1) |
+|---|---|---:|---:|---:|---:|
+| [/guides/unit-circle-explained](/guides/unit-circle-explained) | unit circle | 1,000,000 | 32 | 25,000 | 270,000 |
+| [/guides/riemann-hypothesis-explained](/guides/riemann-hypothesis-explained) | riemann hypothesis | 135,000 | 54 | 1,350 | 36,450 |
+| [/guides/ohms-law](/guides/ohms-law) | ohm's law | 110,000 | 35 | 2,750 | 29,700 |
+| [/guides/chain-rule-explained](/guides/chain-rule-explained) | chain rule | 74,000 | 28 | 1,850 | 19,980 |
+| [/guides/half-life-explained](/guides/half-life-explained) | half life | 74,000 | 44 | 1,850 | 19,980 |
+| [/guides/scientific-notation](/guides/scientific-notation) | scientific notation | 74,000 | 39 | 1,850 | 19,980 |
+| [/guides/doppler-effect](/guides/doppler-effect) | doppler effect | 60,500 | 41 | 1,512 | 16,335 |
+| [/guides/what-is-pi](/guides/what-is-pi) | what is pi | 49,500 | 43 | 1,238 | 13,365 |
+| [/guides/bayes-theorem-explained](/guides/bayes-theorem-explained) | bayes theorem | 40,500 | 43 | 1,012 | 10,935 |
+| [/guides/what-is-thermodynamics](/guides/what-is-thermodynamics) | thermodynamics | 40,500 | 25 | 2,025 | 10,935 |
+| [/guides/binary-explained](/guides/binary-explained) | binary code | 33,100 | 18 | 1,655 | 8,937 |
+| [/guides/what-is-a-black-hole](/guides/what-is-a-black-hole) | what is a black hole | 33,100 | 36 | 828 | 8,937 |
+| [/guides/what-is-gravity](/guides/what-is-gravity) | what is gravity | 33,100 | 35 | 828 | 8,937 |
+| [/guides/what-is-an-atom](/guides/what-is-an-atom) | what is an atom | 27,100 | 26 | 678 | 7,317 |
+| [/guides/what-is-ph](/guides/what-is-ph) | what is ph | 27,100 | 36 | 678 | 7,317 |
+| [/guides/keplers-laws](/guides/keplers-laws) | kepler's laws | 18,100 | 40 | 452 | 4,887 |
+| [/guides/what-is-electricity](/guides/what-is-electricity) | what is electricity | 18,100 | 28 | 452 | 4,887 |
+| [/guides/what-is-a-chemical-reaction](/guides/what-is-a-chemical-reaction) | what is a chemical reaction | 14,800 | 33 | 370 | 3,996 |
+| [/guides/what-is-computer-science](/guides/what-is-computer-science) | what is computer science | 14,800 | 26 | 370 | 3,996 |
+| [/guides/feynman-technique](/guides/feynman-technique) | feynman technique | 12,100 | 49 | 121 | 3,267 |
+| [/guides/what-is-a-wave](/guides/what-is-a-wave) | what is a wave | 12,100 | 20 | 605 | 3,267 |
+| [/guides/what-is-probability](/guides/what-is-probability) | what is probability | 12,100 | 36 | 302 | 3,267 |
+| [/guides/boolean-algebra](/guides/boolean-algebra) | boolean algebra | 9,900 | 35 | 248 | 2,673 |
+| [/guides/types-of-chemical-reactions](/guides/types-of-chemical-reactions) | types of chemical reactions | 8,100 | 13 | 405 | 2,187 |
+| [/guides/how-to-get-smarter](/guides/how-to-get-smarter) | how to get smarter | 6,600 | 5 | 660 | 1,782 |
+| [/guides/what-is-magnetism](/guides/what-is-magnetism) | what is magnetism | 6,600 | 27 | 165 | 1,782 |
+| [/guides/dimensional-analysis-chemistry](/guides/dimensional-analysis-chemistry) | dimensional analysis chemistry | 4,400 | 4 | 440 | 1,188 |
+| [/guides/how-to-solve-exponential-equations](/guides/how-to-solve-exponential-equations) | how to solve exponential equations | 3,600 | 17 | 180 | 972 |
+| [/guides/noethers-theorem](/guides/noethers-theorem) | noether's theorem | 3,600 | 18 | 180 | 972 |
+| [/guides/what-is-a-buffer-in-chemistry](/guides/what-is-a-buffer-in-chemistry) | what is a buffer in chemistry | 3,600 | 24 | 180 | 972 |
+| [/guides/how-do-computers-work](/guides/how-do-computers-work) | how do computers work | 2,900 | 32 | 72 | 783 |
+| [/guides/socratic-ai](/guides/socratic-ai) | socratic ai | 2,900 | 17 | 145 | 783 |
+| [/guides/famous-chemists](/guides/famous-chemists) | famous chemists | 2,400 | 9 | 240 | 648 |
+| [/guides/how-long-does-it-take-to-learn-python](/guides/how-long-does-it-take-to-learn-python) | how long does it take to learn python | 1,600 | 2 | 160 | 432 |
+| [/guides/is-organic-chemistry-hard](/guides/is-organic-chemistry-hard) | is organic chemistry hard | 1,300 | 0 | 130 | 351 |
+| [/guides/what-is-a-turing-machine](/guides/what-is-a-turing-machine) | what is a turing machine | 1,000 | 30 | 25 | 270 |
+| [/guides/chegg-review](/guides/chegg-review) | chegg review | 880 | 35 | 22 | 238 |
+| [/guides/is-coding-hard-to-learn](/guides/is-coding-hard-to-learn) | is coding hard to learn | 880 | 4 | 88 | 238 |
+| [/guides/quantum-physics-for-beginners](/guides/quantum-physics-for-beginners) | quantum physics for beginners | 880 | 8 | 88 | 238 |
+| [/guides/notebooklm-for-studying](/guides/notebooklm-for-studying) | notebooklm for studying | 590 | 8 | 59 | 159 |
+| [/guides/how-to-study-organic-chemistry](/guides/how-to-study-organic-chemistry) | how to study organic chemistry | 390 | 9 | 39 | 105 |
+| [/guides/quizlet-review](/guides/quizlet-review) | quizlet review | 390 | 30 | 10 | 105 |
+| **Total** | | **1,976,110** | | **51,312** | **533,550** |
+
+Site total after batch 3: 112 guides, about 3,476,110 searches/mo, about 128,890 estimated visits/mo, ceiling about 909,532.
