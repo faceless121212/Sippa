@@ -55,6 +55,12 @@ export default async function AdminPage({
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 md:py-8">
       <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-[-0.03em]">
         <ShieldCheck className="h-7 w-7" aria-hidden="true" /> Moderation
+        <Link
+          href="/app/admin/harness"
+          className="border-border hover:bg-surface ml-auto rounded-lg border px-3 py-1.5 text-sm font-semibold tracking-normal"
+        >
+          Tutor harness →
+        </Link>
       </h1>
       <nav aria-label="Moderation sections" className="no-scrollbar mt-5 overflow-x-auto">
         <ul className="flex gap-2">
@@ -249,7 +255,9 @@ async function Pending() {
                 {c.name}
               </Link>
               {c.age ? <span className="text-muted font-normal">, {c.age}</span> : null}{" "}
-              <span className="text-muted text-xs font-normal">· {c.category}</span>
+              <span className="text-muted text-xs font-normal">
+                · {c.category === "famous" ? c.category : `${c.category} (legacy)`}
+              </span>
             </p>
             <p className="text-sm">{c.hook}</p>
             <p className="text-muted mt-1 text-sm">{c.description}</p>
@@ -340,7 +348,7 @@ async function Users({ q }: { q?: string }) {
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold">{u.email}</p>
               <p className="text-muted text-xs">
-                {u.plan} · {u.beans} Flowers{u.is_admin ? " · admin" : ""}
+                {u.plan} · {u.beans} credits{u.is_admin ? " · admin" : ""}
                 {u.banned_at ? ` · banned ${when(u.banned_at)}` : ""}
               </p>
             </div>

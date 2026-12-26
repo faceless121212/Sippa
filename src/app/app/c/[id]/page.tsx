@@ -237,11 +237,11 @@ export default async function CharacterPage({ params }: Props) {
           {viewer && supabaseConfigured && (
             <section aria-labelledby="bond-scenes" className="mt-6 space-y-4">
               <h2 id="bond-scenes" className="sr-only">
-                Your bond and scenes
+                Your progress and sessions
               </h2>
               <BondMeter xp={bondXp} category={character.category} className="max-w-sm" />
               <div>
-                <h3 className="text-muted text-xs font-bold tracking-[0.08em] uppercase">Start a scene</h3>
+                <h3 className="text-muted text-xs font-bold tracking-[0.08em] uppercase">Start a session</h3>
                 <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {scenes.map((sc) => {
                     const locked = level < sc.minLevel;
@@ -253,7 +253,7 @@ export default async function CharacterPage({ params }: Props) {
                           <button
                             type="submit"
                             disabled={locked}
-                            title={locked ? `Unlocks at bond level ${sc.minLevel}` : sc.prompt}
+                            title={locked ? `Unlocks at level ${sc.minLevel}` : sc.prompt}
                             className={cn(
                               "border-border flex h-full w-full flex-col items-start gap-1 rounded-xl border p-3 text-left text-sm transition-colors",
                               locked
@@ -265,7 +265,7 @@ export default async function CharacterPage({ params }: Props) {
                               {locked ? "🔒" : sc.emoji}
                             </span>
                             <span className="font-bold">{sc.title}</span>
-                            {locked && <span className="text-[11px]">Bond Lv {sc.minLevel}</span>}
+                            {locked && <span className="text-[11px]">Lv {sc.minLevel}</span>}
                           </button>
                         </form>
                       </li>

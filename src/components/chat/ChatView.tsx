@@ -22,13 +22,14 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type Keyboard
 import { addMemory, deleteMemory, newChat, type MemoryRow } from "@/app/app/chats/actions";
 import type { Helpline } from "@/lib/safety/crisis";
 import type { CategoryId } from "@/config/categories";
-import { GIFTS, XP, type GiftSize } from "@/config/engagement";
 import { cn } from "@/lib/utils";
 import { ReportButton } from "../app/ReportButton";
 import { BondMeter } from "../engage/BondMeter";
 import { CharacterAvatar } from "../CharacterAvatar";
 import { buttonClass } from "../ui/button";
 import { MessageText } from "./MessageText";
+import { STAGE_LABEL, TutorCards, type TutorCard } from "./TutorCards";
+import type { HarnessStage } from "@/lib/tutor/harness-core";
 import { clearQuizStart, readQuizStart } from "@/lib/quiz-start";
 
 export type ChatMessage = {
@@ -39,6 +40,12 @@ export type ChatMessage = {
   streaming?: boolean;
   /** Tutor tool checks made while writing this reply ("calculated 3*4 → 12"). Session only. */
   checks?: { label: string; ok: boolean }[];
+  /** Graphs and quiz cards from the tutor's tools. Session only. */
+  cards?: TutorCard[];
+  /** Multi-agent tutor stage while the reply is held back for checking. */
+  stage?: HarnessStage;
+  /** The checker agent verified this reply before it was shown. */
+  verified?: boolean;
   /** Stable React key for messages created in this session (ids change when the server confirms them). */
   ckey?: string;
 };
@@ -77,7 +84,6 @@ export function ChatView(props: Props) {
   // Past the free limit, spend Beans only after the user explicitly opts in.
   const [useBeans, setUseBeans] = useState(false);
   const [bondXp, setBondXp] = useState(props.bondXp);
-  const [giftOpen, setGiftOpen] = useState(false);
   const abort = useRef<AbortController | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -177,7 +183,19 @@ export function ChatView(props: Props) {
               setMessages((m) =>
                 m.map((x) =>
                   x.id === replyId
-                    ? { ...x, checks: [...(x.checks ?? []), { label: e.label, ok: e.ok }] }
+                    ? {
+                        ...x,
+                        checks: [...(x.checks ?? []), { label: e.label, ok: e.ok }],
+                        cards: e.data ? [...(x.cards ?? []), e.data] : x.cards,
+                      }
+                    : x,
+                ),
+              );
+            } else if (e.t === "stage") {
+              setMessages((m) =>
+                m.map((x) =>
+                  x.id === replyId
+                    ? { ...x, stage: e.stage, verified: x.verified || e.stage === "checking" }
                     : x,
                 ),
               );
@@ -252,14 +270,6 @@ export function ChatView(props: Props) {
       );
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on open
   }, []);
-
-  const sendGift = (size: GiftSize) => {
-    setGiftOpen(false);
-    if (busy) return;
-    const gift = GIFTS.find((g) => g.size === size)!;
-    const text = `${gift.emoji} *gives you ${size === 5 ? "a single bloom" : size === 20 ? "a bouquet of 20 flowers" : "a grand bouquet of 50 flowers"}*`;
-    run(`/api/chats/${chatId}/gift`, { size }, { id: tempId--, role: "user", content: text });
-  };
 
   const continueWithBeans = () => {
     setUseBeans(true);
@@ -430,7 +440,10 @@ export function ChatView(props: Props) {
                     <div className="max-w-[85%] min-w-0">
                       <div className="bg-surface-2 rounded-2xl rounded-tl-md px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap">
                         {m.streaming && !m.content ? (
-                          <span className="flex gap-1 py-1.5" aria-label={`${character.name} is typing`}>
+                          <span
+                            className="flex items-center gap-1 py-1.5"
+                            aria-label={m.stage ? STAGE_LABEL[m.stage] : `${character.name} is typing`}
+                          >
                             {[0, 1, 2].map((d) => (
                               <span
                                 key={d}
@@ -438,6 +451,9 @@ export function ChatView(props: Props) {
                                 style={{ animationDelay: `${d * 120}ms` }}
                               />
                             ))}
+                            {m.stage && STAGE_LABEL[m.stage] && (
+                              <span className="text-muted ml-2 text-xs">{STAGE_LABEL[m.stage]}</span>
+                            )}
                           </span>
                         ) : m.ckey ? (
                           <SmoothText text={m.content} />
@@ -445,7 +461,10 @@ export function ChatView(props: Props) {
                           <MessageText text={m.content} />
                         )}
                       </div>
-                      {m.checks?.length ? <ToolChecks checks={m.checks} /> : null}
+                      {m.cards?.length ? <TutorCards cards={m.cards} /> : null}
+                      {m.checks?.length || m.verified ? (
+                        <ToolChecks checks={m.checks ?? []} verified={m.verified} />
+                      ) : null}
                       {!m.streaming && m.id > 0 && (
                         <div className="text-muted mt-1 flex items-center gap-0.5">
                           <IconButton
@@ -481,20 +500,20 @@ export function ChatView(props: Props) {
                     You&apos;ve used today&apos;s {props.freeLimit} free messages
                   </p>
                   <p className="text-muted mt-1 text-sm">
-                    They refill at midnight (UTC). Keep going with Flowers (1 per message) or get unlimited
+                    They refill at midnight (UTC). Keep going with credits (1 per message) or get unlimited
                     chat with Sippa Plus.
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
                     {notice.beans >= 1 ? (
                       <button type="button" onClick={continueWithBeans} className={buttonClass()}>
-                        Continue with Flowers · {notice.beans} left
+                        Continue with credits · {notice.beans} left
                       </button>
                     ) : null}
                     <Link
                       href="/app/plus"
                       className={buttonClass({ variant: notice.beans >= 1 ? "secondary" : "primary" })}
                     >
-                      {notice.beans >= 1 ? "Get Plus" : "Get Flowers or Plus"}
+                      {notice.beans >= 1 ? "Get Plus" : "Get credits or Plus"}
                     </Link>
                   </div>
                 </div>
@@ -556,43 +575,6 @@ export function ChatView(props: Props) {
               placeholder={`Message ${character.name}…`}
               className="[field-sizing:content] max-h-40 min-h-10 w-full min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-base outline-none focus:outline-none focus-visible:outline-none sm:text-[15px]"
             />
-            <div className="relative shrink-0">
-              <button
-                type="button"
-                onClick={() => setGiftOpen((o) => !o)}
-                disabled={busy}
-                aria-expanded={giftOpen}
-                aria-label={`Send ${character.name} flowers`}
-                title="Send flowers"
-                className="hover:bg-surface-2 flex h-10 w-10 items-center justify-center rounded-xl text-lg disabled:opacity-40"
-              >
-                <span aria-hidden="true">🌸</span>
-              </button>
-              {giftOpen && (
-                <div className="border-border bg-bg animate-msg absolute bottom-12 left-0 z-20 w-56 rounded-xl border p-2 shadow-xl">
-                  <p className="text-muted px-2 pb-1 text-[11px] font-bold tracking-[0.08em] uppercase">
-                    Send a gift
-                  </p>
-                  {GIFTS.map((g) => (
-                    <button
-                      key={g.size}
-                      type="button"
-                      onClick={() => sendGift(g.size)}
-                      className="hover:bg-surface-2 flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm"
-                    >
-                      <span className="text-lg" aria-hidden="true">
-                        {g.emoji}
-                      </span>
-                      <span className="flex-1 font-semibold">{g.label}</span>
-                      <span className="text-muted text-xs">{g.size} 🌸</span>
-                    </button>
-                  ))}
-                  <p className="text-muted px-2 pt-1 text-[11px]">
-                    Gifts grow your bond (+{XP.perFlowerGifted} XP per flower).
-                  </p>
-                </div>
-              )}
-            </div>
             {busy ? (
               <button
                 type="button"
@@ -616,7 +598,7 @@ export function ChatView(props: Props) {
           {remaining !== null && (
             <p className="text-muted mx-auto mt-1.5 max-w-3xl text-center text-[11px]">
               {useBeans && remaining === 0
-                ? "Using Flowers · 1 per message"
+                ? "Using credits · 1 per message"
                 : `${remaining} free message${remaining === 1 ? "" : "s"} left today`}
             </p>
           )}
@@ -897,12 +879,13 @@ function SmoothText({ text }: { text: string }) {
 }
 
 /** What the tutor verified with its tools while writing the reply. */
-function ToolChecks({ checks }: { checks: { label: string; ok: boolean }[] }) {
+function ToolChecks({ checks, verified }: { checks: { label: string; ok: boolean }[]; verified?: boolean }) {
+  const used = checks.length ? `${checks.length === 1 ? "a tool" : `${checks.length} tools`}` : "";
   return (
     <details className="text-muted mt-1 text-xs">
       <summary className="hover:text-text inline-flex cursor-pointer list-none items-center gap-1 select-none">
         <Check className="text-primary h-3.5 w-3.5" aria-hidden />
-        Checked with {checks.length === 1 ? "a tool" : `${checks.length} tools`}
+        {verified ? `Double-checked by a second tutor${used ? `, ${used}` : ""}` : `Checked with ${used}`}
       </summary>
       <ul className="mt-1 space-y-0.5 pl-5">
         {checks.map((c, i) => (

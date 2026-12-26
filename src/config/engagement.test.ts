@@ -7,7 +7,7 @@ describe("bond levels", () => {
     expect(bondLevel(60, "friend")).toMatchObject({ level: 3, name: "Friend" });
     expect(bondLevel(999, "famous")).toMatchObject({
       level: 5,
-      name: "Kindred spirit",
+      name: "Scholar",
       nextAt: null,
       progress: 1,
     });

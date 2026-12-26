@@ -10,7 +10,12 @@ export const maxDuration = 60;
 
 const SUBJECT = { female: "woman", male: "man", nonbinary: "person" } as const;
 
-/** Four portrait options for the draft (step 4). */
+/** Every user-made tutor is painted as a professional educator: adult, fully clothed, at work. */
+const EDUCATOR =
+  "a professional educator and tutor, warm intelligent expression, smart professional clothing, fully clothed";
+const EDUCATOR_SETTING = "in a study, library or lab, tasteful and professional";
+
+/** Four portrait options for the tutor draft. */
 export async function POST(request: Request) {
   try {
     const creator = await requireCreator();
@@ -28,8 +33,8 @@ export async function POST(request: Request) {
       category: d.category,
       look: {
         subject: SUBJECT[d.gender],
-        look: d.visualPrompt,
-        ...(d.famousType === "historical" ? { ageText: "adult" } : {}),
+        look: `${EDUCATOR}, ${d.visualPrompt}, ${EDUCATOR_SETTING}`,
+        ageText: d.age ? `${d.age}-year-old` : "adult",
       },
     });
     const images = await generateImages({ prompt, count: 4 });

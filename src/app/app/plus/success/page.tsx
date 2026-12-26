@@ -35,7 +35,7 @@ export default async function SuccessPage({
 
   const title =
     result.kind === "beans"
-      ? `${result.beans} Flowers added 🌸`
+      ? `${result.beans} credits added`
       : result.kind === "plus" || result.kind === "ultra"
         ? `Welcome to ${result.kind === "ultra" ? "Sippa Ultra" : "Sippa Plus"} ✨`
         : result.kind === "pending"
@@ -45,9 +45,9 @@ export default async function SuccessPage({
     result.kind === "beans"
       ? "Use them for extra creations or messages past your daily limit."
       : result.kind === "ultra"
-        ? "Unlimited everything, the longest memory and 1,000 Flowers a month are on. Voice replies are coming soon."
+        ? "Unlimited everything, the longest memory and 1,000 credits a month are on. Voice replies are coming soon."
         : result.kind === "plus"
-          ? "Unlimited messages and creations are on, plus your monthly Flowers."
+          ? "Unlimited messages and creations are on, plus your monthly credits."
           : result.kind === "pending"
             ? "This can take a minute. Refresh this page shortly."
             : "If you were charged, it'll show up shortly — or contact support.";
@@ -64,7 +64,7 @@ export default async function SuccessPage({
           Start chatting
         </Link>
         <Link href="/app/plus" className={buttonClass({ variant: "secondary" })}>
-          Plans & Flowers
+          Plans & credits
         </Link>
       </div>
     </div>

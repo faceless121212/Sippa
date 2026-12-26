@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { ChatError, deliverToChat } from "@/lib/chat/service";
+import { momentAsPlainText } from "@/lib/moment-format";
 import { createClient } from "@/lib/supabase/server";
 
 /** Reply to a moment: it lands in your chat with that character, which then opens. */
@@ -21,7 +22,11 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   if (!m) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   try {
-    const chatId = await deliverToChat(user.id, m.character_id, `*shared a moment:* ${m.text}`);
+    const chatId = await deliverToChat(
+      user.id,
+      m.character_id,
+      `*shared a moment:* ${momentAsPlainText(m.text)}`,
+    );
     return NextResponse.json({ chatId });
   } catch (e) {
     if (e instanceof ChatError) return NextResponse.json({ error: e.message }, { status: e.status });

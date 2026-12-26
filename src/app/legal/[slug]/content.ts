@@ -32,8 +32,8 @@ export const legalPages = {
         body: "You must be 18 or older. Accounts that give an under-18 date of birth are deleted immediately.",
       },
       {
-        heading: "Flowers and Sippa Plus",
-        body: "Flowers are an in-app currency for extra creations and messages. They have no cash value and can't be transferred. Sippa Plus renews until cancelled; you can cancel any time and keep access until the end of the paid period.",
+        heading: "Credits and Sippa Plus",
+        body: "Credits are an in-app currency for extra creations and messages. They have no cash value and can't be transferred. Sippa Plus renews until cancelled; you can cancel any time and keep access until the end of the paid period.",
       },
       {
         heading: "AI characters",

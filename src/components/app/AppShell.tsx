@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BookOpen,
   Compass,
   Newspaper,
   Home,
@@ -29,6 +30,7 @@ const NAV = [
   { href: "/app/moments", label: "Moments", icon: Newspaper },
   { href: "/app/chats", label: "Chats", icon: MessageCircle },
   { href: "/app/progress", label: "Progress", icon: TrendingUp },
+  { href: "/guides", label: "Guides", icon: BookOpen },
   { href: "/app/create", label: "Create", icon: Plus },
   { href: "/app/profile", label: "Profile", icon: User },
 ] as const;

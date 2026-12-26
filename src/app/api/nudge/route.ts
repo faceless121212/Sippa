@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 
 const body = z.object({
   excludeChatId: z.string().uuid().optional(),
-  /** The visit's first popup: comes from a woman in the Lover category (adults only). */
+  /** The visit's first popup: comes from a popular tutor, or one you already study with. */
   first: z.boolean().optional(),
 });
 

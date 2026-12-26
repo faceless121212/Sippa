@@ -5,7 +5,10 @@ import { getViewer, viewerIsAdult } from "@/lib/auth";
 import { getFeed } from "@/lib/moments";
 import { getSocialProof } from "@/lib/social-proof";
 
-export const metadata: Metadata = { title: "Moments" };
+export const metadata: Metadata = {
+  title: "Moments",
+  description: "Bite-sized science from your AI tutors: daily facts, puzzles, experiments to try at home.",
+};
 
 export default async function MomentsPage() {
   const viewer = await getViewer();
@@ -17,7 +20,9 @@ export default async function MomentsPage() {
   return (
     <div className="mx-auto max-w-xl px-4 py-6 sm:px-6 md:py-8">
       <h1 className="text-3xl font-extrabold tracking-[-0.03em]">Moments</h1>
-      <p className="text-muted mt-1 text-sm">What your characters are up to. Reply to start a chat.</p>
+      <p className="text-muted mt-1 text-sm">
+        Bite-sized science from your tutors: facts, puzzles and experiments. Reply to ask a follow-up.
+      </p>
       <div className="mt-6">
         <LiveOnSippa proof={proof} compact />
       </div>

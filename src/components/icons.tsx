@@ -5,6 +5,7 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowUpIcon,
+  BookOpenIcon,
   BrainIcon,
   CaretDownIcon,
   CaretLeftIcon,
@@ -92,6 +93,7 @@ export const X = bold(XIcon, "X");
 
 // Object icons: filled.
 export const Ban = fill(ProhibitIcon, "Ban");
+export const BookOpen = fill(BookOpenIcon, "BookOpen");
 export const Bot = fill(RobotIcon, "Bot");
 export const Brain = fill(BrainIcon, "Brain");
 export const Clock = fill(ClockIcon, "Clock");

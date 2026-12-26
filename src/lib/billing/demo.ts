@@ -20,7 +20,7 @@ export type DemoResult = { kind: "beans"; beans: number } | { kind: PaidPlan } |
 export function describeItem(item: StripeItem) {
   const pack = beanPacks.find((p) => p.id === item);
   if (pack)
-    return { title: `${pack.beans} Flowers`, price: pack.price, recurring: null as null | "month" | "year" };
+    return { title: `${pack.beans} credits`, price: pack.price, recurring: null as null | "month" | "year" };
   const plan = planForItem(item)!;
   const yearly = item.endsWith("_yearly");
   const price =

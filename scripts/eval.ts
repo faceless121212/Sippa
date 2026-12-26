@@ -5,6 +5,7 @@
  *
  *   npm run eval                      # tools on (what ships)
  *   npm run eval -- --ab              # tools on AND off, to measure what the tools add
+ *   npm run eval -- --harness         # single-agent tutor vs multi-agent (planner → tutor → checker)
  *   npm run eval -- --subject physics --limit 4
  *   npm run eval -- --min 0.8         # exit 1 if the pass rate is below 80%
  *   npm run eval -- --dry-run         # validate the dataset only (no API calls)
@@ -26,6 +27,7 @@ import { renderHtml, renderText } from "../src/lib/eval/report";
 import { compareRuns, metrics, type CaseResult, type EvalRun, type Grade } from "../src/lib/eval/score";
 import { CHAT_MODEL, streamChat } from "../src/lib/llm";
 import { describeToolEvent, tutorToolkit } from "../src/lib/tutor/tools";
+import { CHECKER_MODEL, PLANNER_MODEL, runHarness } from "../src/lib/tutor/harness";
 
 const JUDGE_MODEL = process.env.EVAL_JUDGE_MODEL || "claude-opus-5-6";
 const DATASET = "evals/tutor-cases.json";
@@ -34,6 +36,7 @@ const OUT_DIR = "evals/results";
 const { values: args } = parseArgs({
   options: {
     ab: { type: "boolean", default: false },
+    harness: { type: "boolean", default: false },
     "no-tools": { type: "boolean", default: false },
     subject: { type: "string" },
     limit: { type: "string" },
@@ -104,53 +107,80 @@ Teaching rule: ${PEDAGOGY_RULE[c.kind]}
 
 // ───────────── tutor ─────────────
 
-async function runCase(c: EvalCase, variant: "tools" | "no-tools"): Promise<CaseResult> {
+type Variant = "tools" | "no-tools" | "harness";
+
+/** Runs one case through the tutor the way the app does; returns the reply and its tool calls. */
+async function tutorReply(
+  c: EvalCase,
+  variant: Variant,
+): Promise<{ reply: string; tools: CaseResult["tools"] }> {
   const ch = characterById(c.tutor)!;
-  const tools = variant === "tools";
-  const events: CaseResult["tools"] = [];
-  const base = { id: c.id, subject: c.subject, kind: c.kind, tutor: c.tutor, variant, prompt: c.prompt };
-  const started = Date.now();
-  let reply = "";
-  try {
-    const system = buildSystem(
-      { ...ch, famousType: ch.famousType ?? null },
-      { memories: [], summary: "", notes: {} },
-      { tools },
-    );
-    // The chat opens with the tutor's greeting, exactly as in the app.
-    const messages = buildMessages([
-      { role: "assistant", content: ch.firstMessage },
-      { role: "user", content: c.prompt },
-    ]);
-    const res = streamChat({
+  const tools: CaseResult["tools"] = [];
+  const system = buildSystem(
+    { ...ch, famousType: ch.famousType ?? null },
+    { memories: [], summary: "", notes: {} },
+    { tools: variant !== "no-tools" },
+  );
+  // The chat opens with the tutor's greeting, exactly as in the app.
+  const messages = buildMessages([
+    { role: "assistant", content: ch.firstMessage },
+    { role: "user", content: c.prompt },
+  ]);
+
+  if (variant === "harness") {
+    const r = await runHarness({
       system,
       messages,
-      ...(tools
-        ? {
-            tools: tutorToolkit,
-            onTool: (ev) => events.push({ name: ev.name, label: describeToolEvent(ev), ok: !ev.isError }),
-          }
-        : {}),
+      tutorName: ch.name,
+      subjects: subjectsOf(ch.tags).map((s) => s.id),
+      userText: c.prompt,
+      learnerNote: null,
+      onDelta: () => {},
     });
-    for await (const d of res.deltas) reply += d;
-    const final = await res.done;
-    reply = final.text || reply;
-    if (final.refused) throw new Error("tutor refused");
+    if (r.refused) throw new Error("tutor refused");
+    for (const ev of r.trace.tools)
+      tools.push({ name: ev.name, label: describeToolEvent(ev), ok: !ev.isError });
+    // The checker's verdict shows next to the tools in the report.
+    tools.push({
+      name: "checker",
+      label: `${r.trace.mode} · ${r.trace.verdict}${r.trace.issues.map((i) => ` · ${i.problem}`).join("")}`,
+      ok: r.trace.verdict !== "error",
+    });
+    return { reply: r.text, tools };
+  }
+
+  const res = streamChat({
+    system,
+    messages,
+    ...(variant === "tools"
+      ? {
+          tools: tutorToolkit,
+          onTool: (ev) => tools.push({ name: ev.name, label: describeToolEvent(ev), ok: !ev.isError }),
+        }
+      : {}),
+  });
+  let reply = "";
+  for await (const d of res.deltas) reply += d;
+  const final = await res.done;
+  if (final.refused) throw new Error("tutor refused");
+  return { reply: final.text || reply, tools };
+}
+
+async function runCase(c: EvalCase, variant: Variant): Promise<CaseResult> {
+  const base = { id: c.id, subject: c.subject, kind: c.kind, tutor: c.tutor, variant, prompt: c.prompt };
+  const started = Date.now();
+  let out: { reply: string; tools: CaseResult["tools"] };
+  try {
+    out = await tutorReply(c, variant);
   } catch (e) {
-    return {
-      ...base,
-      reply,
-      tools: events,
-      ms: Date.now() - started,
-      grade: null,
-      error: `tutor: ${(e as Error).message}`,
-    };
+    const error = `tutor: ${(e as Error).message}`;
+    return { ...base, reply: "", tools: [], ms: Date.now() - started, grade: null, error };
   }
   const ms = Date.now() - started;
   try {
-    return { ...base, reply, tools: events, ms, grade: await grade(c, ch.name, reply) };
+    return { ...base, ...out, ms, grade: await grade(c, characterById(c.tutor)!.name, out.reply) };
   } catch (e) {
-    return { ...base, reply, tools: events, ms, grade: null, error: `judge: ${(e as Error).message}` };
+    return { ...base, ...out, ms, grade: null, error: `judge: ${(e as Error).message}` };
   }
 }
 
@@ -202,11 +232,13 @@ async function main() {
     return;
   }
 
-  const variants: ("tools" | "no-tools")[] = args.ab
-    ? ["tools", "no-tools"]
-    : args["no-tools"]
-      ? ["no-tools"]
-      : ["tools"];
+  const variants: Variant[] = args.harness
+    ? ["harness", "tools"]
+    : args.ab
+      ? ["tools", "no-tools"]
+      : args["no-tools"]
+        ? ["no-tools"]
+        : ["tools"];
   const jobs = variants.flatMap((v) => cases.map((c) => ({ c, v })));
   const startedAt = new Date().toISOString();
   const id = startedAt.replace(/[:.]/g, "-").slice(0, 19);
@@ -229,7 +261,11 @@ async function main() {
   const run: EvalRun = {
     id,
     startedAt,
-    models: { tutor: CHAT_MODEL, judge: JUDGE_MODEL },
+    models: {
+      tutor: CHAT_MODEL,
+      judge: JUDGE_MODEL,
+      ...(args.harness ? { planner: PLANNER_MODEL, checker: CHECKER_MODEL } : {}),
+    },
     dataset: { path: DATASET, cases: cases.length },
     results,
   };

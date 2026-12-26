@@ -95,7 +95,12 @@ describe("periodic table positions", () => {
 
 describe("tool plumbing", () => {
   it("declares a valid schema for each tool", () => {
-    expect(TUTOR_TOOLS.map((t) => t.name)).toEqual(["calculate", "lookup_constant"]);
+    expect(TUTOR_TOOLS.map((t) => t.name)).toEqual([
+      "calculate",
+      "lookup_constant",
+      "plot_function",
+      "make_quiz",
+    ]);
     for (const t of TUTOR_TOOLS) expect(t.input_schema.required?.length).toBeGreaterThan(0);
   });
 

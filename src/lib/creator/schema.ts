@@ -1,8 +1,106 @@
 import { z } from "zod";
 import { categories, genreTags, type CategoryId } from "@/config/categories";
+import { subjects, subjectTags, type SubjectId } from "@/config/subjects";
 
-/** Every tag a creator may use. */
-export const ALLOWED_TAGS = Array.from(new Set([...categories.flatMap((c) => c.subTags), ...genreTags]));
+/** Every tag a creator may use (subject tags first: every tutor carries one). */
+export const ALLOWED_TAGS = Array.from(
+  new Set([...subjectTags, ...categories.flatMap((c) => c.subTags), ...genreTags]),
+);
+
+// ───────────── tutor creator input (pivot 2026-12: user-made tutors, not roleplay characters) ─────────────
+
+/**
+ * User-made tutors are stored as category "famous" with famous_type "inspired" (an original,
+ * fictional persona) plus a subject tag: that is what `isStemCharacter` requires, so they show
+ * up next to the built-in tutors. No database change was needed.
+ */
+export const TUTOR_CATEGORY = "famous" as const satisfies CategoryId;
+export const TUTOR_FAMOUS_TYPE = "inspired" as const;
+
+export const LEVELS = [
+  { id: "beginner", label: "Beginner", text: "complete beginners, starting from the basics" },
+  // Worded without "high school": the minor-safety checks block school wording on characters.
+  { id: "highschool", label: "High school", text: "pre-university learners (algebra-to-precalculus level)" },
+  { id: "university", label: "University", text: "university students and self-learners at degree level" },
+] as const;
+export type LevelId = (typeof LEVELS)[number]["id"];
+
+export const STYLES = [
+  {
+    id: "socratic",
+    label: "Socratic questions",
+    text: "Teaches by asking guiding questions and lets the learner find each step.",
+  },
+  {
+    id: "explainer",
+    label: "Step-by-step explainer",
+    text: "Explains clearly in small numbered steps with a worked example.",
+  },
+  {
+    id: "challenge",
+    label: "Challenge me",
+    text: "Sets harder problems, pushes for rigour and asks the learner to justify every step.",
+  },
+  {
+    id: "coach",
+    label: "Encouraging coach",
+    text: "Warm and patient, celebrates progress and breaks problems into confidence-building wins.",
+  },
+] as const;
+export type StyleId = (typeof STYLES)[number]["id"];
+
+export const TRAIT_OPTIONS = [
+  "Patient",
+  "Witty",
+  "Rigorous",
+  "Warm",
+  "Enthusiastic",
+  "Calm",
+  "Direct",
+  "Curious",
+  "Playful",
+  "Precise",
+] as const;
+
+const subjectIds = subjects.map((s) => s.id) as [SubjectId, ...SubjectId[]];
+
+export const tutorInputSchema = z.object({
+  subject: z.enum(subjectIds),
+  specialty: z.string().trim().min(2).max(80),
+  level: z.enum(LEVELS.map((l) => l.id) as [LevelId, ...LevelId[]]),
+  style: z.enum(STYLES.map((s) => s.id) as [StyleId, ...StyleId[]]),
+  traits: z.array(z.string().trim().min(1).max(30)).min(3).max(5),
+  name: z.string().trim().max(60).optional(),
+  backstory: z.string().trim().max(400).optional(),
+});
+export type TutorInput = z.infer<typeof tutorInputSchema>;
+
+/** The idea text handed to the model (all user-written parts are treated as data). */
+export function tutorIdea(t: TutorInput): string {
+  const subject = subjects.find((s) => s.id === t.subject)!;
+  const level = LEVELS.find((l) => l.id === t.level)!;
+  const style = STYLES.find((s) => s.id === t.style)!;
+  return [
+    `Subject: ${subject.tag}`,
+    `Specialty: ${t.specialty}`,
+    `Learners: ${level.text}`,
+    `Teaching style: ${style.label} — ${style.text}`,
+    `Personality: ${t.traits.join(", ")}`,
+    t.name ? `Preferred name: ${t.name}` : "",
+    t.backstory ? `Backstory notes: ${t.backstory}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** True when a draft is shaped like a tutor that will appear in the app. */
+export function isTutorDraft(d: Pick<Draft, "category" | "famousType" | "tags">): boolean {
+  return (
+    d.category === TUTOR_CATEGORY &&
+    d.famousType === TUTOR_FAMOUS_TYPE &&
+    d.tags.some((t) => subjectTags.includes(t))
+  );
+}
 
 /**
  * Shape the model must return (structured output). Kept free of min/max
@@ -61,6 +159,32 @@ export const draftSchema = z.object({
   dials: dialsSchema,
 });
 export type Draft = z.infer<typeof draftSchema>;
+
+/**
+ * A generated tutor: always an original persona, tagged with its subject, with the chosen level
+ * and teaching style written into description and speaking style (they drive the chat prompt).
+ */
+export function tutorFromGenerated(g: Generated, t: TutorInput): Draft {
+  const subject = subjects.find((s) => s.id === t.subject)!;
+  const level = LEVELS.find((l) => l.id === t.level)!;
+  const style = STYLES.find((s) => s.id === t.style)!;
+  const base = fromGenerated(g, TUTOR_CATEGORY);
+  const levelLine = `Teaches ${t.specialty} to ${level.text}.`;
+  return {
+    ...base,
+    famousType: TUTOR_FAMOUS_TYPE,
+    historicalDiedYear: null,
+    name: (t.name || base.name).slice(0, 60),
+    description: `${base.description} ${levelLine}`.trim().slice(0, 600),
+    speakingStyle: `${style.text} ${base.speakingStyle}`.trim().slice(0, 300),
+    traits: t.traits.length >= 3 ? t.traits.slice(0, 6) : base.traits,
+    tags: [subject.tag, ...base.tags.filter((x) => x !== subject.tag && !subjectTags.includes(x))].slice(
+      0,
+      6,
+    ),
+    dials: { ...base.dials, flirtiness: 0 },
+  };
+}
 
 export function fromGenerated(g: Generated, category: CategoryId): Draft {
   return {

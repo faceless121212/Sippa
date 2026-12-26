@@ -50,13 +50,13 @@ async function plan(name: string, description: string, monthly: [string, number]
 async function main() {
   await plan(
     "Sippa Plus",
-    `Unlimited messages & creations, no ads, ${pricing.plusMonthlyBeans} Flowers every month.`,
+    `Unlimited messages & creations, no ads, ${pricing.plusMonthlyBeans} credits every month.`,
     [STRIPE_ITEMS.plus_monthly.lookupKey, pricing.plusMonthly],
     [STRIPE_ITEMS.plus_yearly.lookupKey, pricing.plusYearly],
   );
   await plan(
     "Sippa Ultra",
-    `Everything in Plus, longer memory, ${pricing.ultraMonthlyBeans} Flowers every month, voice replies (coming soon).`,
+    `Everything in Plus, longer memory, ${pricing.ultraMonthlyBeans} credits every month, voice replies (coming soon).`,
     [STRIPE_ITEMS.ultra_monthly.lookupKey, pricing.ultraMonthly],
     [STRIPE_ITEMS.ultra_yearly.lookupKey, pricing.ultraYearly],
   );
@@ -65,8 +65,8 @@ async function main() {
     const lookup = STRIPE_ITEMS[pack.id].lookupKey;
     await ensurePrice(lookup, { amount: pack.price }, async () => {
       const product = await stripe.products.create({
-        name: `${pack.beans} Flowers`,
-        description: "Sippa Flowers for gifts, extra creations and messages.",
+        name: `${pack.beans} Sippa credits`,
+        description: "Sippa credits for extra messages and character creations.",
       });
       return product.id;
     });

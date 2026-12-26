@@ -44,7 +44,7 @@ export default async function ProfilePage() {
           href="/app/plus"
           className="bg-surface-2 hover:bg-border rounded-md px-2.5 py-1 text-xs font-bold"
         >
-          {planNames[p.plan as Plan].toUpperCase()} · {p.beans} Flowers
+          {planNames[p.plan as Plan].toUpperCase()} · {p.beans} credits
         </Link>
       </section>
 
@@ -138,7 +138,7 @@ export default async function ProfilePage() {
           </div>
           <form action={setNudges} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
             <span>
-              Characters can message me
+              Tutors can message me
               <span className="text-muted block text-xs">
                 A short popup every few minutes from someone you chat with.
               </span>
@@ -148,7 +148,7 @@ export default async function ProfilePage() {
               type="submit"
               role="switch"
               aria-checked={p.nudges_enabled}
-              aria-label="Characters can message me"
+              aria-label="Tutors can message me"
               className={cn(
                 "relative h-6 w-11 shrink-0 rounded-full transition-colors",
                 p.nudges_enabled ? "bg-primary" : "bg-surface-2",

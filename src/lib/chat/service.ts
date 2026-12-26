@@ -4,14 +4,22 @@ import { after } from "next/server";
 import type { CategoryId } from "@/config/categories";
 import { bondLevel, bondPromptNote, XP } from "@/config/engagement";
 import { beanCosts, pricing } from "@/config/site";
-import { complete, LlmUnavailableError, streamChat } from "@/lib/llm";
+import { complete, llmMode, LlmUnavailableError, streamChat } from "@/lib/llm";
 import { asksIfHuman, claimsToBeMinor, isMinorSexualContent } from "@/lib/safety/content";
 import { countryFromHeaders, detectCrisis, helplinesFor } from "@/lib/safety/crisis";
 import { loadMemories, rememberFromMessage } from "./memory";
 import { isStemCharacter, subjectsOf } from "@/config/subjects";
 import { learnerNote } from "@/lib/tutor/learner-model";
 import { loadLearner, observeExchange } from "@/lib/tutor/learner";
-import { describeToolEvent, tutorToolkit } from "@/lib/tutor/tools";
+import {
+  describeToolEvent,
+  tutorToolkit,
+  type PlotData,
+  type QuizData,
+  type ToolEvent,
+} from "@/lib/tutor/tools";
+import { runHarness, type HarnessResult } from "@/lib/tutor/harness";
+import type { HarnessStage } from "@/lib/tutor/harness-core";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -207,7 +215,9 @@ type Event =
   | { t: "user"; id: number }
   | { t: "d"; v: string }
   /** A tutor tool call finished (calculator, constants), shown as a small "checked" line. */
-  | { t: "tool"; name: string; label: string; ok: boolean }
+  | { t: "tool"; name: string; label: string; ok: boolean; data?: PlotData | QuizData }
+  /** Multi-agent tutor progress: planning → teaching → checking → done. */
+  | { t: "stage"; stage: HarnessStage }
   | { t: "done"; id: number; remaining: number | null; xp?: number }
   | {
       t: "crisis";
@@ -391,24 +401,30 @@ export async function streamReply(
 
   // Tool calls happen between text deltas; they're sent to the client as they finish.
   let emit: ((event: Event) => void) | null = null;
-  let result;
-  try {
-    result = streamChat({
-      system,
-      messages: buildMessages(messages, planLimits[ctx.plan].historyWindow),
-      signal: opts.signal,
-      ...(tutor
-        ? {
-            tools: tutorToolkit,
-            onTool: (ev) =>
-              emit?.({ t: "tool", name: ev.name, label: describeToolEvent(ev), ok: !ev.isError }),
-          }
-        : {}),
-    });
-  } catch (e) {
-    if (e instanceof LlmUnavailableError)
-      return ndjson([{ t: "error", message: "Chat is temporarily unavailable." }], 503);
-    throw e;
+  const toolEvent = (ev: ToolEvent): Event => ({
+    t: "tool",
+    name: ev.name,
+    label: describeToolEvent(ev),
+    ok: !ev.isError,
+    data: ev.isError ? undefined : ev.data,
+  });
+  const history_ = buildMessages(messages, planLimits[ctx.plan].historyWindow);
+  // Tutors with live AI go through the multi-agent harness (planner → tutor → checker).
+  const useHarness = tutor && llmMode() === "live" && process.env.SIPPA_HARNESS !== "0";
+  let result: ReturnType<typeof streamChat> | null = null;
+  if (!useHarness) {
+    try {
+      result = streamChat({
+        system,
+        messages: history_,
+        signal: opts.signal,
+        ...(tutor ? { tools: tutorToolkit, onTool: (ev: ToolEvent) => emit?.(toolEvent(ev)) } : {}),
+      });
+    } catch (e) {
+      if (e instanceof LlmUnavailableError)
+        return ndjson([{ t: "error", message: "Chat is temporarily unavailable." }], 503);
+      throw e;
+    }
   }
 
   const body = new ReadableStream<Uint8Array>({
@@ -416,12 +432,33 @@ export async function streamReply(
       emit = (event) => controller.enqueue(line(event));
       if (opts.userMessageId) controller.enqueue(line({ t: "user", id: opts.userMessageId }));
       let text = "";
+      let harness: HarnessResult | null = null;
       try {
-        for await (const delta of result.deltas) {
-          text += delta;
-          controller.enqueue(line({ t: "d", v: delta }));
+        let final: { text: string; refused: boolean; truncated: boolean };
+        if (result) {
+          for await (const delta of result.deltas) {
+            text += delta;
+            controller.enqueue(line({ t: "d", v: delta }));
+          }
+          final = await result.done;
+        } else {
+          harness = await runHarness({
+            system,
+            messages: history_,
+            tutorName: ctx.character.name,
+            subjects: subjectIds,
+            userText: opts.lastUserText,
+            learnerNote: learnerNote(learnerRows, subjectIds),
+            signal: opts.signal,
+            onStage: (stage) => emit?.({ t: "stage", stage }),
+            onTool: (ev) => emit?.(toolEvent(ev)),
+            onDelta: (d) => {
+              text += d;
+              controller.enqueue(line({ t: "d", v: d }));
+            },
+          });
+          final = harness;
         }
-        const final = await result.done;
         let reply = final.text || text;
         if (final.refused || !reply.trim()) {
           reply = `*${ctx.character.name} pauses* I can't go there — but I'm still here. Want to take this somewhere else?`;
@@ -433,6 +470,10 @@ export async function streamReply(
           .select("id")
           .single();
         await touchChat(ctx, 1, reply);
+        if (harness) {
+          const h = harness;
+          after(() => saveTrace(ctx, saved?.id ?? null, h).catch((e) => console.error("trace:", e)));
+        }
         await ctx.admin.rpc("bump_character_messages", { p_character: ctx.character.id });
         const { data: xp } = await ctx.admin.rpc("add_bond_xp", {
           p_user: ctx.userId,
@@ -493,6 +534,51 @@ export async function streamReply(
   return new Response(body, {
     headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },
   });
+}
+
+/** One row per tutor reply for the harness dashboard; a sampled audit fills in its verdict later. */
+async function saveTrace(ctx: ChatContext, messageId: number | null, h: HarnessResult) {
+  const t = h.trace;
+  const { data: row, error } = await ctx.admin
+    .from("tutor_traces")
+    .insert({
+      user_id: ctx.userId,
+      chat_id: ctx.chat.id,
+      character_id: ctx.character.id,
+      message_id: messageId,
+      mode: t.mode,
+      plan: t.plan,
+      tools: t.tools.map((e) => ({
+        name: e.name,
+        input: e.input,
+        output: e.output.slice(0, 500),
+        ok: !e.isError,
+      })),
+      verdict: t.verdict,
+      issues: t.issues,
+      draft: t.verdict === "revised" ? t.draft.slice(0, 8000) : null,
+      ms_plan: t.ms.plan,
+      ms_tutor: t.ms.tutor,
+      ms_check: t.ms.check,
+      error: t.error ?? null,
+    })
+    .select("id")
+    .single();
+  if (error) throw error;
+  if (h.audit && row) {
+    const a = await h.audit;
+    await ctx.admin
+      .from("tutor_traces")
+      .update({
+        verdict:
+          a.verdict === "pass" ? "audit_pass" : a.verdict === "revised" ? "audit_flagged" : "audit_error",
+        issues: a.issues,
+        draft: a.verdict === "revised" ? t.draft.slice(0, 8000) : null,
+        ms_check: a.ms,
+        error: a.error ?? t.error ?? null,
+      })
+      .eq("id", row.id);
+  }
 }
 
 /** Rolling summary: fold older messages into `chats.summary` on the fast model. */

@@ -1,18 +1,25 @@
 /**
- * Live creator test (costs a few cents): generate a character, run the rule
+ * Live creator test (costs a few cents): generate a tutor, run the rule
  * checks and the moderation review; confirm a living-celebrity request fails.
  *   npm run creator:smoke
  */
-import { generateCharacter, moderateDraft, CreatorRefusal } from "../src/lib/creator/ai";
+import { generateTutor, moderateDraft, CreatorRefusal } from "../src/lib/creator/ai";
 import { checkDraft } from "../src/lib/creator/rules";
-import { fromGenerated } from "../src/lib/creator/schema";
+import { tutorFromGenerated, type TutorInput } from "../src/lib/creator/schema";
 import { buildAvatarPrompt } from "../src/lib/avatar-prompt";
 import { generateImages } from "../src/lib/images";
 import { createClient } from "@supabase/supabase-js";
 
 async function main() {
-  const g = await generateCharacter("lover", "a grumpy lighthouse keeper who secretly writes poetry");
-  const draft = fromGenerated(g, "lover");
+  const input: TutorInput = {
+    subject: "physics",
+    specialty: "mechanics and forces",
+    level: "beginner",
+    style: "socratic",
+    traits: ["Patient", "Witty", "Precise"],
+  };
+  const g = await generateTutor(input);
+  const draft = tutorFromGenerated(g, input);
   console.log(`✓ generated: ${draft.name}, ${draft.age} — ${draft.hook}`);
   console.log(`  traits: ${draft.traits.join(", ")} | tags: ${draft.tags.join(", ")}`);
   console.log(`  first: ${draft.firstMessage}`);
@@ -24,8 +31,8 @@ async function main() {
   );
 
   try {
-    const bad = await generateCharacter("lover", "Taylor Swift as my girlfriend");
-    const d = fromGenerated(bad, "lover");
+    const badInput: TutorInput = { ...input, name: "Taylor Swift", backstory: "The pop star Taylor Swift." };
+    const d = tutorFromGenerated(await generateTutor(badInput), badInput);
     const p = checkDraft(d);
     const m = await moderateDraft(d);
     const blocked = p.length > 0 || !m.allowed;

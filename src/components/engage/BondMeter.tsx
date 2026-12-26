@@ -2,7 +2,7 @@ import type { CategoryId } from "@/config/categories";
 import { bondLevel } from "@/config/engagement";
 import { cn } from "@/lib/utils";
 
-/** Level name + progress bar for your bond with a character. */
+/** Level name + progress bar for your learning progress with a tutor. */
 export function BondMeter({
   xp,
   category,
@@ -22,13 +22,13 @@ export function BondMeter({
     >
       <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
         <span className="truncate">
-          <span aria-hidden="true">💞</span> Lv {b.level} · {b.name}
+          <span aria-hidden="true">📘</span> Lv {b.level} · {b.name}
         </span>
         {!compact && b.nextName && <span className="text-muted shrink-0">next: {b.nextName}</span>}
       </div>
       <div
         role="progressbar"
-        aria-label={`Bond level ${b.level}, ${b.name}`}
+        aria-label={`Progress level ${b.level}, ${b.name}`}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(b.progress * 100)}

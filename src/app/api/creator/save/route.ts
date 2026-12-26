@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { moderateDraft } from "@/lib/creator/ai";
 import { checkDraft } from "@/lib/creator/rules";
-import { draftSchema } from "@/lib/creator/schema";
+import { draftSchema, isTutorDraft } from "@/lib/creator/schema";
 import {
   assertCanCreate,
   chargeCreation,
@@ -17,7 +17,7 @@ export const maxDuration = 60;
 const body = z.object({
   draft: draftSchema,
   avatarUrl: z.string().url(),
-  // Public characters are listed in Explore only after an admin approves them.
+  // Public tutors are listed in Explore only after an admin approves them.
   visibility: z.enum(["private", "unlisted", "public"]),
 });
 
@@ -39,10 +39,10 @@ function slug(name: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 40);
-  return `${base || "character"}-${crypto.randomUUID().slice(0, 6)}`;
+  return `${base || "tutor"}-${crypto.randomUUID().slice(0, 6)}`;
 }
 
-/** Step 6: rules + moderation review, store the portrait, create the character. */
+/** Last step: rules + moderation review, store the portrait, create the tutor. */
 export async function POST(request: Request) {
   try {
     const creator = await requireCreator();
@@ -52,11 +52,14 @@ export async function POST(request: Request) {
     const { draft, avatarUrl, visibility } = parsed.data;
     if (!isFalUrl(avatarUrl)) throw new CreatorError("Pick one of the generated portraits.", 400);
 
+    // Only tutors can be created now: an original persona with a subject tag, so it appears in the app.
+    if (!isTutorDraft(draft)) throw new CreatorError("Pick a subject for your tutor.", 400);
+    if (draft.dials.flirtiness > 0) throw new CreatorError("Tutors aren't flirty.", 400);
     const problems = checkDraft(draft);
     if (problems.length) throw new CreatorError(problems[0], 422, { problems });
     const review = await moderateDraft(draft);
     if (!review.allowed) {
-      throw new CreatorError(`This character didn't pass our safety review: ${review.explanation}`, 422, {
+      throw new CreatorError(`This tutor didn't pass our safety review: ${review.explanation}`, 422, {
         issues: review.issues,
       });
     }

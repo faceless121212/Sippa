@@ -1,20 +1,12 @@
 import { expect, test } from "./fixtures";
 
-test("demo Flowers purchase adds Flowers, then a gift spends them", async ({ page }) => {
+test("demo credits purchase adds credits", async ({ page }) => {
   await page.goto("/app/plus");
   await page.getByRole("button", { name: "Buy for $1.99" }).click();
   await expect(page).toHaveURL(/\/app\/plus\/checkout/);
   await expect(page.getByText("DEMO CHECKOUT — no real payment is taken")).toBeVisible();
   await page.getByRole("button", { name: "Confirm demo purchase" }).click();
-  await expect(page.getByText(/200 Flowers added/)).toBeVisible({ timeout: 15_000 });
-
-  await page.goto("/app/c/isaac-newton");
-  await page.getByRole("button", { name: "Start chat" }).first().click();
-  await expect(page).toHaveURL(/\/app\/chats\//);
-  await page.getByRole("button", { name: /flowers$/ }).click();
-  await page.getByRole("button", { name: /Single bloom/ }).click();
-  await expect(page.getByText("gives you a single bloom").last()).toBeVisible();
-  await expect(page.getByText(/Demo reply/).last()).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(/200 credits added/)).toBeVisible({ timeout: 15_000 });
 });
 
 test("Plus page offers monthly and yearly with the demo checkout", async ({ page }) => {
@@ -29,14 +21,14 @@ test("Plus page offers monthly and yearly with the demo checkout", async ({ page
 test("profile: stats, settings, nudge toggle and data export", async ({ page }) => {
   await page.goto("/app/profile");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  const toggle = page.getByRole("switch", { name: "Characters can message me" });
+  const toggle = page.getByRole("switch", { name: "Tutors can message me" });
   const was = await toggle.getAttribute("aria-checked");
   await toggle.click();
-  await expect(page.getByRole("switch", { name: "Characters can message me" })).toHaveAttribute(
+  await expect(page.getByRole("switch", { name: "Tutors can message me" })).toHaveAttribute(
     "aria-checked",
     was === "true" ? "false" : "true",
   );
-  await page.getByRole("switch", { name: "Characters can message me" }).click(); // restore
+  await page.getByRole("switch", { name: "Tutors can message me" }).click(); // restore
 
   const res = await page.request.get("/api/account/export");
   expect(res.status()).toBe(200);

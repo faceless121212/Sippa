@@ -6,7 +6,7 @@ import { CHECKIN } from "@/config/engagement";
 import { cn } from "@/lib/utils";
 import { BrandIcon } from "../BrandIcon";
 
-/** Daily check-in: 5 Flowers a day, +30 on day 7. Missing a day just restarts — no penalty. */
+/** Daily study check-in: 5 credits a day, +30 on day 7. Missing a day just restarts — no penalty. */
 export function CheckInCard({ streak, claimedToday }: { streak: number; claimedToday: boolean }) {
   const router = useRouter();
   const [state, setState] = useState({ streak, claimed: claimedToday, reward: 0, busy: false, error: "" });
@@ -19,7 +19,7 @@ export function CheckInCard({ streak, claimedToday }: { streak: number; claimedT
     const data = await res.json().catch(() => ({}));
     if (res.ok) {
       setState({ streak: data.streak, claimed: true, reward: data.total, busy: false, error: "" });
-      router.refresh(); // update the Flowers balance (and drop cached pages showing the old one)
+      router.refresh(); // update the credits balance (and drop cached pages showing the old one)
     } else
       setState((s) => ({
         ...s,
@@ -39,9 +39,11 @@ export function CheckInCard({ streak, claimedToday }: { streak: number; claimedT
         <h2 id="checkin" className="font-extrabold">
           {state.claimed
             ? state.reward
-              ? `+${state.reward} Flowers — see you tomorrow!`
-              : "Checked in today ✓"
-            : "Daily check-in"}
+              ? `+${state.reward} credits — see you tomorrow!`
+              : `Day ${state.streak} study streak ✓`
+            : state.streak > 0
+              ? `Keep your ${state.streak}-day study streak`
+              : "Daily study check-in"}
         </h2>
         <ol className="mt-2 flex gap-1.5" aria-label={`Day ${dayInCycle} of ${CHECKIN.streakLength}`}>
           {Array.from({ length: CHECKIN.streakLength }, (_, i) => (
@@ -66,7 +68,7 @@ export function CheckInCard({ streak, claimedToday }: { streak: number; claimedT
           disabled={state.busy}
           className="bg-primary rounded-xl px-4 py-2.5 text-sm font-bold text-black disabled:opacity-60"
         >
-          {state.busy ? "Claiming…" : `Claim +${CHECKIN.daily} 🌸`}
+          {state.busy ? "Claiming…" : `Claim +${CHECKIN.daily} credits`}
         </button>
       )}
     </section>

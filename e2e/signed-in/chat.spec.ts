@@ -34,17 +34,10 @@ test("memory panel: add and forget a memory", async ({ page }) => {
   await expect(forget).toHaveCount(0);
 });
 
-test("gift menu lists the three gifts", async ({ page }) => {
-  await openChat(page);
-  await page.getByRole("button", { name: /flowers$/ }).click();
-  for (const g of ["Single bloom", "Bouquet", "Grand bouquet"])
-    await expect(page.getByRole("button", { name: new RegExp(g) })).toBeVisible();
-});
-
-test("character page: bond meter, scenes and like", async ({ page }) => {
+test("character page: progress meter, sessions and like", async ({ page }) => {
   await page.goto("/app/c/isaac-newton");
-  await expect(page.getByRole("heading", { name: "Start a scene" })).toBeVisible();
-  const locked = page.getByRole("button", { name: /Bond Lv/ });
+  await expect(page.getByRole("heading", { name: "Start a session" })).toBeVisible();
+  const locked = page.getByRole("button", { name: /Lv \d/ });
   if ((await locked.count()) > 0) await expect(locked.first()).toBeDisabled();
 
   const like = page.getByRole("button", { name: /^(Like|Liked)/ });
@@ -57,7 +50,7 @@ test("character page: bond meter, scenes and like", async ({ page }) => {
   await page.getByRole("button", { name: /^(Like|Liked)/ }).click(); // restore
 });
 
-test("a free scene opens a chat with an opener", async ({ page }) => {
+test("a free session opens a chat with an opener", async ({ page }) => {
   await page.goto("/app/c/isaac-newton");
   const scene = page
     .locator("form button:not([disabled])")

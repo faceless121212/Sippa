@@ -8,8 +8,8 @@ test("home (signed out) shows rankings and sends actions to sign-up", async ({ p
   await page.goto("/app");
   await expect(page.getByRole("heading", { name: "What are we learning today?" })).toBeVisible();
   await expect(page.locator("main a[href^='/app/c/']").first()).toBeVisible();
-  // No Flowers chip or check-in for visitors.
-  await expect(page.getByRole("link", { name: /Flowers — get more/ })).toHaveCount(0);
+  // No credits chip or check-in for visitors.
+  await expect(page.getByRole("link", { name: /credits — get more/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Claim \+/ })).toHaveCount(0);
 });
 

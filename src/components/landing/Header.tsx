@@ -14,6 +14,9 @@ const links = [
   { href: "#hot", label: "Tutors" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
+  // Real pages, not anchors: the content hub that brings search traffic.
+  { href: appUrl("/guides"), label: "Guides" },
+  { href: appUrl("/blog"), label: "Blog" },
 ];
 
 export function Header() {

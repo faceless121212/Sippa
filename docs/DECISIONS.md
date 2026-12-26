@@ -189,3 +189,7 @@ Shown on the signed-in Home and Moments pages. **Real data only — nothing seed
 - **Legal pages** (privacy, terms, community guidelines, cookie policy) — placeholders, need a lawyer and a company entity/country.
 - **Ad network choice** (e.g. Google AdSense vs. a native-ad network) — ad slots are placeholder components until chosen; must respect cookie consent.
 - **Creator verification flow** for Famous "verified creators" — placeholder in MVP.
+
+## Multi-agent tutor harness (owner request 2026-12-26)
+
+Every tutor reply now goes through three model calls: a **planner** (fast model) turns the conversation and the learner model into a lesson plan (intent, topic, goal, steps, misconceptions to watch, tools, whether to verify); the **tutor** teaches it with tools (calculator, constants, new graph and quiz-card tools); a **checker** re-derives every number with the same calculator and fixes the reply before it is shown. Only replies the planner marks as factual or numeric are held back for checking, so chat stays instant; 20% of the rest are audited afterwards (`HARNESS_AUDIT_RATE`) to measure errors that reach learners. Every reply writes a row to `tutor_traces`, shown at `/app/admin/harness`. The checker is a safety net, not a gate: if it fails or times out, the learner gets the draft. `npm run eval -- --harness` grades single-agent vs multi-agent on the eval set. Models: `LLM_PLANNER_MODEL` (default claude-haiku-5-5) and `LLM_CHECKER_MODEL` (default claude-sonnet-5-6, with server-side refusal fallbacks). `SIPPA_HARNESS=0` turns it off.
