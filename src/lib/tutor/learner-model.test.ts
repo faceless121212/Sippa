@@ -38,6 +38,9 @@ describe("applyObservation", () => {
       mistakes: ["used mass instead of weight"],
       observations: 1,
       last_practiced: now.toISOString(),
+      // Spaced repetition: a struggle shrinks stability, so the topic is due again within hours.
+      stability: 0.5,
+      due_at: new Date(now.getTime() + 0.5 * Math.log(1 / 0.7) * 86_400_000).toISOString(),
     });
   });
 

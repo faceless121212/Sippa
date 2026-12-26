@@ -1,3 +1,5 @@
+import { cachedShare, costUsd, type Usage } from "./usage";
+
 /** Aggregates tutor_traces rows for the admin harness dashboard (pure, testable). */
 
 export type TraceRow = {
@@ -14,6 +16,12 @@ export type TraceRow = {
   ms_tutor: number;
   ms_check: number;
   error: string | null;
+  user_id?: string | null;
+  chat_id?: string | null;
+  message_id?: number | null;
+  /** Tokens per stage (migration 0020); absent on older rows. */
+  usage?: Usage | null;
+  cost_usd?: number | string | null;
 };
 
 export type HarnessStats = {
@@ -31,6 +39,17 @@ export type HarnessStats = {
   intents: [string, number][];
   topics: [string, number][];
   tools: [string, number][];
+  cost: {
+    /** Rows with usage recorded (older rows have none and are left out). */
+    priced: number;
+    total: number;
+    mean: number | null;
+    p50: number | null;
+    /** Spend per learner per day they were active: total ÷ distinct (user, UTC day) pairs. */
+    perLearnerDay: number | null;
+    /** Share of input tokens read from the prompt cache, over priced rows. */
+    cachedShare: number | null;
+  };
 };
 
 export function quantile(xs: number[], q: number): number {
@@ -74,5 +93,41 @@ export function harnessStats(rows: TraceRow[]): HarnessStats {
     intents: counts(rows.map((r) => r.plan?.intent ?? "no plan")),
     topics: counts(rows.flatMap((r) => (r.plan?.topic && r.plan.topic !== "general" ? [r.plan.topic] : []))),
     tools: counts(rows.flatMap((r) => r.tools.map((t) => t.name))),
+    cost: costStats(rows),
+  };
+}
+
+/** Cost of a row: the stored cost_usd (numeric comes back as a string), else computed from usage. */
+export function rowCost(r: TraceRow): number | null {
+  if (r.cost_usd !== null && r.cost_usd !== undefined && r.cost_usd !== "") return Number(r.cost_usd);
+  return r.usage ? costUsd(r.usage) : null;
+}
+
+function costStats(rows: TraceRow[]): HarnessStats["cost"] {
+  const priced = rows.flatMap((r) => {
+    const c = rowCost(r);
+    return c === null || !Number.isFinite(c) ? [] : [{ r, c }];
+  });
+  const costs = priced.map((p) => p.c);
+  const total = costs.reduce((a, b) => a + b, 0);
+  const learnerDays = new Set(
+    priced.filter((p) => p.r.user_id).map((p) => `${p.r.user_id}:${p.r.created_at.slice(0, 10)}`),
+  ).size;
+  let cached = 0;
+  let input = 0;
+  for (const { r } of priced) {
+    const share = cachedShare(r.usage);
+    if (share === null || !r.usage) continue;
+    const all = Object.values(r.usage).reduce((n, s) => n + s.input + s.cache_read + s.cache_write, 0);
+    cached += share * all;
+    input += all;
+  }
+  return {
+    priced: priced.length,
+    total,
+    mean: costs.length ? total / costs.length : null,
+    p50: costs.length ? quantile(costs, 0.5) : null,
+    perLearnerDay: learnerDays ? total / learnerDays : null,
+    cachedShare: input ? cached / input : null,
   };
 }

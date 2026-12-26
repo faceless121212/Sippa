@@ -178,7 +178,26 @@ export function PicksTable({ picks }: { picks: GuidePick[] }) {
   );
 }
 
-export function TutorCta() {
+/** End-of-guide CTA. Concept guides get "Practise this with a tutor", which opens a 5-minute lesson on the topic. */
+export function TutorCta({
+  lesson,
+}: {
+  lesson?: { slug: string; topic: string; tutorName?: string } | null;
+}) {
+  if (lesson)
+    return (
+      <aside className="bg-primary/10 border-primary/30 mt-10 rounded-2xl border p-6">
+        <h2 className="font-display text-xl font-bold">Practise {lesson.topic} with a tutor</h2>
+        <p className="mt-2 text-sm">
+          A 5-minute lesson{lesson.tutorName ? ` with an AI portrayal of ${lesson.tutorName}` : ""}: one
+          worked example together, then a problem you solve yourself, with hints if you get stuck.
+          Calculations are checked with real tools. Free to start.
+        </p>
+        <a href={appUrl(`/app/lesson?guide=${lesson.slug}`)} className={buttonClass({ className: "mt-4" })}>
+          Practise this with a tutor
+        </a>
+      </aside>
+    );
   return (
     <aside className="bg-primary/10 border-primary/30 mt-10 rounded-2xl border p-6">
       <h2 className="font-display text-xl font-bold">Learn it from the people who discovered it</h2>

@@ -1,6 +1,9 @@
 import { siteConfig } from "@/config/site";
 
-/** Set after an under-18 sign-up attempt; the login page refuses while it exists. */
+/** Adulthood; users between siteConfig.minimumAge and this are in teen mode. */
+export const ADULT_AGE = 18;
+
+/** Set after an under-age sign-up attempt; the login page refuses while it exists. */
 export const AGE_BLOCK_COOKIE = "sippa_age_block";
 
 /** Whole years between `dob` (YYYY-MM-DD) and `today`. Returns null for invalid dates. */
@@ -22,3 +25,12 @@ export function isAdult(dob: string, today: Date = new Date()): boolean {
   const age = ageOn(dob, today);
   return age !== null && age >= siteConfig.minimumAge;
 }
+
+/** Old enough to sign up but under 18: teen mode (only possible when minimumAge < 18). */
+export function isTeen(dob: string, today: Date = new Date()): boolean {
+  const age = ageOn(dob, today);
+  return age !== null && age >= siteConfig.minimumAge && age < ADULT_AGE;
+}
+
+/** "18+" or "13+": the sign-up age for copy. */
+export const ageLabel = () => `${siteConfig.minimumAge}+`;

@@ -27,6 +27,8 @@ export type ChatRequest = {
   };
   /** Called after each tool call, e.g. to show "checked ✓", a graph or a quiz card in the chat. */
   onTool?: (ev: { name: string; input: unknown; output: string; isError: boolean; data?: ToolData }) => void;
+  /** Token usage of each round, for cost tracking. */
+  onUsage?: (model: string, usage: Anthropic.Usage) => void;
 };
 
 /** Tool rounds per reply; the last round must answer in text. */
@@ -111,6 +113,7 @@ export function streamChat(req: ChatRequest): StreamResult {
           }
         }
         const msg = await stream.finalMessage();
+        req.onUsage?.(msg.model, msg.usage);
         const uses = msg.content.filter((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
         // Run tools only on a clean tool_use stop: other stops can cut an input off.
         if (msg.stop_reason !== "tool_use" || !uses.length || !req.tools) {

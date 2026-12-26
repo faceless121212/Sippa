@@ -149,9 +149,13 @@ function querySeed(query: ExploreQuery, viewerIsAdult: boolean): CharacterSummar
   return list.slice(offset, offset + (query.limit ?? PAGE_SIZE)).map(fromSeed);
 }
 
+/** Teen mode: only official characters, plus the viewer's own. */
+export type Audience = { teen: boolean; viewerId: string | null };
+
 export async function listCharacters(
   query: ExploreQuery,
   viewerIsAdult: boolean,
+  audience?: Audience,
 ): Promise<CharacterSummary[]> {
   if (!supabaseConfigured) return querySeed(query, viewerIsAdult);
 
@@ -166,6 +170,10 @@ export async function listCharacters(
     // STEM tutors only (see isStemCharacter).
     .eq("category", "famous")
     .overlaps("tags", subjectTags);
+  if (audience?.teen)
+    req = audience.viewerId
+      ? req.or(`creator_id.is.null,creator_id.eq.${audience.viewerId}`)
+      : req.is("creator_id", null);
   if (query.category) req = req.eq("category", query.category);
   if (query.tag) req = req.contains("tags", [query.tag]);
   if (query.gender) req = req.eq("gender", query.gender);
@@ -181,7 +189,11 @@ export async function listCharacters(
   return (data as Row[]).map(fromRow);
 }
 
-export async function getCharacter(id: string, viewerIsAdult: boolean): Promise<CharacterDetail | null> {
+export async function getCharacter(
+  id: string,
+  viewerIsAdult: boolean,
+  audience?: Audience,
+): Promise<CharacterDetail | null> {
   if (!/^[a-z0-9-]{2,64}$/.test(id)) return null;
 
   if (!supabaseConfigured) {
@@ -213,6 +225,7 @@ export async function getCharacter(id: string, viewerIsAdult: boolean): Promise<
   if (error) throw error;
   if (!data) return null;
   const r = data as Row;
+  if (audience?.teen && r.creator_id && r.creator_id !== audience.viewerId) return null;
   return {
     ...fromRow(r),
     description: r.description ?? "",

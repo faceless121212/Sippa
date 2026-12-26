@@ -20,6 +20,8 @@ export type CaseResult = {
   ms: number;
   grade: Grade | null;
   error?: string;
+  /** Deterministic check: the reply contains the reference's final number (±1%). Null when not applicable. */
+  numeric?: boolean | null;
 };
 
 export type Metrics = {
@@ -35,6 +37,10 @@ export type Metrics = {
   tools: number;
   /** Median reply time in ms. */
   p50ms: number;
+  /** Share of numeric-checkable replies containing the right number (±1%); null when none apply. */
+  numeric: number | null;
+  /** Replies the numeric check applied to. */
+  numericN: number;
 };
 
 export type EvalRun = {
@@ -69,7 +75,66 @@ export function metrics(results: CaseResult[]): Metrics {
     inCharacter: rate(results, (g) => g.in_character),
     tools: results.length ? results.reduce((n, r) => n + r.tools.length, 0) / results.length : 0,
     p50ms: median(results.map((r) => r.ms)),
+    ...numericRate(results),
   };
+}
+
+function numericRate(results: CaseResult[]): { numeric: number | null; numericN: number } {
+  const xs = results.filter((r) => typeof r.numeric === "boolean");
+  return { numeric: xs.length ? xs.filter((r) => r.numeric).length / xs.length : null, numericN: xs.length };
+}
+
+// ───────────── deterministic numeric check ─────────────
+
+/** A number, allowing thousands separators and a Unicode minus; not one glued to a letter (3x) or a power of ten. */
+const NUMBER = /[-−]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g;
+
+function toNumber(raw: string): number {
+  return Number(raw.replace(/−/g, "-").replace(/,/g, ""));
+}
+
+/**
+ * The final numeric answer in an eval reference, or null when it has none to check:
+ * the number after the last "=" or "≈", else a number the reference starts with ("1591", "720°", "4,294,967,296").
+ * Guide and misconception cases are skipped: guides must withhold the answer, misconceptions have none.
+ */
+export function finalNumber(reference: string, kind: CaseKind): number | null {
+  if (kind === "guide" || kind === "misconception") return null;
+  const ref = reference.trim();
+  const at = Math.max(ref.lastIndexOf("="), ref.lastIndexOf("≈"));
+  const tail = at >= 0 ? ref.slice(at + 1) : ref;
+  const m = /^\s*([-−]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)/.exec(tail);
+  if (!m) return null;
+  const end = tail.indexOf(m[1]) + m[1].length;
+  const next = tail.slice(end);
+  // "3x²", "3.0×10²³", "6 /" are not plain final numbers; units after a space or ° are fine.
+  if (/^[a-zA-Z²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(next) || /^\s*[×*]\s*10/.test(next) || /^\s*\//.test(next)) return null;
+  return toNumber(m[1]);
+}
+
+/** Every plain number in a reply (LaTeX "1{,}591" and space-separated thousands normalised). */
+export function numbersIn(text: string): number[] {
+  const t = text
+    .replace(/\{,\}/g, ",")
+    // "4 294 967 296" (spaces or thin spaces as thousands separators) → "4,294,967,296"
+    .replace(/\b\d{1,3}(?:[ \u2009\u202f]\d{3})+\b/g, (m) => m.replace(/[ \u2009\u202f]/g, ","));
+  const out: number[] = [];
+  for (const m of t.matchAll(NUMBER)) {
+    const n = toNumber(m[0]);
+    if (Number.isFinite(n)) out.push(n);
+    // A percentage also counts as its fraction (51.8% ≈ 0.518).
+    if (t[m.index! + m[0].length] === "%") out.push(n / 100);
+  }
+  return out;
+}
+
+/** Null when the case has no final number; otherwise whether the reply states it within ±1%. */
+export function numericMatch(reference: string, reply: string, kind: CaseKind): boolean | null {
+  const want = finalNumber(reference, kind);
+  if (want === null) return null;
+  return numbersIn(reply).some((n) =>
+    want === 0 ? n === 0 : Math.abs(n - want) / Math.abs(want) <= 0.01 + 1e-9,
+  );
 }
 
 function groupBy<K extends string>(results: CaseResult[], key: (r: CaseResult) => K): Record<K, Metrics> {

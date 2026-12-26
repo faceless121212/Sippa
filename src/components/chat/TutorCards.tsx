@@ -10,6 +10,7 @@ export type TutorCard = PlotData | QuizData;
 
 /** What the multi-agent tutor is doing while the reply is held back. */
 export const STAGE_LABEL: Record<HarnessStage, string> = {
+  reading: "Reading your photo…",
   planning: "Planning the lesson…",
   teaching: "Working it out…",
   checking: "Double-checking the maths…",

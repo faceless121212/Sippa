@@ -19,7 +19,17 @@ import {
   type ToolEvent,
 } from "@/lib/tutor/tools";
 import { runHarness, type HarnessResult } from "@/lib/tutor/harness";
-import type { HarnessStage } from "@/lib/tutor/harness-core";
+import { costUsd } from "@/lib/tutor/usage";
+import { reviewNote } from "@/lib/tutor/srs";
+import { todayNote, todayStep } from "@/lib/tutor/path-planner";
+import { difficultyNote } from "@/lib/tutor/difficulty";
+import {
+  recallNote,
+  withImageOnLastUser,
+  type HarnessStage,
+  type HomeworkImage,
+} from "@/lib/tutor/harness-core";
+import { normalizeTopic } from "@/lib/tutor/learner-model";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -212,7 +222,7 @@ export async function deliverToChat(userId: string, characterId: string, content
 }
 
 type Event =
-  | { t: "user"; id: number }
+  | { t: "user"; id: number; content?: string }
   | { t: "d"; v: string }
   /** A tutor tool call finished (calculator, constants), shown as a small "checked" line. */
   | { t: "tool"; name: string; label: string; ok: boolean; data?: PlotData | QuizData }
@@ -360,6 +370,8 @@ export async function streamReply(
     /** Bond XP for this exchange (default: one message). */
     xp?: number;
     gift?: number;
+    /** A homework photo sent with this message: shown to the tutor for this reply only, never stored. */
+    image?: HomeworkImage;
   },
 ): Promise<Response> {
   // STEM tutors get the calculator/constants tools and the shared learner model.
@@ -378,6 +390,8 @@ export async function streamReply(
       .maybeSingle(),
     tutor ? loadLearner(ctx.admin, ctx.userId) : Promise.resolve([]),
   ]);
+  // Planner context beyond the learner model: today's planned lesson, due reviews, difficulty taps.
+  const plannerExtras = tutor ? await loadPlannerExtras(ctx) : [];
   const level = bondLevel(bond?.xp ?? 0, ctx.character.category).level;
 
   const system = buildSystem(
@@ -408,7 +422,15 @@ export async function streamReply(
     ok: !ev.isError,
     data: ev.isError ? undefined : ev.data,
   });
-  const history_ = buildMessages(messages, planLimits[ctx.plan].historyWindow);
+  const history_ = opts.image
+    ? withImageOnLastUser(buildMessages(messages, planLimits[ctx.plan].historyWindow), opts.image)
+    : buildMessages(messages, planLimits[ctx.plan].historyWindow);
+  // Graphs and quiz cards shown with this reply, saved on the message so they survive a reload.
+  const cards: NonNullable<ToolEvent["data"]>[] = [];
+  const emitTool = (ev: ToolEvent) => {
+    if (!ev.isError && ev.data) cards.push(ev.data);
+    emit?.(toolEvent(ev));
+  };
   // Tutors with live AI go through the multi-agent harness (planner → tutor → checker).
   const useHarness = tutor && llmMode() === "live" && process.env.SIPPA_HARNESS !== "0";
   let result: ReturnType<typeof streamChat> | null = null;
@@ -418,7 +440,7 @@ export async function streamReply(
         system,
         messages: history_,
         signal: opts.signal,
-        ...(tutor ? { tools: tutorToolkit, onTool: (ev: ToolEvent) => emit?.(toolEvent(ev)) } : {}),
+        ...(tutor ? { tools: tutorToolkit, onTool: emitTool } : {}),
       });
     } catch (e) {
       if (e instanceof LlmUnavailableError)
@@ -430,7 +452,15 @@ export async function streamReply(
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
       emit = (event) => controller.enqueue(line(event));
-      if (opts.userMessageId) controller.enqueue(line({ t: "user", id: opts.userMessageId }));
+      if (opts.userMessageId)
+        controller.enqueue(
+          line({
+            t: "user",
+            id: opts.userMessageId,
+            // A photo message is saved as what was read from it; the client shows that text.
+            ...(opts.image ? { content: opts.lastUserText } : {}),
+          }),
+        );
       let text = "";
       let harness: HarnessResult | null = null;
       try {
@@ -442,16 +472,34 @@ export async function streamReply(
           }
           final = await result.done;
         } else {
+          const previousStep = await lastLadderStep(ctx);
           harness = await runHarness({
             system,
             messages: history_,
             tutorName: ctx.character.name,
             subjects: subjectIds,
             userText: opts.lastUserText,
-            learnerNote: learnerNote(learnerRows, subjectIds),
+            learnerNote:
+              [learnerNote(learnerRows, subjectIds), reviewNote(learnerRows, subjectIds), ...plannerExtras]
+                .filter(Boolean)
+                .join("\n\n") || null,
+            previousStep,
+            recall: async (topic) => {
+              // Not limited to the recent rows loaded above: an old weak topic counts most.
+              const { data } = await ctx.admin
+                .from("learner_topics")
+                .select("mastery,mistakes,observations")
+                .eq("user_id", ctx.userId)
+                .eq("topic", normalizeTopic(topic))
+                .in("subject", subjectIds)
+                .order("last_practiced", { ascending: false })
+                .limit(1)
+                .maybeSingle();
+              return recallNote(data);
+            },
             signal: opts.signal,
             onStage: (stage) => emit?.({ t: "stage", stage }),
-            onTool: (ev) => emit?.(toolEvent(ev)),
+            onTool: emitTool,
             onDelta: (d) => {
               text += d;
               controller.enqueue(line({ t: "d", v: d }));
@@ -469,6 +517,11 @@ export async function streamReply(
           .insert({ chat_id: ctx.chat.id, role: "assistant", content: reply.slice(0, 8000) })
           .select("id")
           .single();
+        // A separate update, so a missing column (migration 0019 not yet applied) can't lose the reply.
+        if (cards.length && saved) {
+          const { error: cardsErr } = await ctx.admin.from("messages").update({ cards }).eq("id", saved.id);
+          if (cardsErr) console.error("cards:", cardsErr.message);
+        }
         await touchChat(ctx, 1, reply);
         if (harness) {
           const h = harness;
@@ -536,6 +589,35 @@ export async function streamReply(
   });
 }
 
+/** Hint-ladder step of this chat's last homework reply, so the planner climbs one rung at a time. */
+async function lastLadderStep(ctx: ChatContext): Promise<number | null> {
+  const { data } = await ctx.admin
+    .from("tutor_traces")
+    .select("plan")
+    .eq("chat_id", ctx.chat.id)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const plan = data?.plan as { homework?: boolean; ladder_step?: number } | null | undefined;
+  return plan?.homework && typeof plan.ladder_step === "number" ? plan.ladder_step : null;
+}
+
+/** Today's planned lesson and recent "too easy / too hard" taps, as planner notes. Never blocks a reply. */
+async function loadPlannerExtras(ctx: ChatContext): Promise<string[]> {
+  const subjects = subjectsOf(ctx.character.tags ?? []).map((s) => s.id);
+  const [step, taps] = await Promise.all([
+    todayStep(ctx.userId, { generate: false, admin: ctx.admin }).catch(() => null),
+    ctx.admin
+      .from("difficulty_feedback")
+      .select("level,created_at")
+      .eq("user_id", ctx.userId)
+      .order("created_at", { ascending: false })
+      .limit(10)
+      .then(({ data }) => (data ?? []) as { level: "easy" | "hard"; created_at: string }[]),
+  ]);
+  return [todayNote(step, subjects), difficultyNote(taps)].filter((x): x is string => Boolean(x));
+}
+
 /** One row per tutor reply for the harness dashboard; a sampled audit fills in its verdict later. */
 async function saveTrace(ctx: ChatContext, messageId: number | null, h: HarnessResult) {
   const t = h.trace;
@@ -560,6 +642,8 @@ async function saveTrace(ctx: ChatContext, messageId: number | null, h: HarnessR
       ms_plan: t.ms.plan,
       ms_tutor: t.ms.tutor,
       ms_check: t.ms.check,
+      usage: t.usage,
+      cost_usd: costUsd(t.usage),
       error: t.error ?? null,
     })
     .select("id")
@@ -575,6 +659,8 @@ async function saveTrace(ctx: ChatContext, messageId: number | null, h: HarnessR
         issues: a.issues,
         draft: a.verdict === "revised" ? t.draft.slice(0, 8000) : null,
         ms_check: a.ms,
+        usage: { ...t.usage, ...a.usage },
+        cost_usd: costUsd({ ...t.usage, ...a.usage }),
         error: a.error ?? t.error ?? null,
       })
       .eq("id", row.id);

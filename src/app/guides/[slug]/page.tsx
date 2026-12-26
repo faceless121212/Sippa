@@ -12,6 +12,8 @@ import {
   VerdictBox,
 } from "@/components/guides/GuideParts";
 import { getGuide, guideSlugs, KIND_LABEL } from "@/content/guides";
+import { characterById } from "@/data/characters";
+import { guideLesson } from "@/lib/tutor/guide-lesson";
 import { guideJsonLd, guidePath, headings, renderMarkdown, withHeadingIds } from "@/lib/guides/render";
 import { jsonLd, socialMeta } from "@/lib/seo";
 
@@ -100,7 +102,7 @@ export default async function GuidePage({ params }: Props) {
 
         <article className="guide-prose mt-8" dangerouslySetInnerHTML={{ __html: html }} />
 
-        <TutorCta />
+        <TutorCta lesson={lessonCta(g)} />
 
         <section aria-labelledby="faq" className="mt-12">
           <h2 id="faq" className="font-display text-2xl font-bold">
@@ -164,4 +166,9 @@ export default async function GuidePage({ params }: Props) {
       ))}
     </>
   );
+}
+
+function lessonCta(g: NonNullable<ReturnType<typeof getGuide>>) {
+  const l = guideLesson(g);
+  return l ? { slug: g.slug, topic: l.topic, tutorName: characterById(l.tutor_id)?.name } : null;
 }

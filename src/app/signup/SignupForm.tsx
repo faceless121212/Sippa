@@ -7,6 +7,8 @@ import { inputCls } from "@/components/auth/AuthShell";
 import { CheckEmail } from "@/components/auth/CheckEmail";
 import { PasswordField } from "@/components/auth/PasswordField";
 import { buttonClass } from "@/components/ui/button";
+import { ADULT_AGE } from "@/lib/age";
+import { siteConfig } from "@/config/site";
 
 export function SignupForm({ next, maxDob }: { next: string; maxDob: string }) {
   const [state, action, pending] = useActionState<AuthState, FormData>(signUp, { status: "idle" });
@@ -66,7 +68,9 @@ export function SignupForm({ next, maxDob }: { next: string; maxDob: string }) {
             className={inputCls}
           />
           <p id="dob-help" className="text-muted text-xs">
-            Sippa is for adults 18+. We only use this to check your age.
+            {siteConfig.minimumAge >= ADULT_AGE
+              ? "Sippa is for adults 18+. We only use this to check your age."
+              : `Sippa is for learners ${siteConfig.minimumAge}+. Under 18? Ask a parent or guardian first. We only use this to check your age.`}
           </p>
         </div>
         <label className="flex items-start gap-3 text-sm">
@@ -77,7 +81,7 @@ export function SignupForm({ next, maxDob }: { next: string; maxDob: string }) {
             className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--text)]"
           />
           <span className="text-muted">
-            I&apos;m 18 or older and agree to the{" "}
+            I&apos;m {siteConfig.minimumAge} or older and agree to the{" "}
             <Link href="/legal/terms" className="text-text underline underline-offset-2">
               Terms
             </Link>{" "}

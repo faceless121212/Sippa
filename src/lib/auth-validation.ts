@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isAdult } from "./age";
+import { ageLabel, isAdult } from "./age";
 
 export const passwordSchema = z
   .string()
@@ -20,7 +20,7 @@ export const signUpSchema = z.object({
   email,
   password: passwordSchema,
   dob: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Enter your date of birth."),
-  terms: z.literal("on", { error: "Please confirm you're 18+ and accept the Terms." }),
+  terms: z.literal("on", { error: `Please confirm you're ${ageLabel()} and accept the Terms.` }),
 });
 
 export const signInSchema = z.object({

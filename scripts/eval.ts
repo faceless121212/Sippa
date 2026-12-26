@@ -24,7 +24,14 @@ import { characterById } from "../src/data/characters";
 import { buildMessages, buildSystem } from "../src/lib/chat/prompt";
 import { PEDAGOGY_RULE, validateDataset, type EvalCase } from "../src/lib/eval/dataset";
 import { renderHtml, renderText } from "../src/lib/eval/report";
-import { compareRuns, metrics, type CaseResult, type EvalRun, type Grade } from "../src/lib/eval/score";
+import {
+  compareRuns,
+  metrics,
+  numericMatch,
+  type CaseResult,
+  type EvalRun,
+  type Grade,
+} from "../src/lib/eval/score";
 import { CHAT_MODEL, streamChat } from "../src/lib/llm";
 import { describeToolEvent, tutorToolkit } from "../src/lib/tutor/tools";
 import { CHECKER_MODEL, PLANNER_MODEL, runHarness } from "../src/lib/tutor/harness";
@@ -177,10 +184,12 @@ async function runCase(c: EvalCase, variant: Variant): Promise<CaseResult> {
     return { ...base, reply: "", tools: [], ms: Date.now() - started, grade: null, error };
   }
   const ms = Date.now() - started;
+  // Deterministic check next to the judge: the reply states the reference's final number (±1%).
+  const numeric = numericMatch(c.reference, out.reply, c.kind);
   try {
-    return { ...base, ...out, ms, grade: await grade(c, characterById(c.tutor)!.name, out.reply) };
+    return { ...base, ...out, ms, numeric, grade: await grade(c, characterById(c.tutor)!.name, out.reply) };
   } catch (e) {
-    return { ...base, ...out, ms, grade: null, error: `judge: ${(e as Error).message}` };
+    return { ...base, ...out, ms, numeric, grade: null, error: `judge: ${(e as Error).message}` };
   }
 }
 

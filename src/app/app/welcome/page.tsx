@@ -9,14 +9,17 @@ import { MessageText } from "@/components/chat/MessageText";
 import { buttonClass } from "@/components/ui/button";
 import { formatPrice, isPaid, planFeatures, pricing, yearlySavingsPercent } from "@/config/site";
 import { getCharacter } from "@/lib/characters";
-import { getViewer, requireAdult, viewerIsAdult } from "@/lib/auth";
+import { audienceOf, getViewer, requireAdult, viewerIsAdult, viewerIsTeen } from "@/lib/auth";
+import { subjects, type SubjectId } from "@/config/subjects";
+import { STARTER_TUTOR } from "@/lib/placement/session";
 import { quizChatStart } from "@/lib/quiz-openers";
 import { parseQuizStart, QUIZ_START_COOKIE, welcomePath } from "@/lib/quiz-start";
 import { signupHref } from "@/lib/signup";
 import { startChat } from "../chats/actions";
 import { NextCharacter } from "./NextCharacter";
+import { PlacementFlow } from "./PlacementFlow";
 
-export const metadata: Metadata = { title: "Your chat is ready", robots: { index: false } };
+export const metadata: Metadata = { title: "Welcome", robots: { index: false } };
 
 /**
  * After the quiz and sign-up: your match is waiting. Shows the Plus offer once (the deck's
@@ -32,8 +35,9 @@ export default async function WelcomePage({
   // Visitors coming from the quiz sign up (not sign in) before meeting their match.
   if (!(await getViewer())) redirect(signupHref(here));
   const viewer = await requireAdult(here);
-  if (!c) redirect("/app/explore");
-  const character = await getCharacter(c, viewerIsAdult(viewer));
+  // Without a quiz match: onboarding (goal, subject, adaptive placement test, first lesson).
+  if (!c) return <Onboarding teen={viewerIsTeen(viewer)} />;
+  const character = await getCharacter(c, viewerIsAdult(viewer), audienceOf(viewer));
   if (!character) notFound();
   const paid = isPaid(viewer.profile?.plan);
   // From the quiz: the scene and first message picked on the result, and the reply waiting to be sent.
@@ -137,6 +141,26 @@ export default async function WelcomePage({
           </form>
         </>
       )}
+    </div>
+  );
+}
+
+async function Onboarding({ teen }: { teen: boolean }) {
+  const ids = Object.entries(STARTER_TUTOR) as [SubjectId, string][];
+  const loaded = await Promise.all(ids.map(([, id]) => getCharacter(id, false)));
+  const tutors = Object.fromEntries(
+    ids.map(([subject, id], k) => {
+      const t = loaded[k];
+      return [subject, { id, name: t?.name ?? id, hook: t?.hook ?? "", avatarUrl: t?.avatarUrl ?? null }];
+    }),
+  ) as Record<SubjectId, { id: string; name: string; hook: string; avatarUrl: string | null }>;
+  return (
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 md:py-12">
+      <PlacementFlow
+        subjects={subjects.map(({ id, label, emoji, blurb }) => ({ id, label, emoji, blurb }))}
+        tutors={tutors}
+        teen={teen}
+      />
     </div>
   );
 }
