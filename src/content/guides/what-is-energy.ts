@@ -93,6 +93,31 @@ The word comes from the Greek *energeia*, "activity". The modern concept took sh
 
 You can ask Newton, Leibniz or Faraday themselves (AI portrayals of them) to explain it with our [Physics tutors](/app/explore?tag=Physics).
 
+## Energy units compared
+
+Energy is measured in joules in science, but you will meet several other units:
+
+| Unit | In joules | Where you see it |
+|---|---|---|
+| joule (J) | 1 | physics problems |
+| kilojoule (kJ) | 1,000 | food labels in many countries |
+| food Calorie (kcal) | 4,184 | food labels in the US |
+| kilowatt-hour (kWh) | 3,600,000 | electricity bills |
+| electronvolt (eV) | \(1.602 \times 10^{-19}\) | atoms and particles |
+
+A kilowatt-hour is the energy a 1,000 W appliance uses in an hour, and a single kWh could lift a 1,000 kg car more than 360 m.
+
+## Practice problems
+
+1. What is the kinetic energy of a 1,000 kg car travelling at 20 m/s?
+   **Answer:** \(KE = \tfrac{1}{2}mv^2 = \tfrac{1}{2} \times 1{,}000 \times 20^2 = 200{,}000\ \text{J} = 200\ \text{kJ}\).
+2. How much gravitational potential energy does a 50 kg box gain when lifted 3 m?
+   **Answer:** \(PE = mgh = 50 \times 9.81 \times 3 \approx 1{,}470\ \text{J}\).
+3. A 60 W bulb is on for 2 hours. How much energy does it use?
+   **Answer:** \(E = Pt = 60 \times 7{,}200 = 432{,}000\ \text{J}\), which is 0.12 kWh.
+4. A roller coaster starts at rest at the top of a 45 m drop. Ignoring friction, how fast is it going at the bottom?
+   **Answer:** All the potential energy becomes kinetic energy: \(v = \sqrt{2gh} = \sqrt{2 \times 9.81 \times 45} \approx 29.7\ \text{m/s}\), about 107 km/h. Real coasters are a little slower because friction and air resistance turn some of the energy into heat.
+
 ## Practise it with an AI tutor
 
 > "Give me a roller-coaster energy problem. Let me set up the energy bookkeeping myself, then tell me where any energy went missing."

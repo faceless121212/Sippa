@@ -87,6 +87,28 @@ Before the 1600s, many people followed Aristotle's idea that a thrown object mov
 
 In Sippa you can ask AI portrayals of [Galileo and Newton](/app/explore?tag=Physics) to walk you through their own reasoning.
 
+## Practice problems
+
+Use \(g = 9.81\ \text{m/s}^2\) and ignore air resistance.
+
+1. A ball is thrown horizontally at 15 m/s from the top of a 20 m cliff. How long does it fall, and how far from the base does it land?
+   **Answer:** Vertically it falls from rest: \(t = \sqrt{2h/g} = \sqrt{40/9.81} \approx 2.02\ \text{s}\). Horizontally, \(x = 15 \times 2.02 \approx 30.3\ \text{m}\).
+2. A ball is launched at 20 m/s at 45° on level ground. Find its range and maximum height.
+   **Answer:** \(R = v_0^2 \sin 90^\circ / g = 400/9.81 \approx 40.8\ \text{m}\). \(H = (20 \sin 45^\circ)^2 / (2g) = 200/19.62 \approx 10.2\ \text{m}\).
+3. A projectile is launched at 25 m/s at 60°. How long is it in the air?
+   **Answer:** \(T = 2v_0\sin\theta/g = 2 \times 25 \times 0.866 / 9.81 \approx 4.41\ \text{s}\).
+4. A ball is thrown straight up at 15 m/s. How high does it go?
+   **Answer:** This is the \(\theta = 90^\circ\) case: \(H = v_0^2/(2g) = 225/19.62 \approx 11.5\ \text{m}\).
+
+## A problem-solving checklist
+
+1. Draw the path and mark the launch point, the landing point and the highest point.
+2. Split the initial velocity into \(v_x\) and \(v_y\).
+3. Write separate lists of what you know for horizontal and vertical motion. Horizontal acceleration is 0; vertical acceleration is \(-g\).
+4. Find the time first, usually from the vertical motion, because time is the one quantity both directions share.
+5. Use that time in the horizontal equation to get the distance.
+6. Check that the answer is sensible: is the height positive, and is the range shorter than a football pitch for a kicked ball?
+
 ## Practise it with an AI tutor
 
 > "Give me a projectile problem with a ball thrown off a 10 m cliff. Let me solve it step by step and only correct me when I go wrong."

@@ -104,6 +104,28 @@ Galileo studied pendulums in the early 1600s. Robert Hooke described the spring 
 
 Work through oscillations with AI portrayals of Galileo or Newton in our [Physics tutors](/app/explore?tag=Physics).
 
+## Practice problems
+
+1. A 0.5 kg mass hangs on a spring with \(k = 200\ \text{N/m}\). What are its angular frequency and period?
+   **Answer:** \(\omega = \sqrt{k/m} = \sqrt{400} = 20\ \text{rad/s}\), and \(T = 2\pi/\omega \approx 0.314\ \text{s}\).
+2. What is the period of a simple pendulum 1.0 m long?
+   **Answer:** \(T = 2\pi\sqrt{L/g} = 2\pi\sqrt{1.0/9.81} \approx 2.01\ \text{s}\). A "seconds pendulum", which ticks once per second each way, is about 1 m long for exactly this reason.
+3. The spring in problem 1 is pulled 0.05 m from equilibrium and released. What are the maximum speed and the maximum acceleration?
+   **Answer:** \(v_{max} = A\omega = 0.05 \times 20 = 1\ \text{m/s}\), and \(a_{max} = A\omega^2 = 0.05 \times 400 = 20\ \text{m/s}^2\).
+4. If you make the mass on a spring four times heavier, what happens to the period?
+   **Answer:** \(T \propto \sqrt{m}\), so the period doubles.
+
+## Where you see SHM
+
+Simple harmonic motion is a model, but it describes a surprising amount of the world:
+
+- **Clocks.** Pendulum clocks and the quartz crystal in a watch both rely on an oscillation whose period does not depend on the amplitude.
+- **Music.** A guitar string, a tuning fork and the air in a flute all vibrate in close to simple harmonic motion, which is why they produce clean, steady pitches.
+- **Buildings and cars.** Engineers model skyscrapers swaying in the wind and car suspensions as springs with damping, then tune them so oscillations die away quickly.
+- **Atoms and molecules.** Chemical bonds behave like tiny springs, and their vibration frequencies are what infrared spectroscopy measures.
+
+Any system pulled back towards equilibrium by a force proportional to its displacement will behave this way, at least for small swings.
+
 ## Practise it with an AI tutor
 
 > "Give me an SHM problem about a mass on a spring. Ask me to predict where the speed and acceleration are largest before I calculate anything."

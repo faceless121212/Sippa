@@ -93,6 +93,28 @@ Henri Becquerel discovered radioactivity in 1896, and Marie and Pierre Curie wen
 
 You can ask Marie Curie about measuring radioactivity, or Rutherford about how he discovered half-life, among Sippa's [Physics tutors](/app/explore?tag=Physics) and [Chemistry tutors](/app/explore?tag=Chemistry). For more on what's inside the nucleus, see [isotopes](/guides/what-is-an-isotope).
 
+## Where half-life matters in real life
+
+Half-life is not just an exam topic. It decides how long things stay dangerous, useful or detectable:
+
+- **Medicine.** Technetium-99m, the most widely used tracer in medical imaging, has a half-life of about 6 hours. That is long enough to scan a patient and short enough that very little radiation remains a day later.
+- **Nuclear waste.** Waste with long half-lives, such as plutonium-239 (about 24,000 years), has to be stored safely for many thousands of years. Short-lived isotopes in spent fuel become far less radioactive within decades.
+- **Geology.** Uranium-lead and potassium-argon dating use half-lives of millions to billions of years to date rocks, which is how we know the Earth is about 4.5 billion years old.
+- **Pharmacology.** Drugs have half-lives too. A medicine with a 6-hour half-life drops to about 6% of its peak after 24 hours (four half-lives), which is why some pills are taken several times a day.
+
+## Practice problems
+
+Try each one before reading the answer.
+
+1. Cobalt-60 has a half-life of about 5.27 years. How much of an 80 g sample is left after 15.81 years?
+   **Answer:** \(15.81 / 5.27 = 3\) half-lives, so \(80 \to 40 \to 20 \to 10\) g.
+2. A sample drops from 64 mg to 4 mg in 12 hours. What is its half-life?
+   **Answer:** \(64 \to 32 \to 16 \to 8 \to 4\) is four halvings, so \(T_{1/2} = 12 / 4 = 3\) hours.
+3. Radon-222 has a half-life of 3.82 days. What fraction of it is left after 10 days?
+   **Answer:** \((0.5)^{10/3.82} \approx 0.163\), about 16%.
+4. What percentage of a sample remains after five half-lives?
+   **Answer:** \((\tfrac{1}{2})^5 = \tfrac{1}{32} \approx 3.1\%\).
+
 ## Practise it with an AI tutor
 
 > "Give me five half-life problems, starting with whole half-lives and ending with one that needs logarithms. Check my steps."

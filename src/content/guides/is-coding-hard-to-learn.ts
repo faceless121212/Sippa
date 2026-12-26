@@ -70,6 +70,25 @@ If you want to build websites, **JavaScript** is the other strong choice, since 
 
 Our full guide on [how to learn programming](/guides/how-to-learn-programming) goes into more detail.
 
+## Common mistakes that make coding feel harder than it is
+
+- **Trying to memorise syntax.** Professionals look things up constantly. Focus on understanding what code does; syntax follows with repetition.
+- **Jumping between languages.** Every switch costs weeks. The concepts transfer, so master one language first.
+- **Writing a lot of code before running any.** Run your program after every few lines so errors stay small and easy to find.
+- **Comparing yourself with experienced developers.** Their speed comes from years of practice, not innate talent.
+- **Treating every error as failure.** Errors are normal feedback. Even experienced programmers see them many times a day.
+
+## Worked example: breaking a problem down
+
+Suppose you want a program that tells you how many days are left until your birthday. A beginner often stares at that and freezes. Break it into steps instead:
+
+1. Get today's date.
+2. Build this year's birthday date.
+3. If the birthday has already passed, use next year's date.
+4. Subtract the two dates and print the number of days.
+
+Each step is one or two lines in Python using the datetime module. This habit of splitting a problem into small, testable pieces is what experienced developers mean by thinking like a programmer, and it is the skill worth practising most. Our guide to [what an algorithm is](/guides/what-is-an-algorithm) explains the idea in more depth.
+
 ## How AI makes learning to code easier (and how it can make it harder)
 
 AI assistants can explain error messages, walk through what a piece of code does, and suggest fixes instantly. That removes a lot of the frustration that makes beginners quit.

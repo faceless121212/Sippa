@@ -89,6 +89,29 @@ You can move faster, but skipping content rarely works. The common pitfall is ju
 
 Adults can start wherever their gaps are. Take a short diagnostic (Khan Academy's course challenges work well), then fill in from the first topic that feels shaky. A realistic pace is one high-school level every two to four months with a few hours a week. See [how to get better at math](/guides/how-to-get-better-at-math).
 
+## A sample four-year high school plan
+
+Most US students follow one of two tracks. The exact names vary by state and school, so treat this as a typical pattern rather than a rule:
+
+| Year | Standard track | Accelerated track |
+|---|---|---|
+| 9th grade | Algebra 1 | Geometry |
+| 10th grade | Geometry | Algebra 2 |
+| 11th grade | Algebra 2 | Precalculus |
+| 12th grade | Precalculus or Statistics | AP Calculus AB/BC or AP Statistics |
+
+The accelerated track usually starts with Algebra 1 in 8th grade. Some schools use an integrated sequence (Math 1, 2 and 3) instead, which mixes algebra, geometry and statistics each year but covers roughly the same ground by the end.
+
+## How to tell if you're ready for the next class
+
+Before moving on, check that you can do the core skills of the class below without looking anything up:
+
+- **Ready for Algebra 2?** You can solve linear equations, factor simple quadratics and graph a line from its equation.
+- **Ready for Precalculus?** You are comfortable with functions, exponents, logarithms and [quadratic equations](/guides/how-to-solve-quadratic-equations).
+- **Ready for Calculus?** You know the [unit circle](/guides/unit-circle-explained), can manipulate fractions with variables fluently and understand what a function's graph tells you.
+
+If two or more of these feel shaky, a few weeks of targeted review will pay off more than pushing ahead. Gaps in algebra are the most common reason students find [calculus hard](/guides/is-calculus-hard).
+
 ## How an AI tutor helps you navigate the sequence
 
 > I'm about to start Algebra 2. Give me a 10-question diagnostic covering Algebra 1 skills I'll need, then tell me what to review.

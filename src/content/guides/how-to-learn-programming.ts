@@ -122,6 +122,31 @@ You can also learn from history: Sippa has AI portrayals of Ada Lovelace, Charle
 - **Hiding from errors:** error messages are clues, not insults. Read the last line first.
 - **Comparing yourself to experts:** everyone's first programs are clumsy.
 
+## A weekly routine that works
+
+Consistency matters more than long sessions. A realistic week for someone with a job might be:
+
+| Day | Activity | Time |
+|---|---|---|
+| Mon–Thu | One lesson or concept, then write code using it | 45 minutes |
+| Fri | Solve two or three small practice problems | 30 minutes |
+| Sat | Work on your own project | 1–2 hours |
+| Sun | Review the week: reread your code and note what confused you | 20 minutes |
+
+That adds up to roughly five to six hours a week. Over six months it is well over 100 hours of focused practice, which is enough to build several small projects and be comfortable in one language.
+
+## How to know you're actually learning
+
+Watch for these signs rather than counting finished tutorials:
+
+- You can write a short program from a blank file without copying.
+- You can read an error message and usually guess the cause.
+- You can explain your own code line by line to someone else.
+- You can look at someone else's short program and predict what it does.
+- You start having ideas for programs you want to build.
+
+If none of these are true after a few months, switch from watching to building. It is the most common fix.
+
 ## Practise it with an AI tutor
 
 > "I'm learning Python from scratch. Give me one tiny exercise at a time, wait for my code, and review it like a kind but strict teacher."

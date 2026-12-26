@@ -88,6 +88,31 @@ The Austrian physicist Christian Doppler proposed the effect in 1842, in a paper
 
 You can explore the physics of waves and light with AI portrayals of [James Clerk Maxwell](/app/c/james-clerk-maxwell) and other [Physics tutors](/app/explore?tag=Physics).
 
+## Practice problems
+
+Take the speed of sound as 343 m/s.
+
+1. A car with a 400 Hz horn drives towards you at 25 m/s while you stand still. What frequency do you hear?
+   **Answer:** \(f' = 400 \times \dfrac{343}{343 - 25} \approx 431\ \text{Hz}\).
+2. The same car drives away from you at 25 m/s. What do you hear now?
+   **Answer:** The source moves away, so its speed changes sign: \(f' = 400 \times \dfrac{343}{343 + 25} \approx 373\ \text{Hz}\). The pitch drops by nearly 60 Hz as the car passes.
+3. You cycle at 15 m/s towards a stationary alarm sounding at 500 Hz. What frequency reaches you?
+   **Answer:** Now the observer moves: \(f' = 500 \times \dfrac{343 + 15}{343} \approx 522\ \text{Hz}\).
+4. Light from a distant galaxy is redshifted by \(z = 0.01\), meaning every wavelength is stretched by 1%. Roughly how fast is it moving away?
+   **Answer:** For small redshifts, \(v \approx cz = 3 \times 10^5\ \text{km/s} \times 0.01 = 3{,}000\ \text{km/s}\).
+
+## A step-by-step method
+
+Most Doppler problems go wrong on signs, not arithmetic. Use the same routine every time:
+
+1. Write down \(f\), \(v\), and the speeds of the source and the observer.
+2. Decide for each one: is it moving **towards** the other, or **away**?
+3. Towards means its speed is added on top for the observer and subtracted underneath for the source. Away means the opposite.
+4. Before calculating, predict whether the pitch should rise or fall.
+5. Calculate, then check the answer matches your prediction.
+
+If you predicted a higher pitch and got a lower one, a sign is flipped.
+
 ## Practise it with an AI tutor
 
 > "Give me three Doppler problems: one with a moving source, one with a moving observer, one with both. Make me choose the signs before calculating."

@@ -79,6 +79,29 @@ On Sippa you can ask Max Planck himself why he called his quanta "an act of desp
 
 Get comfortable with [energy](/guides/what-is-energy), waves and basic algebra first. Then learn photon energy, energy levels and the photoelectric effect. Only after that move on to wavefunctions and the Schrödinger equation, which need calculus and some [linear algebra](/guides/is-linear-algebra-hard).
 
+## Quantum physics in everyday technology
+
+Quantum physics can sound remote, but much of modern technology depends on it:
+
+- **Transistors and computer chips.** Every processor is built from semiconductors, and how electrons behave in them is a quantum effect described by energy bands.
+- **LEDs and lasers.** An LED emits light when electrons drop between energy levels, and the colour is set by the size of that step. Lasers add stimulated emission, an idea Einstein worked out in 1917.
+- **Solar panels.** They work by the photoelectric effect: each photon above a threshold energy can free an electron.
+- **MRI scanners.** They detect the quantum spin of hydrogen nuclei in your body.
+- **Atomic clocks and GPS.** GPS satellites carry atomic clocks that keep time using the precise frequency of an atomic transition.
+
+## Practice problems
+
+Use \(h = 6.626 \times 10^{-34}\ \text{J·s}\) and \(c = 2.998 \times 10^8\ \text{m/s}\).
+
+1. What is the energy of a blue photon with wavelength 450 nm?
+   **Answer:** \(E = hc/\lambda \approx 4.41 \times 10^{-19}\ \text{J}\), about 2.76 eV.
+2. What is the de Broglie wavelength of an electron (mass \(9.11 \times 10^{-31}\) kg) moving at \(1.0 \times 10^6\) m/s?
+   **Answer:** \(\lambda = h/(mv) \approx 7.3 \times 10^{-10}\ \text{m}\), about 0.73 nm, which is comparable to the spacing of atoms in a crystal. That is why electrons diffract.
+3. What is the de Broglie wavelength of a 0.145 kg baseball thrown at 40 m/s?
+   **Answer:** \(\lambda = h/(mv) \approx 1.1 \times 10^{-34}\ \text{m}\), far too small to ever detect. That is why baseballs don't diffract.
+4. In the Bohr model of hydrogen, \(E_n = -13.6\ \text{eV}/n^2\). What is the energy of the \(n = 2\) level?
+   **Answer:** \(-13.6/4 = -3.4\ \text{eV}\).
+
 ## Practise it with an AI tutor
 
 > "Explain wave-particle duality using the double-slit experiment, one step at a time, and stop to ask me what I'd predict."

@@ -70,6 +70,18 @@ So the honest answer: modern chatbots can pass *short, informal* versions of the
 - **"There's one official Turing test."** There isn't. Time limits, number of judges and pass thresholds vary between experiments.
 - **"CAPTCHAs are unrelated."** A CAPTCHA (Completely Automated Public Turing test to tell Computers and Humans Apart) is literally a reverse Turing test. A machine judges whether *you* are human.
 
+## Variations on the Turing test
+
+Turing's original game inspired several related ideas:
+
+- **The reverse Turing test.** A computer tries to tell humans from machines. CAPTCHAs, the distorted-text and image puzzles on websites, are the best-known example; the name stands for "Completely Automated Public Turing test to tell Computers and Humans Apart".
+- **The total Turing test.** Proposed by the cognitive scientist Stevan Harnad, it adds perception and physical action: the machine must also see and manipulate objects in a humanlike way, not just chat.
+- **The Loebner Prize.** An annual competition, held from 1991 until the late 2010s, that ran a version of the test with human judges. Critics argued that winning entries succeeded mainly through tricks such as deflecting questions, rather than through genuine understanding.
+
+## How to think about the test today
+
+Modern large language models can hold fluent conversations, which makes the original imitation game look less like a high bar than it did in 1950. Most researchers now treat the Turing test as a historical milestone and a useful thought experiment rather than a definitive measure of intelligence. Newer evaluations focus on specific abilities, such as reasoning, factual accuracy and solving problems the system hasn't seen before. Understanding Turing's original question, whether behaviour alone can tell us that a machine thinks, is still a good starting point for those debates.
+
 ## Who was Alan Turing?
 
 Alan Turing (1912–1954) was a British mathematician and one of the founders of computer science. In 1936 he described the *Turing machine*, an abstract model of computation that still defines what "computable" means. In the Second World War he worked at Bletchley Park on breaking the Enigma cipher. After the war he worked on early computer designs and wrote about machine intelligence. He was prosecuted in 1952 for homosexuality and died in 1954. He received a posthumous royal pardon in 2013.

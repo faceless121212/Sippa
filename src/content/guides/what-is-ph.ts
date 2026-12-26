@@ -91,6 +91,31 @@ The Danish chemist Søren Sørensen introduced the pH scale in 1909 while workin
 
 You can ask Lavoisier or Davy about the acid debate on Sippa: both are among the [Chemistry tutors](/app/explore?tag=Chemistry).
 
+## How pH is measured
+
+There are three common ways, from rough to precise:
+
+- **Litmus paper** only tells you acid or base: blue litmus turns red in acid, red litmus turns blue in base.
+- **Universal indicator** is a mixture of dyes that changes through a rainbow of colours, from red (strongly acidic) through green (neutral) to purple (strongly basic). It gives a pH to within about one unit.
+- **A pH meter** uses a glass electrode whose voltage depends on the hydrogen-ion concentration. A calibrated meter reads to 0.01 pH units or better.
+
+## Why pH matters
+
+- **Your blood** is held between about 7.35 and 7.45. Your body uses [buffers](/guides/what-is-a-buffer-in-chemistry), mainly the carbonic acid and bicarbonate system, to keep it there; straying outside that range is a medical emergency.
+- **Your stomach** runs at about pH 1.5–3.5, acidic enough to help digest food and kill many microbes.
+- **The ocean** has a surface pH of about 8.1. It has fallen by roughly 0.1 since the industrial revolution as it absorbs carbon dioxide. Because pH is logarithmic, that small-looking change is about a 25–30% rise in hydrogen-ion concentration.
+- **Soil** pH decides which plants thrive. Blueberries like acidic soil around 4.5–5.5; most vegetables prefer near-neutral soil.
+- **Swimming pools** are kept around 7.2–7.8 so the chlorine works and swimmers' eyes don't sting.
+
+## Practice problems
+
+1. What is the pH of a solution with \([\text{H}^+] = 1 \times 10^{-2}\) M?
+2. What is \([\text{H}^+]\) at pH 4.5?
+3. A solution has a pOH of 3. What is its pH at 25 °C?
+4. What is the pH of 0.050 M HCl?
+
+**Answers:** (1) 2. (2) \( 10^{-4.5} \approx 3.2 \times 10^{-5} \) M. (3) \( 14 - 3 = 11 \). (4) \( -\log_{10}(0.050) \approx 1.30 \).
+
 ## Practise it with an AI tutor
 
 > "Give me eight pH, pOH and [H⁺] conversion problems, mixing strong acids and bases, and check each step without giving away the answer."

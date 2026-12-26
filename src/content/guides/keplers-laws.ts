@@ -88,6 +88,27 @@ where \(M\) is the mass of the central body, \(m\) the orbiting body and \(G\) t
 
 Kepler's ellipses were a decisive argument for a Sun-centred system, alongside [Galileo Galilei](/app/c/galileo-galilei)'s telescope observations from 1609 onwards. You can ask AI portrayals of Kepler, Galileo and Newton about this in our [Physics tutors](/app/explore?tag=Physics).
 
+## Practice problems
+
+For anything orbiting the Sun, the third law becomes \(T^2 = a^3\) with \(T\) in years and \(a\) in astronomical units (AU).
+
+1. A planet orbits the Sun at an average distance of 4 AU. How long is its year?
+   **Answer:** \(T^2 = 4^3 = 64\), so \(T = 8\) years.
+2. Jupiter takes 11.86 years to orbit the Sun. How far from the Sun is it?
+   **Answer:** \(a = T^{2/3} = 11.86^{2/3} \approx 5.20\ \text{AU}\).
+3. Halley's Comet returns about every 76 years. What is the semi-major axis of its orbit?
+   **Answer:** \(a = 76^{2/3} \approx 17.9\ \text{AU}\). Its very stretched ellipse carries it from inside Venus's orbit out beyond Neptune's.
+4. Is Earth moving faster in early January or early July?
+   **Answer:** Early January. Earth is closest to the Sun (perihelion) then, and by the second law it moves fastest when it is closest, at about 30.3 km/s compared with about 29.3 km/s at aphelion in July.
+
+## Kepler's laws beyond the solar system
+
+Kepler worked out his laws for the planets, but they apply to anything in orbit around a much heavier body:
+
+- **Satellites.** A geostationary satellite has to orbit once per day, and the third law fixes its height: about 42,000 km from Earth's centre, roughly 35,800 km above the surface.
+- **Exoplanets.** When astronomers measure how often a planet passes in front of its star, the third law, in Newton's form, tells them how far the planet is from its star and whether it could be in the "habitable zone".
+- **Weighing stars and black holes.** Measuring the orbits of stars near the centre of our galaxy and applying Kepler's third law showed there is about 4 million Suns' worth of mass packed into a tiny region, the black hole Sagittarius A*.
+
 ## Practise it with an AI tutor
 
 > "Give me the orbital radius of three planets in AU and ask me to predict their periods using Kepler's third law. Check my arithmetic."

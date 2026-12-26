@@ -93,6 +93,45 @@ Stoichiometry rests on two big 18th- and 19th-century ideas:
 
 Later, **Amedeo Avogadro**'s hypothesis led to the mole, which links the mass you can weigh to the number of particles. You can quiz AI portrayals of Lavoisier, Dalton and Avogadro in Sippa's [Chemistry tutors](/app/explore?tag=Chemistry).
 
+## Worked example 2: mass to gas volume
+
+Heating calcium carbonate releases carbon dioxide:
+
+\[ \text{CaCO}_3 \rightarrow \text{CaO} + \text{CO}_2 \]
+
+How many litres of CO₂ come from **10.0 g of CaCO₃**, measured at 0 °C and 1 atm?
+
+**Step 1: grams to moles.** The molar mass of CaCO₃ is 100.09 g/mol.
+
+\[ n(\text{CaCO}_3) = \frac{10.0}{100.09} = 0.0999 \text{ mol} \]
+
+**Step 2: mole ratio.** The ratio is 1 : 1, so 0.0999 mol of CO₂ forms.
+
+**Step 3: moles to litres.** At 0 °C and 1 atm, one mole of an ideal gas takes up about 22.4 L.
+
+\[ V = 0.0999 \times 22.4 = 2.24 \text{ L} \]
+
+Notice the roadmap didn't change: you still go through moles in the middle. Only the last conversion factor is different. (Some textbooks define standard conditions at 1 bar, where the molar volume is about 22.7 L, so check which one your course uses.)
+
+## A quick checklist
+
+Before you start any stoichiometry problem:
+
+1. Is the equation **balanced**? If not, balance it first ([how to balance chemical equations](/guides/how-to-balance-chemical-equations)).
+2. Write down what you're **given** and what you're **asked for**, with units.
+3. Convert the given amount to **moles**.
+4. Use the **coefficients** to get moles of the substance you want.
+5. Convert to the units the question asks for.
+6. Check that the answer is **sensible** and has the right [significant figures](/guides/significant-figures-rules).
+
+## Practice problems
+
+1. In \( \text{N}_2 + 3\text{H}_2 \rightarrow 2\text{NH}_3 \), how many moles of ammonia form from 6.0 mol of H₂?
+2. In \( 2\text{Na} + \text{Cl}_2 \rightarrow 2\text{NaCl} \), what mass of NaCl forms from 4.60 g of sodium?
+3. In \( \text{C}_3\text{H}_8 + 5\text{O}_2 \rightarrow 3\text{CO}_2 + 4\text{H}_2\text{O} \), how many moles of CO₂ form when 2.00 mol of O₂ react completely?
+
+**Answers:** (1) \( 6.0 \times \frac{2}{3} = 4.0 \) mol. (2) \( \frac{4.60}{22.99} = 0.200 \) mol Na, which gives 0.200 mol NaCl, and \( 0.200 \times 58.44 = 11.7 \) g. (3) \( 2.00 \times \frac{3}{5} = 1.20 \) mol.
+
 ## Practise it with an AI tutor
 
 > "Give me a grams-to-grams stoichiometry problem. Make me say each step of the roadmap out loud before I calculate."

@@ -101,6 +101,34 @@ Computers store letters as numbers using an agreed table. In ASCII (and in Unico
 
 Emoji and non-Latin scripts use Unicode, usually encoded as UTF-8, which uses one to four bytes per character.
 
+## Binary and hexadecimal
+
+Long binary numbers are hard for people to read, so programmers often use **hexadecimal** (base 16) as shorthand. Each hex digit stands for exactly four bits, using 0–9 and then A–F for 10 to 15.
+
+| Binary | Hex | Decimal |
+|---|---|---|
+| 0000 | 0 | 0 |
+| 1001 | 9 | 9 |
+| 1010 | A | 10 |
+| 1111 | F | 15 |
+| 1111 1111 | FF | 255 |
+
+So the byte 0010 1111 splits into 0010 and 1111, which is 2F in hex, or \(2 \times 16 + 15 = 47\) in decimal. You will see hex in colour codes on the web (#FF0000 is pure red), in memory addresses and in error messages.
+
+## Practice problems
+
+1. Convert 101101 to decimal.
+2. Convert 200 to binary.
+3. Add 1010 and 0111 in binary.
+4. What decimal number does the hex value FF represent?
+
+**Answers**
+
+1. \(32 + 8 + 4 + 1 = 45\).
+2. 11001000, because \(128 + 64 + 8 = 200\).
+3. 10001 (that is, \(10 + 7 = 17\)).
+4. 255, the largest value one byte can hold.
+
 ## Common mistakes
 
 - **Reading place values from the left.** The rightmost bit is always worth 1. Start there.

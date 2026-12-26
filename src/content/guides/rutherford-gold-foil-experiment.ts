@@ -78,6 +78,36 @@ Rutherford had already won the **1908 Nobel Prize in Chemistry**, for his work o
 - **"The model showed electrons orbit like planets."** Rutherford placed electrons outside the nucleus, but their orbits weren't explained until Bohr and quantum mechanics.
 - **"The foil was one atom thick."** It was very thin, but still hundreds of atoms thick.
 
+## Why alpha particles and gold?
+
+The choice of tools was clever, not lucky.
+
+- **Alpha particles** are heavy (about 7,300 times the mass of an electron) and fast. Electrons in the foil are far too light to knock them off course, so any big deflection had to come from something heavy and highly charged.
+- **Gold** can be hammered into extremely thin sheets, so particles pass through only a short stack of atoms. That makes it easier to see the effect of a single close encounter rather than many small nudges added together.
+- **A zinc sulfide screen** gave a tiny flash of light whenever an alpha particle hit it. Geiger and Marsden counted these flashes by eye through a microscope in a darkened room, often for hours at a time.
+
+## Timeline
+
+| Year | Event |
+|---|---|
+| 1897 | J. J. Thomson discovers the electron |
+| 1904 | Thomson proposes the plum pudding model |
+| 1909 | Geiger and Marsden observe large-angle scattering |
+| 1911 | Rutherford publishes the nuclear model |
+| 1913 | Bohr adds fixed electron energy levels |
+| c. 1917–1919 | Rutherford identifies the proton |
+| 1932 | Chadwick discovers the neutron |
+
+## How to answer exam questions on it
+
+Most exam questions fall into three types:
+
+1. **"Describe the observations."** List the three: most straight through, some deflected, a very few bounced back.
+2. **"Explain what each observation shows."** Match them up: empty space, concentrated positive charge, a tiny and massive nucleus.
+3. **"Compare with the plum pudding model."** Say what the plum pudding model predicted (all particles through with only tiny deflections) and why large deflections ruled it out.
+
+Linking each observation to one conclusion, in that order, is usually what earns full marks. For the bigger picture, see [what is an atom?](/guides/what-is-an-atom) and [Dalton's atomic theory](/guides/dalton-atomic-theory).
+
 ## Practise it with an AI tutor
 
 > "Pretend you're Rutherford. Ask me to predict what would happen to alpha particles under the plum pudding model before you tell me what Geiger and Marsden saw."

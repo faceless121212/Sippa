@@ -91,6 +91,43 @@ Measure 125 mL of stock and add water until the total volume is 500 mL. Here you
 
 The mole traces back to **Amedeo Avogadro**, who proposed in 1811 that equal volumes of gases at the same temperature and pressure contain equal numbers of particles. The number named after him is now fixed exactly at 6.02214076 × 10²³ per mole. Concentration in moles per litre became standard as chemistry turned quantitative in the 1800s. You can ask an AI portrayal of Avogadro how he reasoned about invisible particles in Sippa's [Chemistry tutors](/app/explore?tag=Chemistry). For more on the number itself, see [Avogadro's number](/guides/avogadros-number).
 
+## Molarity vs molality
+
+The two names are one letter apart, and students mix them up constantly.
+
+| | Molarity (M) | Molality (m) |
+|---|---|---|
+| Definition | moles of solute per **litre of solution** | moles of solute per **kilogram of solvent** |
+| Units | mol/L | mol/kg |
+| Changes with temperature? | Yes, because volume expands | No, because mass doesn't change |
+| Common use | Titrations, everyday lab work | Boiling-point and freezing-point calculations |
+
+For dilute solutions in water the two numbers are close, because a litre of dilute solution contains roughly a kilogram of water. For concentrated solutions they can differ a lot.
+
+## Serial dilutions
+
+When you need a very dilute solution, it's more accurate to dilute in stages than in one huge step. In a **tenfold serial dilution**, you take 1 part of solution and add 9 parts of water, then repeat.
+
+Starting from 1.00 M:
+
+- After one tenfold dilution: 0.100 M
+- After two: 0.0100 M
+- After three: 0.00100 M
+
+Each step multiplies the concentration by 1/10, so after \( n \) steps the concentration is \( 1.00 \times 10^{-n} \) M. Biologists use this all the time to count bacteria, and chemists use it to make calibration standards.
+
+## Practice problems
+
+1. You dissolve 11.7 g of NaCl in enough water to make 250 mL of solution. What is the molarity?
+2. How many grams of glucose (C₆H₁₂O₆, 180.16 g/mol) do you need for 2.00 L of a 0.150 M solution?
+3. What volume of 2.00 M HCl do you need to make 500 mL of 0.200 M HCl?
+
+**Answers:**
+
+1. \( \frac{11.7}{58.44} = 0.200 \) mol, and \( \frac{0.200}{0.250} = 0.801 \) M (about 0.80 M).
+2. \( 0.150 \times 2.00 = 0.300 \) mol, and \( 0.300 \times 180.16 = 54.0 \) g.
+3. \( V_1 = \frac{0.200 \times 500}{2.00} = 50.0 \) mL, topped up with water to 500 mL.
+
 ## Practise it with an AI tutor
 
 > "Give me five molarity problems: two from grams, two rearranging for mass, one dilution. Let me answer each before you show the method."

@@ -106,6 +106,39 @@ On Sippa you can learn chemistry from AI portrayals of **Marie Curie**, **Dmitri
 
 *Disclosure: Sippa publishes this guide and makes an AI tutor app.*
 
+## The math you actually need
+
+A lot of chemistry anxiety is really math anxiety. The good news is that introductory chemistry uses a short, predictable list of math skills:
+
+- **Ratios and proportions**, for mole ratios and [stoichiometry](/guides/what-is-stoichiometry).
+- **Unit conversions**, chained together ([dimensional analysis](/guides/dimensional-analysis-chemistry)).
+- **Scientific notation**, because atoms are tiny and numbers like \( 6.022 \times 10^{23} \) are everywhere ([scientific notation](/guides/scientific-notation)).
+- **Rearranging simple formulas**, such as \( M = n/V \) or \( PV = nRT \).
+- **Logarithms**, mainly for [pH](/guides/what-is-ph) ([what is a logarithm?](/guides/what-is-a-logarithm)).
+
+If you're shaky on these, spend a week fixing them before or alongside your course. It pays off in every later topic.
+
+## Signs you're on track
+
+You don't need to feel confident to be doing well. Look for these instead:
+
+- You can **explain a mole** in your own words without looking anything up.
+- You can **balance a simple equation** without trial and error taking forever.
+- You can do a **two-step conversion** (grams to moles to particles) and check whether the answer is sensible.
+- When you get a problem wrong, you can usually **find the step** where it went wrong.
+- Old topics feel **easier** when they come up again.
+
+If several of these aren't true yet, that's information, not a verdict. Go back to the earliest one that isn't, because chemistry builds on itself.
+
+## A one-week reset plan
+
+If you've fallen behind, try this before giving up:
+
+1. **Day 1:** list every topic so far and mark each one red, amber or green.
+2. **Days 2–4:** work only on the earliest red topic, with 5–10 practice problems a day.
+3. **Day 5:** take a short mixed quiz covering the greens and ambers.
+4. **Days 6–7:** move to the next red topic.
+
 ## The bottom line
 
 Chemistry is hard in specific, fixable ways: the mole, the maths and the habit of memorising instead of understanding. Fix those three and it becomes one of the most satisfying subjects you can study, because it explains how everything around you is made.

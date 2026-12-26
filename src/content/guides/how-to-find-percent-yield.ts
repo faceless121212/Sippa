@@ -94,6 +94,46 @@ In a research lab, a 60% yield on a hard synthesis can be excellent. In industry
 
 The principle underneath all of this, that mass is neither created nor destroyed, was established by **Antoine Lavoisier** in the 18th century through careful weighing. You can ask an AI portrayal of Lavoisier how he did it in Sippa's [Chemistry tutors](/app/explore?tag=Chemistry).
 
+## Worked example 2: making water
+
+Hydrogen burns in oxygen to make water:
+
+\[ 2\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O} \]
+
+A student burns **4.00 g of H₂** in excess oxygen and collects **30.0 g of water**. What is the percent yield?
+
+**Step 1: moles of H₂.** The molar mass of H₂ is 2.016 g/mol.
+
+\[ n(\text{H}_2) = \frac{4.00}{2.016} = 1.984 \text{ mol} \]
+
+**Step 2: theoretical yield.** The ratio of H₂ to H₂O is 2 : 2, so 1.984 mol of water could form. Water's molar mass is 18.02 g/mol.
+
+\[ m(\text{H}_2\text{O}) = 1.984 \times 18.02 = 35.75 \text{ g} \]
+
+**Step 3: percent yield.**
+
+\[ \frac{30.0}{35.75} \times 100\% = 83.9\% \]
+
+Because oxygen was in excess, hydrogen was the [limiting reactant](/guides/limiting-reactant). Always base the theoretical yield on the limiting reactant, never on the one in excess.
+
+## Yield over several steps
+
+Real syntheses, such as making a medicine, often take many steps. The overall yield is the **product** of the step yields, written as decimals, not their average.
+
+A three-step synthesis with yields of 90%, 85% and 70%:
+
+\[ 0.90 \times 0.85 \times 0.70 = 0.5355 \approx 53.6\% \]
+
+Even though every step looks respectable, barely half the material survives. This is why chemists work so hard to shorten routes and improve the worst step: a 20-step route at 90% per step keeps only about 12% of the material.
+
+## Practice problems
+
+1. The theoretical yield is 12.0 g and you collect 9.6 g. What is the percent yield?
+2. A reaction normally gives 92% yield. If the theoretical yield is 40.0 g, how much product do you expect to collect?
+3. A two-step synthesis has yields of 80% and 60%. What is the overall yield?
+
+**Answers:** (1) \( \frac{9.6}{12.0} \times 100\% = 80.0\% \). (2) \( 0.92 \times 40.0 = 36.8 \) g. (3) \( 0.80 \times 0.60 = 0.48 \), so 48%.
+
 ## Practise it with an AI tutor
 
 > "Give me a percent yield problem where I first have to find the limiting reactant. Don't give the answer until I've tried."

@@ -82,6 +82,26 @@ Computer scientists describe this difference with [Big O notation](/guides/big-o
 - **Encryption** keeps your messages and payments private using number-theory algorithms such as RSA.
 - **Compression** makes photos and music files smaller (JPEG, MP3) using clever mathematical transforms.
 
+## Practice problems
+
+Try these before reading the answers.
+
+1. Use Euclid's algorithm to find the greatest common divisor of 84 and 36.
+2. You have a sorted list of 1,000 names. What is the maximum number of guesses binary search needs to find one?
+3. Write the steps, in plain language, of an algorithm that finds the largest number in a list.
+4. A sorted list grows from 1,000 items to 1,000,000. How many extra steps does binary search need in the worst case?
+
+**Answers**
+
+1. 84 = 2 × 36 + 12, then 36 = 3 × 12 + 0, so the GCD is 12.
+2. At most 10 guesses, because \(2^{10} = 1024 \ge 1000\).
+3. Start with the first number as the largest so far. Look at each remaining number; if it is bigger than the largest so far, replace it. When the list ends, the largest so far is the answer.
+4. About 10 more: \(2^{20} \approx 1{,}000{,}000\), so 20 steps instead of 10. A thousand times more data costs only ten more steps, which is why [Big O notation](/guides/big-o-notation) matters.
+
+## Algorithms versus programs
+
+People often use the two words interchangeably, but they are different. An algorithm is the idea: a precise, finite sequence of steps that solves a problem. A program is that idea written in a particular language for a particular machine. Euclid's algorithm is over 2,000 years old; it has been written as a program in Python, C, JavaScript and countless other languages, and it is the same algorithm every time. Learning to think in algorithms first makes picking up any programming language much easier.
+
 ## Common mistakes
 
 - **"An algorithm is a computer program."** A program is one *implementation* of an algorithm in a particular language. The algorithm is the idea, and you can carry it out with pencil and paper.

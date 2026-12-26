@@ -85,6 +85,23 @@ For over a century the kilogram was defined by a metal cylinder kept in a vault 
 
 Planck's constant connects some of the most famous names in physics. Ask an AI portrayal of Max Planck how he reluctantly started a revolution, or explore black-body radiation with our [Physics tutors](/app/explore?tag=Physics).
 
+## Practice problems
+
+Use \(h = 6.626 \times 10^{-34}\ \text{J·s}\), \(c = 2.998 \times 10^8\ \text{m/s}\) and \(1\ \text{eV} = 1.602 \times 10^{-19}\ \text{J}\).
+
+1. What is the energy of a red photon with wavelength 700 nm?
+   **Answer:** \(E = \dfrac{hc}{\lambda} = \dfrac{(6.626 \times 10^{-34})(2.998 \times 10^8)}{700 \times 10^{-9}} \approx 2.84 \times 10^{-19}\ \text{J} \approx 1.77\ \text{eV}\).
+2. A photon carries 3.0 eV. What is its frequency?
+   **Answer:** \(f = E/h = (3.0 \times 1.602 \times 10^{-19}) / (6.626 \times 10^{-34}) \approx 7.25 \times 10^{14}\ \text{Hz}\), in the violet part of the spectrum.
+3. A 1 mW laser pointer emits red light at 650 nm. How many photons does it send out each second?
+   **Answer:** One photon carries \(hc/\lambda \approx 3.06 \times 10^{-19}\ \text{J}\), so the count is \(10^{-3} / 3.06 \times 10^{-19} \approx 3.3 \times 10^{15}\) photons per second.
+4. A microwave oven uses 2.45 GHz radiation. How much energy does one microwave photon carry?
+   **Answer:** \(E = hf \approx 1.62 \times 10^{-24}\ \text{J}\), about \(10^{-5}\) eV. That is roughly 100,000 times less than a visible photon, which is why microwaves warm food but cannot break chemical bonds the way ultraviolet light can.
+
+## Why the number is so small
+
+Planck's constant is tiny because everyday objects contain astronomically many quanta. A 60 W light bulb gives off on the order of \(10^{20}\) photons every second, so the steps between energy levels are far too fine to notice. Only for single atoms, electrons and photons does the graininess of energy become obvious. This is also why classical physics works so well for cars, planets and bridges: quantum effects are still there, but averaged over so many particles that they blur into smooth behaviour.
+
 ## Practise it with an AI tutor
 
 > "Give me three photon-energy problems in different units (nm, Hz, eV). Make me choose between E = hf and E = hc/λ myself."

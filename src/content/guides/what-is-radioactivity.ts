@@ -86,6 +86,33 @@ It depends on the **type, dose and exposure**. We're all exposed to low backgrou
 
 You can ask AI portrayals of Marie Curie and Rutherford about their experiments in Sippa's [Chemistry tutors](/app/explore?tag=Chemistry) and [Physics tutors](/app/explore?tag=Physics).
 
+## Where radioactivity is used
+
+Radioactivity isn't only a danger; it's one of the most useful discoveries in science.
+
+- **Medical imaging.** PET scans use tracers containing fluorine-18, which has a half-life of under two hours, so it decays away quickly after the scan.
+- **Cancer treatment.** Radiotherapy aims radiation at tumours, and iodine-131 is used to treat some thyroid conditions because the thyroid absorbs iodine.
+- **Smoke detectors.** Many household smoke detectors contain a tiny amount of americium-241. Its alpha particles ionise the air in a chamber; smoke disrupts the current and sets off the alarm.
+- **Dating.** Carbon-14 dating estimates the age of once-living material up to about 50,000 years old. Uranium-lead dating reaches billions of years and was used to date the Earth.
+- **Power.** Nuclear power stations use the heat from splitting uranium nuclei (fission), a related process.
+- **Sterilisation.** Gamma rays sterilise medical equipment and some foods without heating them.
+
+## Measuring radioactivity
+
+- **Becquerel (Bq):** one decay per second. It measures how active a source is.
+- **Gray (Gy):** the energy absorbed per kilogram of tissue.
+- **Sievert (Sv):** the absorbed dose weighted by how harmful the type of radiation is to the body. Doses are usually quoted in millisieverts (mSv).
+
+## Practice problem
+
+A sample contains 80 g of a radioactive isotope with a half-life of 5 days. How much is left after 15 days?
+
+15 days is three half-lives, so the mass halves three times:
+
+\[ 80 \rightarrow 40 \rightarrow 20 \rightarrow 10 \text{ g} \]
+
+Or in one step: \( 80 \times \left(\tfrac{1}{2}\right)^{15/5} = 80 \times \tfrac{1}{8} = 10 \) g. For more examples, see [half-life explained](/guides/half-life-explained).
+
 ## Practise it with an AI tutor
 
 > "Give me three nuclear equations with one particle missing and let me fill in the gap, then explain alpha versus beta in your own words."

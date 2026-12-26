@@ -137,6 +137,27 @@ Khanmigo is designed to guide rather than give answers and sits alongside Khan A
 
 The tutor led you to the method, gave the precise molar mass and then stretched you with a follow-up.
 
+## Mistakes AI tutors make in chemistry, and how to catch them
+
+AI models are fluent in chemistry, but fluent isn't the same as right. Watch for these:
+
+- **Unbalanced equations.** A model may write an equation that looks plausible but doesn't balance. Count each element on both sides yourself; it takes ten seconds.
+- **Wrong molar masses or arithmetic.** Language models can slip on multi-step arithmetic. Recompute key numbers with a calculator, or ask the tutor to show each step so you can check it.
+- **Significant figures.** Answers are often given with far too many digits. Round to match your data ([significant figures rules](/guides/significant-figures-rules)).
+- **Invented mechanisms.** In organic chemistry especially, a model may describe a reaction mechanism with confidence that isn't how the reaction actually works. Check against your textbook or lecture notes.
+- **Safety advice.** Never rely on a chatbot for lab safety or for mixing household chemicals. Use your lab's safety sheets and your instructor.
+
+A good habit: when the AI gives a number, ask "how would I check this?" A tutor that can show you a sanity check is far more useful than one that just states answers.
+
+## A weekly routine that works
+
+1. **Before class (10 minutes):** ask the tutor for a plain-English preview of the topic and one question to think about.
+2. **After class (20 minutes):** try three problems on your own first, then use the AI only for hints on the ones you're stuck on.
+3. **Midweek (15 minutes):** ask for a short quiz mixing this week's topic with an older one, such as [stoichiometry](/guides/what-is-stoichiometry) with [molarity](/guides/how-to-calculate-molarity).
+4. **Weekend (20 minutes):** explain the week's hardest idea back to the tutor and ask it to find the gaps.
+
+Spacing practice out and testing yourself, rather than rereading, are two of the best-supported study techniques in learning research.
+
 ## The bottom line
 
 Use a **tutor** (ChatGPT study mode, Claude, Gemini, Khanmigo or Sippa) to understand chemistry, and **curated data** (Wolfram Alpha or a periodic table) to check the numbers. Ask for hints, verify calculations and never take lab safety advice from a chatbot. For a study plan, read [how to study chemistry](/guides/how-to-study-chemistry). For the maths underneath, see [the best AI for math](/guides/best-ai-for-math).

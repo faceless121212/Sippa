@@ -91,6 +91,34 @@ Industrial chemists choose which reactant to put in excess on purpose. They usua
 
 Thinking in fixed ratios goes back to the founders of quantitative chemistry. **Antoine Lavoisier** showed in the late 1700s that mass is conserved in reactions. **John Dalton** argued that elements combine in simple whole-number ratios of atoms, and **Amedeo Avogadro**'s ideas led to the mole as a way to count particles. You can ask AI portrayals of all three about their discoveries in Sippa's [Chemistry tutors](/app/explore?tag=Chemistry).
 
+## Worked example 2: aluminium and chlorine
+
+When the reactants have different molar masses, comparing grams directly is a trap. Aluminium reacts with chlorine gas:
+
+\[ 2\text{Al} + 3\text{Cl}_2 \rightarrow 2\text{AlCl}_3 \]
+
+You have **10.0 g of Al** and **30.0 g of Cl₂**. Which is limiting, and how much AlCl₃ can form?
+
+**Step 1: convert to moles.**
+
+\[ n(\text{Al}) = \frac{10.0}{26.98} = 0.3706 \text{ mol} \qquad n(\text{Cl}_2) = \frac{30.0}{70.90} = 0.4231 \text{ mol} \]
+
+**Step 2: compare with the ratio.** The equation needs 3 mol of Cl₂ for every 2 mol of Al. To use up all the aluminium you'd need:
+
+\[ 0.3706 \times \frac{3}{2} = 0.556 \text{ mol Cl}_2 \]
+
+You only have 0.4231 mol, so **chlorine is the limiting reactant**, even though you have three times as many grams of it.
+
+**Step 3: product from the limiting reactant.**
+
+\[ n(\text{AlCl}_3) = 0.4231 \times \frac{2}{3} = 0.2821 \text{ mol} \]
+
+With a molar mass of 133.33 g/mol, that's \( 0.2821 \times 133.33 = 37.6 \) g of AlCl₃.
+
+**Step 4: excess left over.** The reaction uses \( 0.2821 \) mol of Al, which is \( 0.2821 \times 26.98 = 7.61 \) g. So \( 10.0 - 7.61 = 2.39 \) g of aluminium is left unreacted.
+
+Once you know the theoretical yield, you can compare it with what you actually collect to find the [percent yield](/guides/how-to-find-percent-yield).
+
 ## Practise it with an AI tutor
 
 > "Give me a limiting reactant problem with two reactants given in grams. Don't solve it. Let me try, then check each step and tell me where I went wrong."

@@ -82,6 +82,26 @@ Say you study 30 minutes on weekdays only: \(5 \times 0.5 = 2.5\) hours a week. 
 
 about five months. Double it to an hour a day, every day, and the same hours take 8 weeks. Total practice hours, not calendar time, are what count.
 
+## Milestones to measure your progress
+
+Hours studied is a poor measure of progress. These milestones tell you more:
+
+| Milestone | What you can do | Typical time at 1 hour a day |
+|---|---|---|
+| Basics | Write scripts with variables, loops, conditions and functions | 3–6 weeks |
+| Comfortable | Read files, use lists and dictionaries, fix your own errors | 2–3 months |
+| Practical | Automate a real task or analyse a small data set with a library | 3–6 months |
+| Job-ready (junior) | Build and explain projects, use Git, write tests | 9–18 months |
+
+These ranges are typical, not guarantees. People who already know another language often move through the first two rows in a couple of weeks.
+
+## Common mistakes that slow people down
+
+- **Tutorial hopping.** Starting a new course every time one gets hard resets your progress. Finish one, then build something.
+- **Only watching, never typing.** Following along in your head feels like learning but leaves little behind.
+- **Skipping error messages.** Python's tracebacks tell you the file, line and type of problem. Reading them carefully is a core skill.
+- **Waiting until you feel ready to build.** You learn the most from your first messy project, so start it early.
+
 ## How AI can help, and how it can hurt
 
 AI chatbots can explain errors, suggest exercises and review your code at any hour. Used well, they shorten the "stuck" periods that make beginners quit. Used badly, they write everything for you and you learn nothing.

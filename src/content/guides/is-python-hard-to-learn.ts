@@ -102,6 +102,27 @@ For most adults, Python is the gentlest path into real programming.
 
 Our full roadmap is in [how to learn programming](/guides/how-to-learn-programming).
 
+## Worked example: your first useful script
+
+Here is the kind of program a beginner can write in the first week. It asks for a list of test scores and prints the average:
+
+    scores = input("Enter scores separated by spaces: ")
+    numbers = [float(s) for s in scores.split()]
+    average = sum(numbers) / len(numbers)
+    print(f"Average: {average:.1f}")
+
+Type in 72 85 91 and it prints Average: 82.7. In four lines you have used input, a list, a loop (hidden inside the list comprehension), built-in functions and formatted output. The same program in Java needs a class, a main method, a Scanner object and explicit types, which is why Python feels gentler at the start.
+
+The hard part is not writing these lines; it is knowing what to do when someone types "eighty" instead of 80. Handling that error with try and except is the kind of step where beginners usually get stuck, and it is a good first question to work through slowly.
+
+## Common mistakes beginners make in Python
+
+- **Mixing tabs and spaces.** Python uses indentation as structure, so inconsistent whitespace causes an IndentationError. Set your editor to insert four spaces.
+- **Forgetting that input() returns text.** "5" + "5" is "55", not 10. Convert with int() or float() first.
+- **Using = when you mean ==.** One assigns a value, the other compares two values.
+- **Changing a list while looping over it.** Items get skipped. Loop over a copy or build a new list instead.
+- **Copying code you can't explain.** If you couldn't rewrite it from memory tomorrow, you haven't learned it yet.
+
 ## Using AI to learn Python faster
 
 AI chatbots can explain any error message or concept on demand, but only if you stay in the driver's seat:

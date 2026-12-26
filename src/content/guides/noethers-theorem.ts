@@ -86,6 +86,19 @@ Emmy Noether (1882–1935) was a German mathematician. David Hilbert and Felix K
 
 You can ask Emmy Noether about her theorem directly: she is one of Sippa's [Math tutors](/app/explore?tag=Mathematics). See also our list of [famous mathematicians](/guides/famous-mathematicians).
 
+## Check your understanding
+
+These short questions test the idea rather than the algebra. Try to answer before reading on.
+
+1. **A puck slides on a perfectly level, frictionless table. Which quantities are conserved?** Moving the puck anywhere on the table changes nothing, so horizontal momentum is conserved. The set-up doesn't change over time either, so energy is conserved.
+2. **A ball rolls on a slope. Is its momentum along the slope conserved?** No. Moving the ball up or down the slope changes its potential energy, so there is no symmetry in that direction, and gravity changes its momentum.
+3. **A planet orbits the Sun. Which symmetry explains Kepler's second law?** The Sun's gravity pulls the same way in every direction around it, so the system has rotational symmetry. That conserves angular momentum, which is exactly what Kepler's equal-areas law expresses. See [Kepler's laws](/guides/keplers-laws).
+4. **If the strength of gravity slowly changed over the centuries, what would stop being conserved?** Energy, because the laws would no longer be the same at every moment in time.
+
+## Where you meet it in a physics course
+
+Most students first see Noether's theorem in a second-year classical mechanics course, after learning Lagrangian mechanics. It comes back in quantum mechanics, where symmetries are described by operators that commute with the Hamiltonian. It comes back again in quantum field theory and particle physics, where symmetries of the fields lead to conserved charges. You don't need the full theorem to benefit from the idea, though. Whenever you solve a problem, it is worth asking first: "What doesn't change here?" The answer usually tells you which conservation law will make the problem easy.
+
 ## Practise it with an AI tutor
 
 > "Explain Noether's theorem to me using a ball on a flat table and then on a hill, and ask me which quantity is conserved in each case."

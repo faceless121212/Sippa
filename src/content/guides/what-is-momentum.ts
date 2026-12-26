@@ -92,6 +92,26 @@ René Descartes proposed in 1644 that the total "quantity of motion" in the univ
 
 Ask an AI portrayal of Newton or Leibniz to argue their side in our [Physics tutors](/app/explore?tag=Physics).
 
+## Momentum in real life
+
+Many safety designs exist to change momentum gently:
+
+- **Airbags and crumple zones** increase the time a crash takes. The impulse needed to stop you is fixed (your mass times your speed), so a longer stopping time means a smaller force, since \(F = \Delta p / \Delta t\).
+- **Catching a ball** with your hands moving backwards does the same thing, spreading the change in momentum over more time so it stings less.
+- **Rockets** work by conservation of momentum. They push exhaust gas backwards at high speed and gain the same momentum forwards. No air is needed to "push against", which is why rockets work in space.
+- **Recoil** in guns and cannons is momentum conservation too: bullet and rifle start at rest, so their momenta afterwards must cancel.
+
+## Practice problems
+
+1. A 0.15 kg ball moves at 40 m/s. What is its momentum?
+   **Answer:** \(p = mv = 0.15 \times 40 = 6\ \text{kg·m/s}\).
+2. A 1,200 kg car speeds up from rest to 20 m/s in 8 s. What impulse acts on it, and what is the average force?
+   **Answer:** Impulse \(= \Delta p = 1{,}200 \times 20 = 24{,}000\ \text{N·s}\). Average force \(= 24{,}000 / 8 = 3{,}000\ \text{N}\).
+3. Two skaters, 60 kg and 40 kg, stand still and push apart. The 40 kg skater moves off at 3 m/s. How fast does the 60 kg skater move?
+   **Answer:** Total momentum stays zero: \(60v = 40 \times 3\), so \(v = 2\ \text{m/s}\) in the opposite direction.
+4. A 4 kg rifle fires a 0.010 kg bullet at 400 m/s. What is the rifle's recoil speed?
+   **Answer:** \(4v = 0.010 \times 400 = 4\), so \(v = 1\ \text{m/s}\) backwards.
+
 ## Practise it with an AI tutor
 
 > "Give me a collision problem where the objects move in opposite directions. Make me set the sign convention before I calculate."

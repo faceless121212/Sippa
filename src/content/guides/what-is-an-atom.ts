@@ -89,6 +89,33 @@ The Greek philosophers Leucippus and Democritus proposed around 400 BC that matt
 
 You can ask John Dalton about his atomic theory, or Rutherford about firing alpha particles at gold foil: they are among Sippa's [Chemistry tutors](/app/explore?tag=Chemistry) and [Physics tutors](/app/explore?tag=Physics).
 
+## Isotopes and ions
+
+Two kinds of variation trip up a lot of students:
+
+- **Isotopes** have the same number of protons but different numbers of **neutrons**. Carbon-12 and carbon-14 are both carbon (6 protons), but carbon-14 has two extra neutrons. Isotopes of an element behave almost identically in chemical reactions. See [what is an isotope?](/guides/what-is-an-isotope)
+- **Ions** have the same number of protons but a different number of **electrons**. A sodium atom that loses one electron becomes Na⁺; a chlorine atom that gains one becomes Cl⁻. This is the basis of [ionic bonding](/guides/ionic-vs-covalent-bonds).
+
+Changing the number of **protons** changes the element itself. That's what happens in some kinds of [radioactive decay](/guides/what-is-radioactivity).
+
+## How big is an atom?
+
+Atoms are around 0.1 to 0.3 nanometres across, which is \( 1 \) to \( 3 \times 10^{-10} \) m. A human hair is roughly 70 micrometres wide, so:
+
+\[ \frac{70 \times 10^{-6}\ \text{m}}{0.3 \times 10^{-9}\ \text{m}} \approx 230{,}000 \]
+
+Even with the largest atoms, a few hundred thousand would fit side by side across the width of one hair. A single grain of sand contains more atoms than there are grains of sand on all the world's beaches, by most estimates.
+
+## Practice problems
+
+Find the number of protons, neutrons and electrons in each:
+
+1. Sodium-23 (Na, atomic number 11)
+2. The chloride ion ³⁵Cl⁻ (atomic number 17)
+3. The iron ion ⁵⁶Fe³⁺ (atomic number 26)
+
+**Answers:** (1) 11 protons, 12 neutrons, 11 electrons. (2) 17 protons, 18 neutrons, 18 electrons (one extra electron). (3) 26 protons, 30 neutrons, 23 electrons (three electrons lost).
+
 ## Practise it with an AI tutor
 
 > "Give me ten atoms and ions (like Mg²⁺ or O-18) and ask me for the protons, neutrons and electrons in each. Mark my answers."

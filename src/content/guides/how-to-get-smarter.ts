@@ -78,6 +78,25 @@ People who seem smart tend to ask "why does that work?" rather than memorising s
 - **Weekly:** explain one thing you learned to someone else, or write a short summary from memory.
 - **Every night:** a consistent sleep schedule.
 
+## Common mistakes when trying to get smarter
+
+- **Confusing familiarity with understanding.** Rereading notes feels productive because the material looks familiar. Testing yourself is less comfortable and works far better.
+- **Chasing novelty instead of depth.** Ten short videos on ten topics teach less than one difficult topic studied for a month.
+- **Cutting sleep to study more.** Memory consolidation happens largely during sleep, so an all-nighter often costs more than it gains.
+- **Avoiding feedback.** Working alone without checking your answers lets misconceptions settle in.
+- **Expecting quick results.** Real gains in skill come over months. Track what you can do, not how clever you feel on a given day.
+
+## A worked example: one month of deliberate learning
+
+Suppose you want to get better at statistics and can give it 30 minutes a day. That is 3.5 hours a week, or about 15 hours in a month. A plan that uses the principles above might look like this:
+
+1. **Week 1:** learn the core idea of averages and spread from one good source, then close it and write down what you remember.
+2. **Week 2:** solve five problems a day, checking each answer immediately.
+3. **Week 3:** explain each concept aloud as if teaching a friend, using the [Feynman technique](/guides/feynman-technique). Every place you stumble is a gap to revisit.
+4. **Week 4:** mix old and new problems and quiz yourself on week 1 material you haven't seen for a while.
+
+Fifteen focused hours with retrieval, spacing and feedback will usually leave you with more lasting knowledge than double that time spent passively watching lectures.
+
 ## How an AI tutor can help
 
 AI tutors are good at the two things self-learners struggle with: instant feedback and patient explanations. Used well, they make you do the thinking rather than doing it for you.
