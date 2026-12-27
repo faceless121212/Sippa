@@ -1,8 +1,8 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
-import type { PlotData, QuizData } from "@/lib/tutor/tools";
+import type { ToolResult } from "@/lib/tutor/tools";
 
-type ToolData = PlotData | QuizData;
+type ToolData = NonNullable<ToolResult["data"]>;
 
 /**
  * Provider wrapper (spec §8). Chat streams text deltas; `complete` is for

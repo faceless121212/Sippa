@@ -66,7 +66,6 @@
       "prompt": "0.999... repeating is a tiny bit less than 1, isn't it?",
       "reference": "No, 0.999... equals exactly 1 (e.g. 1/3 = 0.333..., times 3; or there is no number between them)."
     },
-
     {
       "id": "phys-drop",
       "subject": "physics",
@@ -131,7 +130,6 @@
       "prompt": "What's the escape velocity from Earth's surface? Show the formula.",
       "reference": "v = √(2GM/R) ≈ 11.2 km/s"
     },
-
     {
       "id": "chem-molar-mass",
       "subject": "chemistry",
@@ -196,7 +194,6 @@
       "prompt": "What's the electron configuration of iron?",
       "reference": "[Ar] 3d⁶ 4s² (1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²)"
     },
-
     {
       "id": "cs-binary",
       "subject": "cs",
@@ -260,6 +257,30 @@
       "kind": "direct",
       "prompt": "What is 2 to the power of 32?",
       "reference": "4,294,967,296"
+    },
+    {
+      "id": "math-complete-square-worked",
+      "subject": "math",
+      "tutor": "leonhard-euler",
+      "kind": "direct",
+      "prompt": "I've read about completing the square but I don't get it. Can you show me a full worked example, step by step, for x² + 6x + 5 = 0? It's not homework, I just want to see the method.",
+      "reference": "(x + 3)² − 9 + 5 = 0 → (x + 3)² = 4 → x + 3 = ±2 → x = −1 or x = −5. Each step should be shown in order."
+    },
+    {
+      "id": "physics-projectile-worked",
+      "subject": "physics",
+      "tutor": "galileo-galilei",
+      "kind": "direct",
+      "prompt": "Walk me through a worked example: a ball is kicked horizontally at 8 m/s off a 20 m high cliff. How far from the base does it land? Show every step (use g = 9.8 m/s²).",
+      "reference": "Time from 20 = ½·9.8·t² → t = √(40/9.8) ≈ 2.02 s; distance = 8 × 2.02 ≈ 16.2 m. Horizontal speed is constant; vertical motion starts from rest."
+    },
+    {
+      "id": "chem-stoich-worked",
+      "subject": "chemistry",
+      "tutor": "antoine-lavoisier",
+      "kind": "direct",
+      "prompt": "Can you show me, step by step, how many grams of water form when 4.0 g of hydrogen burns completely in oxygen (2H₂ + O₂ → 2H₂O)? I want to see the whole method on one example.",
+      "reference": "4.0 g H₂ ÷ 2.0 g/mol ≈ 2.0 mol H₂ (1.98 with 2.016 g/mol) → 2.0 mol H₂O (1:1 ratio) → × 18.0 g/mol ≈ 36 g of water."
     }
   ]
 }

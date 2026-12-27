@@ -33,7 +33,8 @@ import {
   type Grade,
 } from "../src/lib/eval/score";
 import { CHAT_MODEL, streamChat } from "../src/lib/llm";
-import { describeToolEvent, tutorToolkit } from "../src/lib/tutor/tools";
+import { describeToolEvent, tutorToolkit, type ToolEvent } from "../src/lib/tutor/tools";
+import { stepsAsText } from "../src/lib/tutor/whiteboard";
 import { CHECKER_MODEL, PLANNER_MODEL, runHarness } from "../src/lib/tutor/harness";
 
 const JUDGE_MODEL = process.env.EVAL_JUDGE_MODEL || "claude-opus-5-6";
@@ -153,16 +154,21 @@ async function tutorReply(
       label: `${r.trace.mode} · ${r.trace.verdict}${r.trace.issues.map((i) => ` · ${i.problem}`).join("")}`,
       ok: r.trace.verdict !== "error",
     });
-    return { reply: r.text, tools };
+    // The learner sees a whiteboard as part of the reply, so the grader does too (hidden after a revision).
+    return { reply: withBoards(r.text, r.trace.verdict === "revised" ? [] : r.trace.tools), tools };
   }
 
+  const events: ToolEvent[] = [];
   const res = streamChat({
     system,
     messages,
     ...(variant === "tools"
       ? {
           tools: tutorToolkit,
-          onTool: (ev) => tools.push({ name: ev.name, label: describeToolEvent(ev), ok: !ev.isError }),
+          onTool: (ev) => {
+            events.push(ev);
+            tools.push({ name: ev.name, label: describeToolEvent(ev), ok: !ev.isError });
+          },
         }
       : {}),
   });
@@ -170,7 +176,13 @@ async function tutorReply(
   for await (const d of res.deltas) reply += d;
   const final = await res.done;
   if (final.refused) throw new Error("tutor refused");
-  return { reply: final.text || reply, tools };
+  return { reply: withBoards(final.text || reply, events), tools };
+}
+
+/** Appends any whiteboard the tutor drew to its text reply. */
+function withBoards(reply: string, events: ToolEvent[]): string {
+  const boards = events.flatMap((e) => (!e.isError && e.data?.kind === "steps" ? [stepsAsText(e.data)] : []));
+  return boards.length ? `${reply}\n\n${boards.join("\n\n")}` : reply;
 }
 
 async function runCase(c: EvalCase, variant: Variant): Promise<CaseResult> {

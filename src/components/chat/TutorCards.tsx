@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import type { PlotData, QuizData } from "@/lib/tutor/tools";
+import { useParams } from "next/navigation";
+import type { PlotData, QuizData, StepsData } from "@/lib/tutor/tools";
 import type { HarnessStage } from "@/lib/tutor/harness-core";
 import { cn } from "@/lib/utils";
 import { MessageText } from "./MessageText";
+import { WhiteboardCard } from "./WhiteboardCard";
 
-export type TutorCard = PlotData | QuizData;
+export type TutorCard = PlotData | QuizData | StepsData;
 
 /** What the multi-agent tutor is doing while the reply is held back. */
 export const STAGE_LABEL: Record<HarnessStage, string> = {
@@ -17,11 +19,17 @@ export const STAGE_LABEL: Record<HarnessStage, string> = {
   done: "",
 };
 
-export function TutorCards({ cards }: { cards: TutorCard[] }) {
+export function TutorCards({ cards, onAsk }: { cards: TutorCard[]; onAsk?: (text: string) => void }) {
   return (
     <div className="mt-2 space-y-2">
       {cards.map((c, i) =>
-        c.kind === "plot" ? <PlotCard key={i} plot={c} /> : <QuizCard key={i} quiz={c} />,
+        c.kind === "steps" ? (
+          <WhiteboardCard key={i} steps={c} onAsk={onAsk} />
+        ) : c.kind === "plot" ? (
+          <PlotCard key={i} plot={c} />
+        ) : (
+          <QuizCard key={i} quiz={c} />
+        ),
       )}
     </div>
   );
@@ -105,7 +113,22 @@ export function PlotCard({ plot }: { plot: PlotData }) {
 /** A tappable multiple-choice question; the answer shows once the learner picks. */
 export function QuizCard({ quiz }: { quiz: QuizData }) {
   const [picked, setPicked] = useState<number | null>(null);
+  const [saved, setSaved] = useState(false);
   const answered = picked !== null;
+  const chatId = useParams<{ chatId?: string }>()?.chatId;
+  const pick = (i: number) => {
+    setPicked(i);
+    // A wrong pick goes into the mistake notebook (best effort; the server re-checks the quiz).
+    if (i === quiz.answerIndex || !chatId) return;
+    fetch("/api/mistakes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chatId, picked: i, quiz }),
+    })
+      .then((r) => r.json())
+      .then((j: { saved?: boolean }) => setSaved(Boolean(j.saved)))
+      .catch(() => {});
+  };
   return (
     <div className="border-border bg-surface rounded-xl border p-3">
       <p className="text-muted mb-1 text-xs font-bold tracking-wide uppercase">Quick check</p>
@@ -120,7 +143,7 @@ export function QuizCard({ quiz }: { quiz: QuizData }) {
               <button
                 type="button"
                 disabled={answered}
-                onClick={() => setPicked(i)}
+                onClick={() => pick(i)}
                 aria-pressed={picked === i}
                 className={cn(
                   "border-border w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors",
@@ -144,6 +167,15 @@ export function QuizCard({ quiz }: { quiz: QuizData }) {
               : `Not quite: it's ${String.fromCharCode(65 + quiz.answerIndex)}.`}
           </p>
           <MessageText text={quiz.explanation} />
+          {saved && (
+            <p className="text-muted mt-1 text-xs">
+              Saved to your{" "}
+              <a href="/app/mistakes" className="underline">
+                mistake notebook
+              </a>{" "}
+              for a quick review later.
+            </p>
+          )}
         </div>
       )}
     </div>

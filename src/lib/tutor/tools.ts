@@ -1,5 +1,6 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { all, create } from "mathjs";
+import katex from "katex";
 import { z } from "zod";
 import { CONSTANTS, ELEMENTS, findConstant, findElement } from "./constants";
 
@@ -214,16 +215,75 @@ export function makeQuiz(raw: unknown): ToolResult {
   };
 }
 
+// ───────────── worked steps (whiteboard) ─────────────
+
+export const MAX_STEPS = 10;
+const StepInput = z.object({
+  text: z.string().trim().min(1).max(240),
+  tex: z.string().trim().max(300).optional(),
+});
+const StepsInput = z.object({
+  title: z.string().trim().min(3).max(120),
+  steps: z.array(StepInput).min(2).max(MAX_STEPS),
+  answer: z.string().trim().max(160).optional(),
+});
+
+export type StepsData = {
+  kind: "steps";
+  title: string;
+  steps: { text: string; tex?: string }[];
+  answer?: string;
+};
+
+/** The first TeX string KaTeX can't parse, with its error, or null when all parse. */
+export function badTex(texs: (string | undefined)[]): { index: number; error: string } | null {
+  for (const [i, t] of texs.entries()) {
+    if (!t) continue;
+    try {
+      katex.renderToString(t, { throwOnError: true, strict: "ignore" });
+    } catch (e) {
+      return { index: i, error: e instanceof Error ? e.message.slice(0, 160) : "invalid TeX" };
+    }
+  }
+  return null;
+}
+
+/** Shows a worked solution on a whiteboard card, revealed one step at a time; the learner can ask "why?" per step. */
+export function showSteps(raw: unknown): ToolResult {
+  const parsed = StepsInput.safeParse(raw);
+  if (!parsed.success) {
+    const i = parsed.error.issues[0];
+    return { content: `Invalid steps (${i?.path.join(".") || "input"}): ${i?.message}`, isError: true };
+  }
+  const { title, steps, answer } = parsed.data;
+  const bad = badTex(steps.map((s) => s.tex?.replace(/^\$+|\$+$/g, "")));
+  if (bad)
+    return {
+      content: `Step ${bad.index + 1} has TeX that doesn't render: ${bad.error}. Fix it and call again.`,
+      isError: true,
+    };
+  const clean = steps.map((s) => {
+    const tex = s.tex?.replace(/^\$+|\$+$/g, "").trim();
+    return tex ? { text: s.text, tex } : { text: s.text };
+  });
+  return {
+    content:
+      `Whiteboard shown with ${clean.length} steps, revealed one by one; the learner can tap "Why?" on any step. ` +
+      "Don't repeat the steps in your text: add at most two short lines (what to notice, or a question to try next).",
+    data: { kind: "steps", title, steps: clean, ...(answer ? { answer } : {}) } satisfies StepsData,
+  };
+}
+
 // ───────────── tool definitions for the API ─────────────
 
 /** `data` is for the chat UI only (a graph to draw, a quiz card); the model sees `content`. */
-export type ToolResult = { content: string; isError?: boolean; data?: PlotData | QuizData };
+export type ToolResult = { content: string; isError?: boolean; data?: PlotData | QuizData | StepsData };
 export type ToolEvent = {
   name: string;
   input: unknown;
   output: string;
   isError: boolean;
-  data?: PlotData | QuizData;
+  data?: PlotData | QuizData | StepsData;
 };
 
 export const TUTOR_TOOLS: Anthropic.Tool[] = [
@@ -295,6 +355,35 @@ export const TUTOR_TOOLS: Anthropic.Tool[] = [
       required: ["question", "options", "answer_index", "explanation"],
     },
   },
+  {
+    name: "show_steps",
+    description:
+      'Show a worked solution on a whiteboard card, drawn one step at a time; the learner can tap "Why?" on any step to ask about it. ' +
+      "Use it for a worked example AFTER the learner has tried, or when they ask to see a full method on a non-homework example. " +
+      "Never use it to hand over a homework answer: for homework show only the steps the hint level allows, and stop before the line that gives the answer. " +
+      "Each step: one short sentence in `text` plus the maths for that step in `tex` (LaTeX without $ signs). Check every number with `calculate` first.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        title: { type: "string", description: "What is being solved, e.g. 'Differentiate x^2 sin x'." },
+        steps: {
+          type: "array",
+          description: "2–10 steps, in order.",
+          items: {
+            type: "object",
+            properties: {
+              text: { type: "string", description: "One short sentence: what this step does and why." },
+              tex: { type: "string", description: "The maths for this step, LaTeX without $ (optional)." },
+            },
+            required: ["text"],
+          },
+        },
+        answer: { type: "string", description: "The final result, shown at the end (omit for homework)." },
+      },
+      required: ["title", "steps"],
+    },
+  },
 ];
 
 export async function runTutorTool(name: string, input: unknown): Promise<ToolResult> {
@@ -302,6 +391,7 @@ export async function runTutorTool(name: string, input: unknown): Promise<ToolRe
   if (name === "lookup_constant") return lookupConstant(input);
   if (name === "plot_function") return plotFunction(input);
   if (name === "make_quiz") return makeQuiz(input);
+  if (name === "show_steps") return showSteps(input);
   return { content: `Unknown tool: ${name}`, isError: true };
 }
 
@@ -323,6 +413,8 @@ export function describeToolEvent(ev: ToolEvent): string {
   if (ev.name === "plot_function")
     return ev.isError ? `tried to plot ${input.expression ?? ""}` : `plotted y = ${input.expression}`;
   if (ev.name === "make_quiz") return ev.isError ? "tried to make a quiz" : "made a quiz";
+  if (ev.name === "show_steps")
+    return ev.isError ? "tried to draw the steps" : "drew the steps on the whiteboard";
   return ev.name;
 }
 

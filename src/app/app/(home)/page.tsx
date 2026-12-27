@@ -7,6 +7,8 @@ import { CharacterCard } from "@/components/CharacterCard";
 import { CheckInCard } from "@/components/engage/CheckInCard";
 import { TodayLesson } from "@/components/engage/TodayLesson";
 import { WhatsNew } from "@/components/engage/WhatsNew";
+import { MistakesDue } from "@/components/engage/MistakesDue";
+import { dueMistakeCount } from "@/lib/tutor/mistakes";
 import { todayStep } from "@/lib/tutor/path-planner";
 import { LiveOnSippa, TrustStrip } from "@/components/engage/SocialProof";
 import { MomentCard } from "@/components/engage/MomentCard";
@@ -45,7 +47,7 @@ export default async function HomePage() {
   const admin = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);
   const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
-  const [hot, trending, rows, checkins, moments, proof, step] = await Promise.all([
+  const [hot, trending, rows, checkins, moments, proof, step, mistakesDue] = await Promise.all([
     listCharacters({ sort: "popular", limit: 3 }, adult, audience).then(withChatCounts),
     listCharacters({ sort: showUsageStats ? "trending" : "new", limit: 3 }, adult, audience).then(
       withChatCounts,
@@ -68,6 +70,7 @@ export default async function HomePage() {
     viewer && adult
       ? todayStep(viewer.user.id, { generate: false, admin }).catch(() => null)
       : Promise.resolve(null),
+    viewer && adult ? dueMistakeCount(admin, viewer.user.id) : Promise.resolve(0),
   ]);
   const collections = rows as (Collection & { items: CharacterSummary[] })[];
   const todayRow = checkins.data?.find((r) => r.day === today);
@@ -128,6 +131,8 @@ export default async function HomePage() {
       {viewer && adult && <WhatsNew placed={Boolean(viewer.profile?.placed_at)} />}
 
       {viewer && adult && <TodayLesson step={step} streak={streak} />}
+
+      {viewer && adult && <MistakesDue count={mistakesDue} />}
 
       {viewer && <CheckInCard streak={streak} claimedToday={Boolean(todayRow)} />}
 

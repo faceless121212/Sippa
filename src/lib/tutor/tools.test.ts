@@ -100,6 +100,7 @@ describe("tool plumbing", () => {
       "lookup_constant",
       "plot_function",
       "make_quiz",
+      "show_steps",
     ]);
     for (const t of TUTOR_TOOLS) expect(t.input_schema.required?.length).toBeGreaterThan(0);
   });

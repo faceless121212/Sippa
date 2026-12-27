@@ -2,6 +2,8 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { loadLearner } from "@/lib/tutor/learner";
 import type { TopicRow } from "@/lib/tutor/learner-model";
+import { recordMistakes, type MistakeInput } from "@/lib/tutor/mistakes";
+import { ITEM_BY_ID } from "./items";
 import type { PlacementResult, StepInput } from "./session";
 
 /**
@@ -11,7 +13,7 @@ import type { PlacementResult, StepInput } from "./session";
  */
 export async function savePlacement(
   userId: string,
-  input: Pick<StepInput, "goal" | "exam" | "subject">,
+  input: Pick<StepInput, "goal" | "exam" | "subject"> & { answers?: StepInput["answers"] },
   result: PlacementResult,
 ): Promise<void> {
   const admin = createAdminClient();
@@ -51,4 +53,25 @@ export async function savePlacement(
     .eq("id", userId);
   // Before migration 0017 the columns don't exist; the learner model is still saved.
   if (error) console.error("placement profile:", error.message);
+  // Mistake notebook: questions missed at or below their level are real gaps, not stretch items.
+  await recordMistakes(userId, placementMistakes(input.answers ?? [], result), { admin });
+}
+
+/** Wrong answers on items no harder than the learner's estimated level, at most five. */
+export function placementMistakes(answers: StepInput["answers"], result: PlacementResult): MistakeInput[] {
+  const out: MistakeInput[] = [];
+  for (const a of answers) {
+    const item = ITEM_BY_ID.get(a.id);
+    if (!item || item.subject !== result.subject || a.choice === item.answer || item.b > result.theta)
+      continue;
+    out.push({
+      subject: item.subject,
+      topic: item.topic,
+      question: item.stem,
+      wrong: a.choice >= 0 ? (item.options[a.choice] ?? null) : "I don't know",
+      correct: item.options[item.answer],
+      source: "placement",
+    });
+  }
+  return out.slice(0, 5);
 }

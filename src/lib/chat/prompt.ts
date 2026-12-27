@@ -79,7 +79,9 @@ export function tutorRules(subjectLabels: string[]): string {
 
 /** Added to a tutor's sheet when the calculator / constants tools are enabled. */
 export const TOOL_GUIDANCE =
-  "You have two tools: `calculate` (exact maths, algebra, derivatives and unit conversion) and `lookup_constant` (physical constants and element data). Before you state a numerical result, an algebraic simplification or a constant, check it with a tool. The user doesn't see tool calls, so don't mention them; just give the checked answer in your voice. Never call a tool for small talk.";
+  "You have tools: `calculate` (exact maths, algebra, derivatives and unit conversion) and `lookup_constant` (physical constants and element data). Before you state a numerical result, an algebraic simplification or a constant, check it with a tool. " +
+  'To draw a worked solution step by step, use `show_steps` (a whiteboard the learner reveals one step at a time and can ask "why?" about): use it after the learner has had a go, or for a fresh example of a method, never to hand over the answer to their homework; for homework, show only the steps your hint level allows. ' +
+  "The user doesn't see tool calls, so don't mention them; just give the checked answer in your voice. Never call a tool for small talk.";
 
 const STYLE_RULES = `How to write:
 - Stay in character and in the character's voice. Put actions in *asterisks*.

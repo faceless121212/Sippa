@@ -8,7 +8,7 @@ import { TUTOR_TOOLS, type ToolEvent } from "./tools";
 export type HarnessStage = "reading" | "planning" | "teaching" | "checking" | "done";
 
 export const INTENTS = ["explain", "solve", "practice", "review", "chat"] as const;
-const TOOL_NAMES = ["calculate", "lookup_constant", "plot_function", "make_quiz"] as const;
+const TOOL_NAMES = ["calculate", "lookup_constant", "plot_function", "make_quiz", "show_steps"] as const;
 
 export const LessonPlanSchema = z.object({
   intent: z.enum(INTENTS),
@@ -31,6 +31,17 @@ export const LessonPlanSchema = z.object({
     .min(0)
     .max(3)
     .describe("Hint ladder for homework: 0 nudge, 1 hint, 2 method, 3 one worked step. 0 when not homework."),
+  student_error: z
+    .object({
+      topic: z.string().describe("1–4 words, lower case."),
+      wrong: z.string().describe("What the learner said or did that is wrong, briefly."),
+      correct: z.string().describe("The right answer or method, in one or two sentences."),
+    })
+    .nullable()
+    .optional()
+    .describe(
+      "Only when the learner's latest message states a wrong answer, step or belief (for the mistake notebook). Null otherwise; a question is not an error.",
+    ),
 });
 export type LessonPlan = z.infer<typeof LessonPlanSchema>;
 
@@ -94,6 +105,8 @@ const QUANTITATIVE =
 export function shouldVerify(plan: LessonPlan | null, userText: string): boolean {
   // Homework is always checked: for wrong facts and for giving the answer away.
   if (plan?.homework) return true;
+  // A worked solution on the whiteboard is shown as-is, so it is always checked first.
+  if (plan?.tools.includes("show_steps")) return true;
   if (plan) return plan.verify && plan.intent !== "chat";
   return QUANTITATIVE.test(userText);
 }
@@ -145,6 +158,11 @@ export function toolLogForChecker(tools: ToolEvent[]): string {
           (o, i) => `${i === q.answerIndex ? "*" : " "} ${String.fromCharCode(65 + i)}. ${o}`,
         );
         return `make_quiz (shown as a card; * marks the answer):\n${q.question}\n${opts.join("\n")}\nExplanation: ${q.explanation}`;
+      }
+      if (t.data?.kind === "steps") {
+        const st = t.data;
+        const lines = st.steps.map((x, i) => `${i + 1}. ${x.text}${x.tex ? `  [${x.tex}]` : ""}`);
+        return `show_steps (whiteboard shown to the learner, check every step and that it doesn't give away homework):\n${st.title}\n${lines.join("\n")}${st.answer ? `\nAnswer shown: ${st.answer}` : ""}`;
       }
       return `${t.name}(${JSON.stringify(t.input)}) → ${t.isError ? "ERROR " : ""}${t.output}`;
     })
