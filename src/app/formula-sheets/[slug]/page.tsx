@@ -14,6 +14,7 @@ import {
   formulaSheetSlugs,
   getFormulaSheet,
 } from "@/content/formula-sheets";
+import { examForSheet } from "@/lib/exam/exams";
 import { formulaHtml, formulaSheetJsonLd } from "@/lib/formula-sheets/render";
 import { appUrl } from "@/lib/paths";
 import { jsonLd, socialMeta } from "@/lib/seo";
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function FormulaSheetPage({ params }: Props) {
   const s = getFormulaSheet((await params).slug);
   if (!s) notFound();
+  const exam = examForSheet(s.slug);
   const guides = s.relatedGuides.map(getGuide).filter((g) => g !== undefined);
   const others = formulaSheets.filter((o) => o.slug !== s.slug);
   const updated = new Date(`${s.updated}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -76,6 +78,11 @@ export default async function FormulaSheetPage({ params }: Props) {
           <a href={formulaSheetPdf(s.slug)} download className={buttonClass({})}>
             Download the free PDF
           </a>
+          {exam && (
+            <a href={appUrl(`/app/exam?e=${exam.id}`)} className={buttonClass({ variant: "secondary" })}>
+              Take a timed practice paper
+            </a>
+          )}
           <a href={appUrl(`/app/c/${s.tutor.id}`)} className={buttonClass({ variant: "ghost" })}>
             Practise these with {s.tutor.name}
           </a>

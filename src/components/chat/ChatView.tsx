@@ -282,7 +282,7 @@ export function ChatView(props: Props) {
     inputRef.current?.focus();
   }, []);
 
-  /** Sends a voice transcript as-is (voice mode), keeping any typed draft and photo. */
+  /** Sends text as-is (a voice transcript, or a whiteboard "Why?" tap), keeping any typed draft and photo. */
   const sendText = (text: string) => {
     if (!text.trim() || busy) return;
     run(
@@ -543,7 +543,7 @@ export function ChatView(props: Props) {
                           <MessageText text={m.content} />
                         )}
                       </div>
-                      {m.cards?.length ? <TutorCards cards={m.cards} /> : null}
+                      {m.cards?.length ? <TutorCards cards={m.cards} onAsk={sendText} /> : null}
                       {m.checks?.length || m.verified ? (
                         <ToolChecks checks={m.checks ?? []} verified={m.verified} />
                       ) : null}

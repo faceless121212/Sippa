@@ -11,19 +11,15 @@ import { loadMemories, rememberFromMessage } from "./memory";
 import { isStemCharacter, subjectsOf } from "@/config/subjects";
 import { learnerNote } from "@/lib/tutor/learner-model";
 import { loadLearner, observeExchange } from "@/lib/tutor/learner";
-import {
-  describeToolEvent,
-  tutorToolkit,
-  type PlotData,
-  type QuizData,
-  type ToolEvent,
-} from "@/lib/tutor/tools";
+import { describeToolEvent, tutorToolkit, type ToolEvent } from "@/lib/tutor/tools";
 import { runHarness, type HarnessResult } from "@/lib/tutor/harness";
 import { costUsd } from "@/lib/tutor/usage";
 import { reviewNote } from "@/lib/tutor/srs";
 import { todayNote, todayStep } from "@/lib/tutor/path-planner";
 import { difficultyNote } from "@/lib/tutor/difficulty";
+import { dueMistakesNote, openMistakes, recordMistakes } from "@/lib/tutor/mistakes";
 import {
+  PHOTO_MARKER,
   recallNote,
   withImageOnLastUser,
   type HarnessStage,
@@ -225,7 +221,7 @@ type Event =
   | { t: "user"; id: number; content?: string }
   | { t: "d"; v: string }
   /** A tutor tool call finished (calculator, constants), shown as a small "checked" line. */
-  | { t: "tool"; name: string; label: string; ok: boolean; data?: PlotData | QuizData }
+  | { t: "tool"; name: string; label: string; ok: boolean; data?: ToolEvent["data"] }
   /** Multi-agent tutor progress: planning → teaching → checking → done. */
   | { t: "stage"; stage: HarnessStage }
   | { t: "done"; id: number; remaining: number | null; xp?: number }
@@ -526,6 +522,26 @@ export async function streamReply(
         if (harness) {
           const h = harness;
           after(() => saveTrace(ctx, saved?.id ?? null, h).catch((e) => console.error("trace:", e)));
+          // Mistake notebook: the planner flagged a wrong answer or belief in the learner's message.
+          const err = h.trace.plan?.student_error;
+          if (err && subjectIds[0])
+            after(() =>
+              recordMistakes(
+                ctx.userId,
+                [
+                  {
+                    subject: subjectIds[0],
+                    topic: err.topic || h.trace.plan?.topic || "general",
+                    question: opts.lastUserText.replace(PHOTO_MARKER, "").trim(),
+                    wrong: err.wrong,
+                    correct: err.correct,
+                    source: h.trace.plan?.homework ? "homework" : "checker",
+                    chatId: ctx.chat.id,
+                  },
+                ],
+                { admin: ctx.admin },
+              ),
+            );
         }
         await ctx.admin.rpc("bump_character_messages", { p_character: ctx.character.id });
         const { data: xp } = await ctx.admin.rpc("add_bond_xp", {
@@ -602,10 +618,10 @@ async function lastLadderStep(ctx: ChatContext): Promise<number | null> {
   return plan?.homework && typeof plan.ladder_step === "number" ? plan.ladder_step : null;
 }
 
-/** Today's planned lesson and recent "too easy / too hard" taps, as planner notes. Never blocks a reply. */
+/** Today's planned lesson, recent "too easy / too hard" taps and due mistakes, as planner notes. Never blocks a reply. */
 async function loadPlannerExtras(ctx: ChatContext): Promise<string[]> {
   const subjects = subjectsOf(ctx.character.tags ?? []).map((s) => s.id);
-  const [step, taps] = await Promise.all([
+  const [step, taps, mistakes] = await Promise.all([
     todayStep(ctx.userId, { generate: false, admin: ctx.admin }).catch(() => null),
     ctx.admin
       .from("difficulty_feedback")
@@ -614,8 +630,11 @@ async function loadPlannerExtras(ctx: ChatContext): Promise<string[]> {
       .order("created_at", { ascending: false })
       .limit(10)
       .then(({ data }) => (data ?? []) as { level: "easy" | "hard"; created_at: string }[]),
+    openMistakes(ctx.admin, ctx.userId, 30),
   ]);
-  return [todayNote(step, subjects), difficultyNote(taps)].filter((x): x is string => Boolean(x));
+  return [todayNote(step, subjects), difficultyNote(taps), dueMistakesNote(mistakes, subjects)].filter(
+    (x): x is string => Boolean(x),
+  );
 }
 
 /** One row per tutor reply for the harness dashboard; a sampled audit fills in its verdict later. */
