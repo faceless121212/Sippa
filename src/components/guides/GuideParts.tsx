@@ -20,8 +20,9 @@ export function GuideHeader() {
         <Link href="/blog" className="hover:text-primary-ink text-sm font-semibold">
           Blog
         </Link>
-        <Link href={appUrl(signupHref())} className={buttonClass({ size: "sm", className: "ml-auto" })}>
-          Try an AI tutor free
+        <Link href={appUrl(signupHref())} className={buttonClass({ size: "sm", className: "ml-auto whitespace-nowrap" })}>
+          <span className="sm:hidden">Try free</span>
+          <span className="hidden sm:inline">Try an AI tutor free</span>
         </Link>
       </div>
     </header>

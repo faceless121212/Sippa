@@ -132,7 +132,7 @@ function PlanCard({
       <p className="mt-1 min-h-5 text-sm font-semibold">{note}</p>
       <ul className="mt-6 flex flex-1 flex-col gap-3">
         {/* Three lines per plan — the full list is on the Plus page. */}
-        {features.slice(0, 3).map((f) => (
+        {features.slice(0, 5).map((f) => (
           <li key={f} className="flex gap-2 font-semibold">
             <Check className="text-primary-ink mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             {f}

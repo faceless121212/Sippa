@@ -20,7 +20,7 @@ const SECTIONS = [
     link: "Chats",
     ready: (p: import("@playwright/test").Page) => p.getByRole("heading", { level: 1, name: "Chats" }),
   },
-  { link: "Create", ready: (p: import("@playwright/test").Page) => p.getByRole("heading", { level: 1 }) },
+  { link: "Custom tutor", ready: (p: import("@playwright/test").Page) => p.getByRole("heading", { level: 1 }) },
   {
     link: "Profile",
     ready: (p: import("@playwright/test").Page) => p.getByRole("switch", { name: "Tutors can message me" }),
