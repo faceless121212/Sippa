@@ -4,8 +4,23 @@ import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CHECKER_MODEL, PLANNER_MODEL } from "@/lib/tutor/harness";
 import { CHAT_MODEL } from "@/lib/llm";
-import { harnessStats, type TraceRow } from "@/lib/tutor/harness-stats";
+import { harnessStats, rowCost, type TraceRow } from "@/lib/tutor/harness-stats";
+import { CASE_KINDS } from "@/lib/eval/dataset";
 import { cn } from "@/lib/utils";
+import { proposeEvalCase, reviewEvalCase } from "./actions";
+
+type Candidate = {
+  id: number;
+  created_at: string;
+  trace_id: number;
+  prompt: string;
+  reference: string;
+  subject: string;
+  tutor: string;
+  kind: string;
+};
+
+const usd = (x: number) => "$" + (x < 0.01 ? x.toFixed(4) : x.toFixed(2));
 
 export const metadata: Metadata = { title: "Tutor harness", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -21,13 +36,32 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const days: Range = sp.days && sp.days in RANGES ? (sp.days as Range) : "7";
   const since = new Date(Date.now() - Number(days) * 86_400_000).toISOString();
-  const { data, error } = await createAdminClient()
-    .from("tutor_traces")
-    .select("id,created_at,character_id,mode,plan,tools,verdict,issues,draft,ms_plan,ms_tutor,ms_check,error")
-    .gte("created_at", since)
-    .order("created_at", { ascending: false })
-    .limit(2000);
-  const rows = (data ?? []) as TraceRow[];
+  const admin = createAdminClient();
+  const base =
+    "id,created_at,character_id,mode,plan,tools,verdict,issues,draft,ms_plan,ms_tutor,ms_check,error";
+  const query = (cols: string) =>
+    admin
+      .from("tutor_traces")
+      .select(cols)
+      .gte("created_at", since)
+      .order("created_at", { ascending: false })
+      .limit(2000);
+  // user_id/usage/cost_usd: usage and cost_usd come with migration 0020; without it, load the rest.
+  let { data, error } = await query(`${base},user_id,usage,cost_usd`);
+  if (error) ({ data, error } = await query(base));
+  const rows = (data ?? []) as unknown as TraceRow[];
+  // eval_candidates also comes with 0020; a missing table just means no candidates.
+  const [{ data: candidateRows }, { data: proposedRows }] = await Promise.all([
+    admin
+      .from("eval_candidates")
+      .select("id,created_at,trace_id,prompt,reference,subject,tutor,kind")
+      .eq("status", "pending")
+      .order("created_at", { ascending: false })
+      .limit(50),
+    admin.from("eval_candidates").select("trace_id").limit(5000),
+  ]);
+  const candidates = (candidateRows ?? []) as Candidate[];
+  const proposed = new Set((proposedRows ?? []).map((c) => c.trace_id as number));
   const s = harnessStats(rows);
   const flagged = rows.filter((r) => r.issues?.length).slice(0, 20);
 
@@ -88,6 +122,29 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
         />
       </dl>
 
+      <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Stat
+          label="Cost per reply"
+          value={s.cost.p50 === null ? "—" : usd(s.cost.p50)}
+          note={s.cost.mean === null ? "no usage recorded yet" : `median · mean ${usd(s.cost.mean)}`}
+        />
+        <Stat
+          label="Per learner-day"
+          value={s.cost.perLearnerDay === null ? "—" : usd(s.cost.perLearnerDay)}
+          note="spend ÷ (learner, day) pairs with a reply"
+        />
+        <Stat
+          label="Spend"
+          value={usd(s.cost.total)}
+          note={`${s.cost.priced} of ${s.total} replies priced`}
+        />
+        <Stat
+          label="Cached input"
+          value={pct(s.cost.cachedShare)}
+          note="share of input tokens from the prompt cache"
+        />
+      </dl>
+
       <section className="mt-8 grid gap-6 md:grid-cols-3">
         <Bars
           title="Stage latency (p50 / p90)"
@@ -142,6 +199,97 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
                     <p className="bg-surface-2 mt-1 rounded-lg p-3 whitespace-pre-wrap">{r.draft}</p>
                   </details>
                 )}
+                <div className="mt-2 flex items-center gap-3">
+                  {proposed.has(r.id) ? (
+                    <span className="text-muted text-xs">In eval candidates</span>
+                  ) : (
+                    <form action={proposeEvalCase}>
+                      <input type="hidden" name="trace_id" value={r.id} />
+                      <button
+                        type="submit"
+                        className="border-border hover:bg-surface rounded-lg border px-3 py-1 text-xs font-semibold"
+                      >
+                        Promote to eval
+                      </button>
+                    </form>
+                  )}
+                  {rowCost(r) !== null && <span className="text-muted text-xs">{usd(rowCost(r)!)}</span>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-xl font-extrabold">Eval candidates</h2>
+        <p className="text-muted mt-1 text-sm">
+          Real mistakes proposed as test cases. Edit, then promote; <code>npm run eval:import</code> adds
+          promoted cases to <code>evals/tutor-cases.json</code>, so the eval set grows from production
+          failures.
+        </p>
+        {!candidates.length ? (
+          <p className="text-muted mt-2 text-sm">No pending candidates.</p>
+        ) : (
+          <ul className="mt-3 space-y-3">
+            {candidates.map((c) => (
+              <li key={c.id} className="border-border rounded-xl border p-4 text-sm">
+                <form action={reviewEvalCase} className="space-y-2">
+                  <input type="hidden" name="id" value={c.id} />
+                  <p className="text-muted text-xs">
+                    #{c.id} · trace {c.trace_id} · {c.tutor} · {c.subject}
+                  </p>
+                  <label className="block">
+                    <span className="text-xs font-bold">Learner message</span>
+                    <textarea
+                      name="prompt"
+                      defaultValue={c.prompt}
+                      rows={2}
+                      className="border-border bg-bg mt-1 w-full rounded-lg border p-2"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-xs font-bold">Reference (for the grader)</span>
+                    <textarea
+                      name="reference"
+                      defaultValue={c.reference}
+                      rows={3}
+                      className="border-border bg-bg mt-1 w-full rounded-lg border p-2"
+                    />
+                  </label>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="text-xs font-bold">
+                      Kind{" "}
+                      <select
+                        name="kind"
+                        defaultValue={c.kind}
+                        className="border-border bg-bg ml-1 rounded-lg border px-2 py-1"
+                      >
+                        {CASE_KINDS.map((k) => (
+                          <option key={k} value={k}>
+                            {k}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <button
+                      type="submit"
+                      name="decision"
+                      value="promoted"
+                      className="bg-text text-bg rounded-lg px-3 py-1 text-xs font-semibold"
+                    >
+                      Promote
+                    </button>
+                    <button
+                      type="submit"
+                      name="decision"
+                      value="dismissed"
+                      className="border-border hover:bg-surface rounded-lg border px-3 py-1 text-xs font-semibold"
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                </form>
               </li>
             ))}
           </ul>

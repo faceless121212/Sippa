@@ -7,6 +7,7 @@ import { Logo } from "../Logo";
 
 const learn = [
   { href: "/guides", label: "All guides" },
+  { href: "/formula-sheets", label: "Free formula sheets" },
   { href: "/guides/brilliant-review", label: "Brilliant review" },
   { href: "/guides/best-ai-for-math", label: "Best AI for math" },
   { href: "/guides/ai-for-learning", label: "How to learn with AI" },

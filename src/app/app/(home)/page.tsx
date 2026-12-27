@@ -5,6 +5,8 @@ import { subjects } from "@/config/subjects";
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { CharacterCard } from "@/components/CharacterCard";
 import { CheckInCard } from "@/components/engage/CheckInCard";
+import { TodayLesson } from "@/components/engage/TodayLesson";
+import { todayStep } from "@/lib/tutor/path-planner";
 import { LiveOnSippa, TrustStrip } from "@/components/engage/SocialProof";
 import { MomentCard } from "@/components/engage/MomentCard";
 import { getFeed } from "@/lib/moments";
@@ -13,7 +15,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { HouseAd } from "@/components/billing/HouseAd";
 import { BrandIcon } from "@/components/BrandIcon";
 import { buttonClass } from "@/components/ui/button";
-import { getViewer, viewerIsAdult } from "@/lib/auth";
+import { getViewer, audienceOf, viewerIsAdult } from "@/lib/auth";
 import { cachedChatCounts, listCharacters, type CharacterSummary, type ExploreQuery } from "@/lib/characters";
 import { exploreHref } from "@/lib/explore-params";
 import { isPaid, showUsageStats } from "@/config/site";
@@ -36,17 +38,20 @@ const COLLECTIONS: Collection[] = [
 export default async function HomePage() {
   const viewer = await getViewer();
   const adult = viewerIsAdult(viewer);
+  const audience = audienceOf(viewer);
 
   // Everything on Home loads in one parallel round.
   const admin = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);
   const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
-  const [hot, trending, rows, checkins, moments, proof] = await Promise.all([
-    listCharacters({ sort: "popular", limit: 3 }, adult).then(withChatCounts),
-    listCharacters({ sort: showUsageStats ? "trending" : "new", limit: 3 }, adult).then(withChatCounts),
+  const [hot, trending, rows, checkins, moments, proof, step] = await Promise.all([
+    listCharacters({ sort: "popular", limit: 3 }, adult, audience).then(withChatCounts),
+    listCharacters({ sort: showUsageStats ? "trending" : "new", limit: 3 }, adult, audience).then(
+      withChatCounts,
+    ),
     Promise.all(
       COLLECTIONS.filter((c) => adult || !c.adultsOnly).map((c) =>
-        listCharacters({ ...c.query, limit: 8 }, adult).then((items) => ({ ...c, items })),
+        listCharacters({ ...c.query, limit: 8 }, adult, audience).then((items) => ({ ...c, items })),
       ),
     ),
     viewer
@@ -58,6 +63,10 @@ export default async function HomePage() {
       : Promise.resolve({ data: null }),
     getFeed(viewer ? { userId: viewer.user.id, adult } : null, 4),
     getSocialProof(adult),
+    // Today's Daily 5. Never generates here: Home must not wait on the path planner.
+    viewer && adult
+      ? todayStep(viewer.user.id, { generate: false, admin }).catch(() => null)
+      : Promise.resolve(null),
   ]);
   const collections = rows as (Collection & { items: CharacterSummary[] })[];
   const todayRow = checkins.data?.find((r) => r.day === today);
@@ -114,6 +123,8 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {viewer && adult && <TodayLesson step={step} streak={streak} />}
 
       {viewer && <CheckInCard streak={streak} claimedToday={Boolean(todayRow)} />}
 

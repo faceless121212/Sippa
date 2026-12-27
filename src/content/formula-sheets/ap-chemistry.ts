@@ -1,0 +1,330 @@
+import type { FormulaSheet } from "./types";
+
+export const apChemistry: FormulaSheet = {
+  slug: "ap-chemistry-formula-sheet",
+  title: "AP Chemistry Formula Sheet (Free PDF, Equations and Constants Explained)",
+  seoTitle: "AP Chemistry Formula Sheet: Free PDF + Explanations",
+  description:
+    "Every AP Chemistry equation and constant in one free PDF: gases, kinetics, equilibrium, acids and bases, thermodynamics and electrochemistry, explained.",
+  exam: "AP Chemistry",
+  board: "College Board · United States",
+  keyword: "ap chemistry formula sheet",
+  keywords: [
+    "ap chem formula sheet",
+    "ap chemistry equation sheet",
+    "ap chemistry equations",
+    "ap chemistry reference sheet",
+  ],
+  updated: "2026-12-26",
+  dek: "The equations and constants you get on exam day, what each symbol means and when to use it, plus the relationships the sheet assumes you already know.",
+  tutor: { id: "dmitri-mendeleev", name: "Dmitri Mendeleev" },
+  sections: [
+    {
+      title: "Constants",
+      formulas: [
+        {
+          name: "Avogadro's number",
+          tex: String.raw`N_A = 6.022 \times 10^{23}\ \text{mol}^{-1}`,
+          use: "Converting between particles and moles.",
+          given: true,
+        },
+        {
+          name: "Gas constant",
+          tex: String.raw`\begin{gathered} R = 8.314\ \tfrac{\text{J}}{\text{mol}\,\text{K}} = 0.08206\ \tfrac{\text{L}\,\text{atm}}{\text{mol}\,\text{K}} \\ = 62.36\ \tfrac{\text{L}\,\text{torr}}{\text{mol}\,\text{K}} \end{gathered}`,
+          use: "Pick the value whose units match the problem.",
+          given: true,
+        },
+        {
+          name: "Planck's constant and the speed of light",
+          tex: String.raw`h = 6.626 \times 10^{-34}\ \text{J}\,\text{s},\qquad c = 2.998 \times 10^{8}\ \text{m/s}`,
+          use: "Photon energy and wavelength.",
+          given: true,
+        },
+        {
+          name: "Faraday's constant",
+          tex: String.raw`F = 96{,}485\ \text{C per mole of electrons}`,
+          use: "Electrochemistry: charge and ΔG°.",
+          given: true,
+        },
+        {
+          name: "Water",
+          tex: String.raw`K_w = 1.0 \times 10^{-14}\ \text{at } 25\,^\circ\text{C}`,
+          use: "Relates [H⁺] and [OH⁻].",
+          given: true,
+        },
+      ],
+    },
+    {
+      title: "Atomic structure, moles and solutions",
+      formulas: [
+        {
+          name: "Photon energy",
+          tex: String.raw`E = h\nu`,
+          vars: "ν = frequency (s⁻¹)",
+          use: "Energy of one photon; emission and absorption spectra.",
+          given: true,
+        },
+        {
+          name: "Wave relation",
+          tex: String.raw`c = \lambda\nu`,
+          use: "Converting wavelength and frequency of light.",
+          given: true,
+        },
+        {
+          name: "Moles",
+          tex: String.raw`n = \frac{m}{M}`,
+          vars: "m = mass (g), M = molar mass (g/mol)",
+          use: "Grams to moles: the start of most stoichiometry.",
+          given: true,
+        },
+        { name: "Density", tex: String.raw`D = \frac{m}{V}`, use: "Mass per volume.", given: true },
+        {
+          name: "Molarity",
+          tex: String.raw`M = \frac{\text{moles of solute}}{\text{liters of solution}}`,
+          use: "Concentration of solutions; titrations.",
+          given: true,
+        },
+        {
+          name: "Dilution",
+          tex: String.raw`M_1 V_1 = M_2 V_2`,
+          use: "Making a dilute solution from a stock solution.",
+          given: false,
+        },
+        {
+          name: "Beer–Lambert law",
+          tex: String.raw`A = \varepsilon b c`,
+          vars: "A = absorbance, ε = molar absorptivity, b = path length, c = concentration",
+          use: "Spectrophotometry: absorbance is proportional to concentration.",
+          given: true,
+        },
+        {
+          name: "Percent yield",
+          tex: String.raw`\%\ \text{yield} = \frac{\text{actual yield}}{\text{theoretical yield}} \times 100`,
+          use: "How much product you actually got.",
+          given: false,
+        },
+      ],
+    },
+    {
+      title: "Gases",
+      formulas: [
+        {
+          name: "Ideal gas law",
+          tex: String.raw`PV = nRT`,
+          vars: "T in kelvin",
+          use: "Any ideal-gas calculation.",
+          given: true,
+        },
+        {
+          name: "Partial pressure (Dalton)",
+          tex: String.raw`P_A = P_{total} \times X_A,\qquad X_A = \frac{n_A}{n_{total}}`,
+          vars: "X = mole fraction",
+          use: "Gas mixtures; gas collected over water.",
+          given: true,
+        },
+        {
+          name: "Total pressure",
+          tex: String.raw`P_{total} = P_A + P_B + P_C + \cdots`,
+          use: "Adding partial pressures.",
+          given: true,
+        },
+        {
+          name: "Kinetic energy of a particle",
+          tex: String.raw`KE = \tfrac12 m v^2`,
+          use: "Kinetic molecular theory: average KE depends only on T.",
+          given: true,
+        },
+        {
+          name: "Kelvin",
+          tex: String.raw`K = {}^\circ\text{C} + 273`,
+          use: "Always convert temperature for gas laws.",
+          given: true,
+        },
+      ],
+    },
+    {
+      title: "Kinetics",
+      formulas: [
+        {
+          name: "Zero order integrated rate law",
+          tex: String.raw`[A]_t - [A]_0 = -kt`,
+          use: "[A] vs t is a straight line.",
+          given: true,
+        },
+        {
+          name: "First order integrated rate law",
+          tex: String.raw`\ln[A]_t - \ln[A]_0 = -kt`,
+          use: "ln[A] vs t is a straight line; radioactive decay.",
+          given: true,
+        },
+        {
+          name: "Second order integrated rate law",
+          tex: String.raw`\frac{1}{[A]_t} - \frac{1}{[A]_0} = kt`,
+          use: "1/[A] vs t is a straight line.",
+          given: true,
+        },
+        {
+          name: "First order half-life",
+          tex: String.raw`t_{1/2} = \frac{0.693}{k}`,
+          use: "Half-life is constant only for first order reactions.",
+          given: true,
+        },
+        {
+          name: "Rate law",
+          tex: String.raw`\text{rate} = k[A]^m[B]^n`,
+          vars: "m, n from experiment, not from coefficients (unless elementary)",
+          use: "Method of initial rates.",
+          given: false,
+        },
+      ],
+    },
+    {
+      title: "Equilibrium, acids and bases",
+      formulas: [
+        {
+          name: "Equilibrium constant",
+          tex: String.raw`K_c = \frac{[C]^c[D]^d}{[A]^a[B]^b}\ \text{ for } aA + bB \rightleftharpoons cC + dD`,
+          vars: "Leave out pure solids and liquids",
+          use: "Equilibrium concentrations; compare with Q to predict the shift.",
+          given: true,
+        },
+        {
+          name: "Pressure equilibrium constant",
+          tex: String.raw`K_p = \frac{(P_C)^c(P_D)^d}{(P_A)^a(P_B)^b}`,
+          use: "Gas-phase equilibria.",
+          given: true,
+        },
+        {
+          name: "Acid and base dissociation",
+          tex: String.raw`K_a = \frac{[\text{H}^+][\text{A}^-]}{[\text{HA}]},\qquad K_b = \frac{[\text{OH}^-][\text{HB}^+]}{[\text{B}]}`,
+          use: "Weak acid and weak base equilibria.",
+          given: true,
+        },
+        {
+          name: "Water and conjugate pairs",
+          tex: String.raw`K_w = [\text{H}^+][\text{OH}^-] = K_a \times K_b`,
+          use: "Kb of a conjugate base from Ka.",
+          given: true,
+        },
+        {
+          name: "pH and pOH",
+          tex: String.raw`\begin{gathered} \text{pH} = -\log[\text{H}^+],\qquad \text{pOH} = -\log[\text{OH}^-] \\ \text{pH} + \text{pOH} = 14 \end{gathered}`,
+          vars: "14 holds at 25 °C",
+          use: "Converting concentrations and pH.",
+          given: true,
+        },
+        {
+          name: "Henderson–Hasselbalch",
+          tex: String.raw`\text{pH} = \text{p}K_a + \log\frac{[\text{A}^-]}{[\text{HA}]}`,
+          use: "Buffer pH; at half-equivalence, pH = pKa.",
+          given: true,
+        },
+        {
+          name: "pKa",
+          tex: String.raw`\text{p}K_a = -\log K_a,\qquad \text{p}K_b = -\log K_b`,
+          use: "Comparing acid strengths.",
+          given: true,
+        },
+      ],
+    },
+    {
+      title: "Thermodynamics and electrochemistry",
+      formulas: [
+        {
+          name: "Heat",
+          tex: String.raw`q = m c \Delta T`,
+          vars: "c = specific heat (water: 4.18 J/g·°C)",
+          use: "Calorimetry.",
+          given: true,
+        },
+        {
+          name: "Enthalpy of reaction",
+          tex: String.raw`\begin{gathered} \Delta H^\circ_{rxn} = \sum \Delta H^\circ_f(\text{products}) \\ - \sum \Delta H^\circ_f(\text{reactants}) \end{gathered}`,
+          use: "From standard enthalpies of formation.",
+          given: true,
+        },
+        {
+          name: "Enthalpy from bond energies",
+          tex: String.raw`\Delta H \approx \sum(\text{bonds broken}) - \sum(\text{bonds formed})`,
+          use: "Estimating ΔH from average bond enthalpies.",
+          given: false,
+        },
+        {
+          name: "Entropy of reaction",
+          tex: String.raw`\Delta S^\circ_{rxn} = \sum S^\circ(\text{prod.}) - \sum S^\circ(\text{react.})`,
+          use: "From standard molar entropies.",
+          given: true,
+        },
+        {
+          name: "Gibbs free energy",
+          tex: String.raw`\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ`,
+          use: "Spontaneity: ΔG° < 0 is thermodynamically favorable.",
+          given: true,
+        },
+        {
+          name: "Free energy and K",
+          tex: String.raw`\Delta G^\circ = -RT\ln K`,
+          use: "K > 1 when ΔG° < 0.",
+          given: true,
+        },
+        {
+          name: "Free energy and cell potential",
+          tex: String.raw`\Delta G^\circ = -nFE^\circ`,
+          vars: "n = moles of electrons transferred",
+          use: "Galvanic cells have E° > 0.",
+          given: true,
+        },
+        {
+          name: "Current",
+          tex: String.raw`I = \frac{q}{t}`,
+          vars: "q = charge (C), t in s",
+          use: "Electrolysis: charge → moles of electrons → mass plated.",
+          given: true,
+        },
+        {
+          name: "Standard cell potential",
+          tex: String.raw`E^\circ_{cell} = E^\circ_{cathode} - E^\circ_{anode}`,
+          use: "From reduction potentials.",
+          given: false,
+        },
+      ],
+    },
+  ],
+  tips: [
+    "Match R to your units: 8.314 with joules, 0.08206 with liters and atmospheres.",
+    "Convert °C to K for gas laws, ΔG° = −RT ln K and Arrhenius-type reasoning.",
+    "Watch kJ vs J when combining ΔH° (kJ) and TΔS° (often J/K).",
+    "A periodic table and a table of standard reduction potentials come with the exam; use them.",
+  ],
+  faq: [
+    {
+      q: "Do you get a formula sheet on the AP Chemistry exam?",
+      a: "Yes. The College Board provides an equations and constants sheet, a periodic table and a table of standard reduction potentials for both sections.",
+    },
+    {
+      q: "Which AP Chemistry equations are not on the sheet?",
+      a: "Dilution (M₁V₁ = M₂V₂), percent yield, rate laws from initial-rate data, ΔH from bond energies and E°cell = E°cathode − E°anode are commonly used but you're expected to know them. They're marked 'Memorize' on this page.",
+    },
+    {
+      q: "Is a calculator allowed in AP Chemistry?",
+      a: "A scientific or graphing calculator is allowed, but the rules for each section have changed over the years, so check the College Board's AP calculator policy for the year you sit.",
+    },
+    {
+      q: "Is this the official AP Chemistry reference sheet?",
+      a: "No. It is our own compilation of the same equations and constants with explanations. Always check the College Board's current sheet before the exam.",
+    },
+    {
+      q: "What is the most important formula in AP Chemistry?",
+      a: "There isn't one, but n = m/M (grams to moles) appears in almost every stoichiometry, gas, solution and thermochemistry problem, so make it automatic.",
+    },
+  ],
+  relatedGuides: [
+    "how-to-calculate-molarity",
+    "what-is-ph",
+    "what-is-a-buffer-in-chemistry",
+    "what-is-stoichiometry",
+    "limiting-reactant",
+    "how-to-find-percent-yield",
+    "what-is-thermodynamics",
+  ],
+};

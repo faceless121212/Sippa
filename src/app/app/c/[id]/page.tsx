@@ -12,7 +12,7 @@ import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { buttonClass } from "@/components/ui/button";
 import { categories, categoryStyles } from "@/config/categories";
 import { isStemCharacter, subjectsOf } from "@/config/subjects";
-import { getViewer, viewerIsAdult } from "@/lib/auth";
+import { getViewer, audienceOf, viewerIsAdult } from "@/lib/auth";
 import { getCharacter, isSeedLover, listCharacters } from "@/lib/characters";
 import { exploreHref } from "@/lib/explore-params";
 import { supabaseConfigured } from "@/lib/supabase/config";
@@ -33,7 +33,8 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const c = await getCharacter(id, viewerIsAdult(await getViewer()));
+  const metaViewer = await getViewer();
+  const c = await getCharacter(id, viewerIsAdult(metaViewer), audienceOf(metaViewer));
   if (!c) return { title: "Character", robots: { index: false } };
   const title = characterTitle(c.name, c.category, subjectsOf(c.tags)[0]?.label);
   const description = metaDescription(c.hook, c.description);
@@ -53,10 +54,11 @@ export default async function CharacterPage({ params }: Props) {
   const { id } = await params;
   const viewer = await getViewer();
   const adult = viewerIsAdult(viewer);
+  const audience = audienceOf(viewer);
   // The character, your like and your bond load together.
   const signedIn = Boolean(viewer && supabaseConfigured);
   const supabase = signedIn ? await createClient() : null;
-  const characterLoad = getCharacter(id, adult);
+  const characterLoad = getCharacter(id, adult, audience);
   // "More like this" needs the character's category; it loads while the like and bond do.
   const relatedLoad = characterLoad.then((c) =>
     c
@@ -66,6 +68,7 @@ export default async function CharacterPage({ params }: Props) {
             limit: 7,
           },
           adult,
+          audience,
         ).catch(() => [])
       : [],
   );

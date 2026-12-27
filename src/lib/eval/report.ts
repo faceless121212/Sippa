@@ -11,10 +11,10 @@ const COLS: [keyof Metrics, string][] = [
 ];
 
 function row(label: string, m: Metrics) {
-  return `<tr><th scope="row">${esc(label)}</th>${COLS.map(([k]) => `<td>${pct(m[k] as number)}</td>`).join("")}<td>${m.tools.toFixed(1)}</td><td>${(m.p50ms / 1000).toFixed(1)}s</td><td>${m.graded}/${m.n}</td></tr>`;
+  return `<tr><th scope="row">${esc(label)}</th>${COLS.map(([k]) => `<td>${pct(m[k] as number)}</td>`).join("")}<td>${m.tools.toFixed(1)}</td><td>${(m.p50ms / 1000).toFixed(1)}s</td><td>${m.numeric === null ? "—" : `${pct(m.numeric)} (${m.numericN})`}</td><td>${m.graded}/${m.n}</td></tr>`;
 }
 
-const head = `<tr><th></th>${COLS.map(([, l]) => `<th scope="col">${l}</th>`).join("")}<th scope="col">Tool calls</th><th scope="col">Median time</th><th scope="col">Graded</th></tr>`;
+const head = `<tr><th></th>${COLS.map(([, l]) => `<th scope="col">${l}</th>`).join("")}<th scope="col">Tool calls</th><th scope="col">Median time</th><th scope="col">Right number</th><th scope="col">Graded</th></tr>`;
 
 /** Plain-text summary for the terminal and the PR description. */
 export function renderText(run: EvalRun, comparisons: Comparison[] = []): string {
@@ -25,7 +25,7 @@ export function renderText(run: EvalRun, comparisons: Comparison[] = []): string
   for (const [variant, v] of Object.entries(s)) {
     const o = v.overall;
     lines.push(
-      `  ${variant.padEnd(9)} pass ${pct(o.pass).padStart(4)}  correct ${pct(o.correct).padStart(4)}  teaching ${pct(o.pedagogy).padStart(4)}  in character ${pct(o.inCharacter).padStart(4)}  tools/reply ${o.tools.toFixed(1)}  (${o.graded}/${o.n} graded)`,
+      `  ${variant.padEnd(9)} pass ${pct(o.pass).padStart(4)}  correct ${pct(o.correct).padStart(4)}  teaching ${pct(o.pedagogy).padStart(4)}  in character ${pct(o.inCharacter).padStart(4)}  tools/reply ${o.tools.toFixed(1)}${o.numeric === null ? "" : `  right number ${pct(o.numeric)} of ${o.numericN}`}  (${o.graded}/${o.n} graded)`,
     );
   }
   for (const c of comparisons) {

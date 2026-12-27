@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   CHECK_TOOLS,
+  clampLadder,
+  homeworkMessageText,
+  looksLikeAttempt,
+  parseHomework,
+  PHOTO_MARKER,
+  recallNote,
+  withImageOnLastUser,
   CheckResultSchema,
   LessonPlanSchema,
   planBlock,
@@ -19,6 +26,8 @@ const plan: LessonPlan = {
   watch_for: ["forgets the inner derivative"],
   tools: ["make_quiz", "calculate", "make_quiz"],
   verify: true,
+  homework: false,
+  ladder_step: 0,
 };
 
 describe("routing", () => {
@@ -131,5 +140,99 @@ describe("make_quiz", () => {
       makeQuiz({ question: "Pick one", options: ["a", "A"], answer_index: 0, explanation: "Because." })
         .isError,
     ).toBe(true);
+  });
+});
+
+const hw: LessonPlan = { ...plan, intent: "solve", homework: true, ladder_step: 3, verify: false };
+
+describe("hint ladder", () => {
+  it("always verifies homework, even when the planner says not to", () => {
+    expect(shouldVerify(hw, "help")).toBe(true);
+  });
+  it("starts low on a new problem", () => {
+    expect(clampLadder(hw, null, "help me with this").ladder_step).toBe(1);
+    expect(clampLadder({ ...hw, ladder_step: 0 }, null, "help").ladder_step).toBe(0);
+  });
+  it("climbs one rung only after an attempt", () => {
+    expect(clampLadder(hw, 1, "I got x = 5 but it's wrong").ladder_step).toBe(2);
+    expect(clampLadder(hw, 1, "just tell me").ladder_step).toBe(1);
+    expect(clampLadder({ ...hw, ladder_step: 0 }, 2, "I got 7").ladder_step).toBe(0);
+  });
+  it("resets for non-homework replies", () => {
+    expect(clampLadder({ ...plan, ladder_step: 2 }, 2, "ok").ladder_step).toBe(0);
+  });
+  it("spots attempts", () => {
+    expect(looksLikeAttempt("I think it's the chain rule")).toBe(true);
+    expect(looksLikeAttempt("2x + 3")).toBe(true);
+    expect(looksLikeAttempt("can you just give me the answer")).toBe(false);
+  });
+  it("tells the tutor the rung, no final answer, and the first wrong line", () => {
+    const b = planBlock({ ...hw, ladder_step: 1 }, "mastery 40/100 over 3 sessions.");
+    expect(b).toContain("hint step 1 of 3");
+    expect(b).toContain("Do not state the final answer");
+    expect(b).toContain("FIRST line that goes wrong");
+    expect(b).toContain("What we know about this topic: mastery 40/100");
+    expect(planBlock(plan)).not.toContain("Homework");
+  });
+});
+
+describe("homework photos", () => {
+  const ex = {
+    readable: true,
+    subject: "math" as const,
+    problem_latex: "Solve \\(2x + 3 = 11\\)",
+    student_work_steps: ["2x = 14", "x = 7"],
+    question_asked: "Find x.",
+  };
+  it("saves the caption, problem and the learner's working as text", () => {
+    const t = homeworkMessageText("where did I go wrong?", ex);
+    expect(t.startsWith(`${PHOTO_MARKER} where did I go wrong?`)).toBe(true);
+    expect(t).toContain("Problem: Solve");
+    expect(t).toContain("Asked: Find x.");
+    expect(t).toContain("My working:\n1. 2x = 14\n2. x = 7");
+  });
+  it("says so when the photo can't be read, and when there's no working", () => {
+    expect(homeworkMessageText("", null)).toContain("couldn't read");
+    expect(homeworkMessageText("", { ...ex, readable: false })).toContain("couldn't read");
+    expect(homeworkMessageText("", { ...ex, student_work_steps: [] })).toContain("No working yet.");
+  });
+  it("caps long extractions", () => {
+    expect(homeworkMessageText("", { ...ex, problem_latex: "x".repeat(9000) }).length).toBeLessThanOrEqual(
+      3900,
+    );
+  });
+  it("treats malformed model output as unreadable", () => {
+    expect(parseHomework(ex)).toEqual(ex);
+    expect(parseHomework({ ...ex, subject: "history" })).toBeNull();
+    expect(parseHomework(null)).toBeNull();
+  });
+  it("puts the photo on the last user turn only", () => {
+    const img = { base64: "QUJD", mediaType: "image/jpeg" as const };
+    const out = withImageOnLastUser(
+      [
+        { role: "user", content: "first" },
+        { role: "assistant", content: "hi" },
+        { role: "user", content: "photo" },
+      ],
+      img,
+    );
+    expect(out[0].content).toBe("first");
+    const last = out[2].content as { type: string }[];
+    expect(last.map((b) => b.type)).toEqual(["image", "text"]);
+    expect(withImageOnLastUser([], img)).toEqual([]);
+  });
+});
+
+describe("recall", () => {
+  it("summarises mastery and recent mistakes", () => {
+    expect(recallNote(null)).toBeNull();
+    const n = recallNote({
+      mastery: 35,
+      mistakes: ["drops the minus sign", "a", "b", "c"],
+      observations: 1,
+    })!;
+    expect(n).toContain("mastery 35/100 over 1 session;");
+    expect(n).toContain("drops the minus sign | a | b");
+    expect(n).not.toContain("| c");
   });
 });

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CharacterGrid } from "@/components/app/CharacterGrid";
 import { subjectByTag, subjects } from "@/config/subjects";
 import { tutorsBySubject } from "@/data/landing";
-import { getViewer, viewerIsAdult } from "@/lib/auth";
+import { getViewer, audienceOf, viewerIsAdult } from "@/lib/auth";
 import { listCharacters, PAGE_SIZE } from "@/lib/characters";
 import { exploreHref, parseExploreParams, type ExploreParams } from "@/lib/explore-params";
 import { isIndexableExplore, socialMeta } from "@/lib/seo";
@@ -67,8 +67,9 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
   const params = parseExploreParams(await searchParams);
   const viewer = await getViewer();
   const adult = viewerIsAdult(viewer);
+  const audience = audienceOf(viewer);
 
-  const items = await listCharacters({ ...params, offset: 0, limit: PAGE_SIZE }, adult);
+  const items = await listCharacters({ ...params, offset: 0, limit: PAGE_SIZE }, adult, audience);
   const activeSubject = params.tag ? subjectByTag(params.tag) : undefined;
   const query = exploreHref(params).split("?")[1] ?? "";
 

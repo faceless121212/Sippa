@@ -40,6 +40,13 @@ export default function GuidesIndex() {
       <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">STEM learning guides</h1>
         <p className="text-muted mt-4 max-w-2xl text-lg">{description}</p>
+        <p className="mt-3 text-sm">
+          Revising for an exam? Get the{" "}
+          <Link href="/formula-sheets" className="font-semibold underline">
+            free formula sheets
+          </Link>{" "}
+          for AP, GCSE and A-level, with every formula explained.
+        </p>
         {SECTIONS.map((s) => {
           const list = guides.filter((g) => s.kinds.includes(g.kind));
           if (!list.length) return null;

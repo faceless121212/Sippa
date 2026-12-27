@@ -2,13 +2,17 @@
  * PLACEHOLDER legal copy. Must be reviewed and replaced by a lawyer once the
  * company entity and country are decided (see docs/DECISIONS.md #17).
  */
+import { siteConfig } from "@/config/site";
+
+const minAge = siteConfig.minimumAge;
+
 export const legalPages = {
   privacy: {
     title: "Privacy Policy",
     sections: [
       {
         heading: "What we collect",
-        body: "Your email address, date of birth (to confirm you're 18+), the characters you create and your chats. Waitlist sign-ups store only your email, consent and the date.",
+        body: `Your email address, date of birth (to confirm you're ${minAge}+), the characters you create and your chats. Waitlist sign-ups store only your email, consent and the date.`,
       },
       {
         heading: "How we use it",
@@ -29,7 +33,10 @@ export const legalPages = {
     sections: [
       {
         heading: "Who can use Sippa",
-        body: "You must be 18 or older. Accounts that give an under-18 date of birth are deleted immediately.",
+        body:
+          minAge >= 18
+            ? "You must be 18 or older. Accounts that give an under-18 date of birth are deleted immediately."
+            : `You must be ${minAge} or older. Accounts that give a date of birth under ${minAge} are deleted immediately. If you are under 18, you need a parent or guardian's permission to use Sippa, and your account is limited to Sippa's own tutors with strict content safety.`,
       },
       {
         heading: "Credits and Sippa Plus",

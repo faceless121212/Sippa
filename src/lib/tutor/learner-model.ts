@@ -1,4 +1,5 @@
 import type { SubjectId } from "@/config/subjects";
+import { schedule } from "./srs";
 
 /**
  * Learner model, pure part: how one observation of a tutoring exchange moves a
@@ -23,6 +24,9 @@ export type TopicRow = {
   mistakes: string[];
   observations: number;
   last_practiced: string;
+  /** Spaced repetition (./srs.ts): memory stability in days, and when the topic is next due. */
+  stability?: number;
+  due_at?: string;
 };
 
 export const START_MASTERY = 50;
@@ -68,6 +72,7 @@ export function applyObservation(row: TopicRow | null, obs: Observation, now = n
     mistakes,
     observations: base.observations + 1,
     last_practiced: now.toISOString(),
+    ...schedule(base.stability, obs.signal, now),
   };
 }
 

@@ -26,6 +26,16 @@ export const socialProof = {
  * address Vercel assigns (VERCEL_PROJECT_PRODUCTION_URL), then to localhost — so a blank
  * variable never breaks the build.
  */
+/**
+ * Youngest age allowed to sign up. 18 by default; set NEXT_PUBLIC_MIN_AGE (13–18) to open
+ * tutoring to teens. Under-18 users then get teen mode (see viewerIsTeen in lib/auth).
+ * Check local law (COPPA, GDPR-K/age of digital consent, parental consent) before lowering it.
+ */
+export function minimumAgeFrom(raw: string | undefined): number {
+  const n = Number(raw);
+  return Number.isInteger(n) && n >= 13 && n <= 18 ? n : 18;
+}
+
 function siteUrl(): string {
   const candidates = [
     process.env.NEXT_PUBLIC_SITE_URL,
@@ -48,7 +58,7 @@ export const siteConfig = {
   description:
     "AI tutors for math, physics, chemistry and computer science — learn step by step from Newton, Curie, Euler, Turing and more. Free to start.",
   url: siteUrl(),
-  minimumAge: 18,
+  minimumAge: minimumAgeFrom(process.env.NEXT_PUBLIC_MIN_AGE),
   loverMinimumCharacterAge: 21,
   freeCharacterCreations: 3,
   socials: [
@@ -93,17 +103,25 @@ export const planNames: Record<Plan, string> = { free: "Free", plus: "Sippa Plus
  */
 export const planFeatures: Record<Plan, string[]> = {
   free: [
-    "30 messages a day",
-    "3 free character creations",
-    "Tutors remember your progress",
-    "One light ad, never mid-chat",
+    "30 tutoring messages a day",
+    "Answers with numbers double-checked by a second AI tutor",
+    "Snap a photo of your homework: step-by-step hints, not just answers",
+    "A 5-minute daily lesson and a weekly plan built for you",
+    "Talk to your tutor out loud with voice mode",
+    "Progress tracking: tutors remember what you find hard",
+    "Free formula sheets for AP, GCSE and A-level",
+    "3 custom tutors · one light ad, never mid-chat",
   ],
-  plus: ["Unlimited messages", "Unlimited character creations", "300 credits a month", "No ads"],
+  plus: [
+    "Unlimited tutoring in maths, physics, chemistry and CS",
+    "Every tutor, every subject, as long as you need before an exam",
+    "No ads",
+    "300 credits a month · unlimited custom tutors",
+  ],
   ultra: [
     "Everything in Plus",
     "Longer memory: 150 facts and twice the chat context",
     "1,000 credits a month",
-    "Voice replies (coming soon)",
   ],
 };
 

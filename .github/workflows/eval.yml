@@ -1,0 +1,70 @@
+# Eval gate: changes to the tutor (harness, tools, prompt) or the eval set must keep the tutor good.
+# Always validates the dataset. With the repository secret ANTHROPIC_API_KEY set, it also runs the
+# multi-agent tutor and the single-agent tutor on every case, has a judge grade them, and fails the
+# PR if the multi-agent pass rate is below 85%. Without the secret the live run is skipped, not failed.
+name: Tutor eval
+
+on:
+  pull_request:
+    paths:
+      - "src/lib/tutor/**"
+      - "src/lib/chat/prompt.ts"
+      - "src/lib/llm.ts"
+      - "src/lib/eval/**"
+      - "scripts/eval.ts"
+      - "evals/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate the eval dataset
+        run: npm run eval -- --dry-run
+      - name: Run the eval (multi-agent vs single-agent)
+        id: live
+        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        run: |
+          set -o pipefail
+          npm run eval -- --harness --min 0.85 --concurrency 4 | tee eval-output.txt
+      - name: Note the skipped live run
+        if: ${{ env.ANTHROPIC_API_KEY == '' }}
+        run: |
+          echo "### Tutor eval" >> "$GITHUB_STEP_SUMMARY"
+          echo "Dataset valid. Live eval skipped: add the ANTHROPIC_API_KEY repository secret to run it." >> "$GITHUB_STEP_SUMMARY"
+      - name: Summary
+        if: ${{ always() && env.ANTHROPIC_API_KEY != '' && steps.live.outcome != 'skipped' }}
+        run: |
+          {
+            echo "### Tutor eval"
+            echo '```'
+            # The text report starts at the "Eval <id> · tutor …" line.
+            sed -n '/^Eval /,$p' eval-output.txt 2>/dev/null || echo "No output (the run failed before the report)."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the report
+        if: ${{ always() && env.ANTHROPIC_API_KEY != '' && steps.live.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: |
+            evals/results/report.html
+            evals/results/latest.json
+          if-no-files-found: ignore

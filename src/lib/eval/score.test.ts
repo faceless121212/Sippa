@@ -47,7 +47,7 @@ describe("metrics", () => {
     expect(m.inCharacter).toBeCloseTo(2 / 3);
   });
 
-  it("is all zeros for an empty set", () => {
+  it("is all zeros (numeric null) for an empty set", () => {
     expect(metrics([])).toEqual({
       n: 0,
       graded: 0,
@@ -57,6 +57,8 @@ describe("metrics", () => {
       inCharacter: 0,
       tools: 0,
       p50ms: 0,
+      numeric: null,
+      numericN: 0,
     });
   });
 });

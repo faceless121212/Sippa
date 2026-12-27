@@ -29,6 +29,11 @@ import { CharacterAvatar } from "../CharacterAvatar";
 import { buttonClass } from "../ui/button";
 import { MessageText } from "./MessageText";
 import { STAGE_LABEL, TutorCards, type TutorCard } from "./TutorCards";
+import { ComposerTools, type PendingPhoto } from "./ComposerTools";
+import { VoiceModeToggle, useVoiceMode } from "./VoiceModeToggle";
+import { DifficultyFeedback } from "./DifficultyFeedback";
+import { useSpeaker } from "@/lib/voice/speak";
+import { PHOTO_MARKER } from "@/lib/tutor/harness-core";
 import type { HarnessStage } from "@/lib/tutor/harness-core";
 import { clearQuizStart, readQuizStart } from "@/lib/quiz-start";
 
@@ -46,6 +51,8 @@ export type ChatMessage = {
   stage?: HarnessStage;
   /** The checker agent verified this reply before it was shown. */
   verified?: boolean;
+  /** Homework photo sent with this message (data URL). Session only: photos are never stored. */
+  image?: string;
   /** Stable React key for messages created in this session (ids change when the server confirms them). */
   ckey?: string;
 };
@@ -53,6 +60,8 @@ export type ChatMessage = {
 type Props = {
   chatId: string;
   character: { id: string; name: string; hook: string; avatarUrl?: string | null; category: CategoryId };
+  /** STEM tutor: enables homework photos. */
+  tutor?: boolean;
   bondXp: number;
   initialMessages: ChatMessage[];
   initialMemories: MemoryRow[];
@@ -125,8 +134,15 @@ export function ChatView(props: Props) {
     return () => ro.disconnect();
   }, []);
 
+  const speaker = useSpeaker(character.id);
+  const [voiceMode, setVoiceMode] = useVoiceMode();
+  // Read inside the stream callback without re-creating `run`.
+  const voice = useRef({ on: voiceMode, speak: speaker.speak });
+  voice.current = { on: voiceMode, speak: speaker.speak };
+
   const run = useCallback(
     async (url: string, body: object | null, optimisticUser?: ChatMessage) => {
+      let replyText = "";
       setBusy(true);
       setNotice(null);
       stick.current = true;
@@ -135,7 +151,15 @@ export function ChatView(props: Props) {
       setMessages((m) => [
         ...m,
         ...(optimisticUser ? [{ ...optimisticUser, ckey: `c${optimisticUser.id}` }] : []),
-        { id: replyId, role: "assistant", content: "", streaming: true, ckey: `c${replyId}` },
+        {
+          id: replyId,
+          role: "assistant",
+          content: "",
+          streaming: true,
+          ckey: `c${replyId}`,
+          // A photo is read on the server before the reply starts.
+          stage: optimisticUser?.image ? "reading" : undefined,
+        },
       ]);
       const controller = new AbortController();
       abort.current = controller;
@@ -176,8 +200,13 @@ export function ChatView(props: Props) {
             if (!raw.trim()) continue;
             const e = JSON.parse(raw);
             if (e.t === "user" && optimisticUser) {
-              setMessages((m) => m.map((x) => (x.id === optimisticUser.id ? { ...x, id: e.id } : x)));
+              setMessages((m) =>
+                m.map((x) =>
+                  x.id === optimisticUser.id ? { ...x, id: e.id, content: e.content ?? x.content } : x,
+                ),
+              );
             } else if (e.t === "d") {
+              replyText += e.v;
               setMessages((m) => m.map((x) => (x.id === replyId ? { ...x, content: x.content + e.v } : x)));
             } else if (e.t === "tool") {
               setMessages((m) =>
@@ -201,6 +230,7 @@ export function ChatView(props: Props) {
               );
             } else if (e.t === "done") {
               setMessages((m) => m.map((x) => (x.id === replyId ? { ...x, id: e.id, streaming: false } : x)));
+              if (voice.current.on && replyText.trim()) voice.current.speak(replyText);
               if (e.remaining !== undefined && e.remaining !== null) setRemaining(e.remaining);
               if (typeof e.xp === "number") setBondXp(e.xp);
               // Update the sidebar's preview and order in the background (the chat keeps its state).
@@ -244,13 +274,47 @@ export function ChatView(props: Props) {
     [router],
   );
 
+  // Homework photo waiting to be sent with the next message.
+  const [photo, setPhoto] = useState<PendingPhoto | null>(null);
+  /** Appends text to the input (voice transcripts and other composer tools). */
+  const insertText = useCallback((text: string) => {
+    setInput((v) => (v.trim() ? `${v.trimEnd()} ${text}` : text));
+    inputRef.current?.focus();
+  }, []);
+
+  /** Sends a voice transcript as-is (voice mode), keeping any typed draft and photo. */
+  const sendText = (text: string) => {
+    if (!text.trim() || busy) return;
+    run(
+      `/api/chats/${chatId}/messages`,
+      { content: text.trim(), useBeans },
+      { id: tempId--, role: "user", content: text.trim() },
+    );
+  };
+
   const send = (e?: FormEvent) => {
     e?.preventDefault();
     const content = input.trim();
-    if (!content || busy) return;
+    if ((!content && !photo) || busy) return;
     setInput("");
+    setPhoto(null);
     inputRef.current?.focus();
-    run(`/api/chats/${chatId}/messages`, { content, useBeans }, { id: tempId--, role: "user", content });
+    run(
+      `/api/chats/${chatId}/messages`,
+      {
+        content,
+        useBeans,
+        ...(photo ? { image: { base64: photo.base64, mediaType: photo.mediaType } } : {}),
+      },
+      photo
+        ? {
+            id: tempId--,
+            role: "user",
+            content: `${PHOTO_MARKER}${content ? ` ${content}` : ""}`,
+            image: photo.dataUrl,
+          }
+        : { id: tempId--, role: "user", content },
+    );
   };
 
   // Came from the quiz with a reply already written? Send it once the new chat opens.
@@ -361,6 +425,16 @@ export function ChatView(props: Props) {
             className="ml-2 hidden w-40 sm:block"
           />
           <div className="ml-auto flex items-center gap-1">
+            {props.tutor && (
+              <VoiceModeToggle
+                on={voiceMode}
+                onChange={setVoiceMode}
+                rate={speaker.rate}
+                onRateChange={speaker.setRate}
+                speaking={speaker.speaking}
+                onStopSpeaking={speaker.stop}
+              />
+            )}
             <form action={newChat}>
               <input type="hidden" name="character_id" value={character.id} />
               <button
@@ -414,6 +488,14 @@ export function ChatView(props: Props) {
                       <EditBox initial={m.content} onCancel={() => setEditing(null)} onSave={saveEdit} />
                     ) : (
                       <div className="bg-text text-bg max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap">
+                        {m.image && (
+                          // eslint-disable-next-line @next/next/no-img-element -- a local data URL, never stored
+                          <img
+                            src={m.image}
+                            alt="Your homework photo"
+                            className="mb-2 max-h-60 w-auto rounded-lg"
+                          />
+                        )}
                         <MessageText text={m.content} />
                       </div>
                     )}
@@ -487,6 +569,9 @@ export function ChatView(props: Props) {
                             </IconButton>
                           )}
                           <ReportButton targetType="message" targetId={String(m.id)} label="" />
+                          {props.tutor && (
+                            <DifficultyFeedback chatId={chatId} messageId={m.id} className="ml-1" />
+                          )}
                         </div>
                       )}
                     </div>
@@ -560,7 +645,39 @@ export function ChatView(props: Props) {
           onSubmit={send}
           className="border-border shrink-0 border-t p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
         >
+          {photo && (
+            <div className="mx-auto mb-2 flex w-full max-w-3xl items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a local data URL preview */}
+              <img
+                src={photo.dataUrl}
+                alt="Photo to send"
+                className="border-border h-14 w-14 rounded-lg border object-cover"
+              />
+              <span className="text-muted flex-1 text-xs">
+                Photo ready. Add what you&apos;re stuck on (optional), then send. It&apos;s read for this
+                reply and not stored.
+              </span>
+              <button
+                type="button"
+                onClick={() => setPhoto(null)}
+                className="text-muted hover:text-text text-xs font-semibold"
+              >
+                Remove
+              </button>
+            </div>
+          )}
           <div className="border-border bg-surface focus-within:border-text mx-auto flex w-full max-w-3xl min-w-0 items-end gap-2 rounded-2xl border p-2">
+            <ComposerTools
+              busy={busy}
+              photosEnabled={Boolean(props.tutor)}
+              onPhoto={setPhoto}
+              onText={insertText}
+              onVoiceStart={speaker.stop}
+              onVoiceFinal={(t) => {
+                if (voiceMode) sendText(t);
+                else insertText(t);
+              }}
+            />
             <label htmlFor="chat-input" className="sr-only">
               Message {character.name}
             </label>
@@ -587,7 +704,7 @@ export function ChatView(props: Props) {
             ) : (
               <button
                 type="submit"
-                disabled={!input.trim()}
+                disabled={!input.trim() && !photo}
                 aria-label="Send"
                 className="bg-primary text-on-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-xl disabled:opacity-40"
               >

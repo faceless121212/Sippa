@@ -1,3 +1,5 @@
+import { isStemCharacter } from "@/config/subjects";
+import type { TutorCard } from "@/components/chat/TutorCards";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -27,13 +29,14 @@ export default async function ChatPage({ params }: { params: Promise<{ chatId: s
       .from("chats")
       // Bond and memories ride along; RLS returns only the viewer's own rows of each.
       .select(
-        "id,summary,character_id,characters(id,name,hook,avatar_url,category,bonds(xp),memories(id,text,source,kind,created_at))",
+        "id,summary,character_id,characters(id,name,hook,avatar_url,category,tags,bonds(xp),memories(id,text,source,kind,created_at))",
       )
       .eq("id", chatId)
       .maybeSingle(),
     supabase
       .from("messages")
-      .select("id,role,content,rating,flagged,flag_reason")
+      // "*" rather than a column list: works whether or not migration 0019 (messages.cards) has run.
+      .select("*")
       .eq("chat_id", chatId)
       .order("id", { ascending: false })
       .limit(200),
@@ -45,6 +48,7 @@ export default async function ChatPage({ params }: { params: Promise<{ chatId: s
     hook: string;
     avatar_url: string | null;
     category: CategoryId;
+    tags: string[] | null;
     bonds: { xp: number }[] | null;
     memories: (MemoryRow & { created_at: string })[] | null;
   } | null;
@@ -59,13 +63,20 @@ export default async function ChatPage({ params }: { params: Promise<{ chatId: s
   const messages: ChatMessage[] = (rows ?? [])
     .reverse()
     .filter((r) => !(r.flagged && r.flag_reason === "minor_sexual"))
-    .map((r) => ({ id: r.id, role: r.role, content: r.content, rating: r.rating }));
+    .map((r) => ({
+      id: r.id,
+      role: r.role,
+      content: r.content,
+      rating: r.rating,
+      cards: Array.isArray(r.cards) && r.cards.length ? (r.cards as TutorCard[]) : undefined,
+    }));
 
   return (
     <ChatView
       key={chatId}
       chatId={chatId}
       character={character}
+      tutor={isStemCharacter({ category: row!.category, tags: row!.tags ?? [] })}
       bondXp={row?.bonds?.[0]?.xp ?? 0}
       initialMessages={messages}
       initialMemories={memories}

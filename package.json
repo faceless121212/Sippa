@@ -27,9 +27,11 @@
     "creator:smoke": "node --conditions=react-server --env-file-if-exists=.env.local --import tsx scripts/smoke-creator.ts",
     "stripe:setup": "node --env-file-if-exists=.env.local --import tsx scripts/stripe-setup.ts",
     "brand:icons": "node --env-file-if-exists=.env.local --import tsx scripts/generate-brand-icons.ts",
+    "eval:import": "node --env-file-if-exists=.env.local --import tsx scripts/eval-import.ts",
     "admin:grant": "node --env-file-if-exists=.env.local --import tsx scripts/grant-admin.ts",
     "memory:smoke": "node --conditions=react-server --env-file-if-exists=.env.local --import tsx scripts/smoke-memory.ts",
-    "nudge:smoke": "node --conditions=react-server --env-file-if-exists=.env.local --import tsx scripts/smoke-nudge.ts"
+    "nudge:smoke": "node --conditions=react-server --env-file-if-exists=.env.local --import tsx scripts/smoke-nudge.ts",
+    "formula:pdfs": "node --import tsx scripts/build-formula-pdfs.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0",

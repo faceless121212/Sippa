@@ -47,8 +47,14 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
         <div>
           <p className="text-muted text-xs font-bold tracking-[0.08em] uppercase">Plans & credits</p>
           <h1 className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
-            {isPaid(plan) ? `You're on ${planNames[plan]} ☕` : "Sip without limits"}
+            {isPaid(plan) ? `You're on ${planNames[plan]} ☕` : "Unlimited tutoring, every subject"}
           </h1>
+          {!isPaid(plan) && (
+            <p className="text-muted mt-1 max-w-xl text-sm">
+              Learn at your pace before the exam: no daily message cap, every answer with numbers checked
+              twice, and tutors that remember what you find hard. Pay yearly and save.
+            </p>
+          )}
         </div>
         <div className="border-border bg-surface flex items-center gap-2 rounded-xl border px-4 py-2.5">
           <BrandIcon name="flowers" size={28} />
@@ -91,7 +97,7 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
         <h3 className="mt-5 text-sm font-extrabold">What credits buy</h3>
         <ul className="text-muted mt-2 space-y-1.5 text-sm">
           <li>
-            <strong className="text-text">{beanCosts.creation} credits</strong> — one more character creation
+            <strong className="text-text">{beanCosts.creation} credits</strong> — one more custom tutor
           </li>
           <li>
             <strong className="text-text">{beanCosts.message} credit</strong> — one message past the daily

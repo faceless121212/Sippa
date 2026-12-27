@@ -20,7 +20,7 @@ const SUBJECT_IDS = ["math", "physics", "chemistry", "cs"] as const;
 export async function loadLearner(admin: Admin, userId: string, limit = 40): Promise<TopicRow[]> {
   const { data } = await admin
     .from("learner_topics")
-    .select("subject,topic,mastery,mistakes,observations,last_practiced")
+    .select("subject,topic,mastery,mistakes,observations,last_practiced,stability,due_at")
     .eq("user_id", userId)
     .order("last_practiced", { ascending: false })
     .limit(limit);
