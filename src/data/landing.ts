@@ -59,14 +59,38 @@ export const heroLesson = {
 
 // ---- Why Sippa ----
 
+/** "How Sippa teaches": one card per thing the app actually does (keep in step with the code). */
 export const whySippa = [
-  { icon: "brain", title: "Remembers you", body: "Your weak spots, your exam date, what you've mastered." },
   {
-    icon: "sparkles",
-    title: "Guides, not just answers",
-    body: "Step by step, until you can do it yourself.",
+    icon: "target",
+    title: "Starts at your level",
+    body: "A 2-minute placement test adapts to every answer, so you skip what you know.",
   },
-  { icon: "lock", title: "Private", body: "Never used for ads. Delete anytime." },
+  {
+    icon: "camera",
+    title: "Snap your homework",
+    body: "Send a photo. Your tutor finds the first wrong line and gives hints, not the answer.",
+  },
+  {
+    icon: "shield",
+    title: "Double-checked answers",
+    body: "A second AI tutor checks every number with a calculator before you see it.",
+  },
+  {
+    icon: "calendar",
+    title: "A 5-minute lesson a day",
+    body: "A weekly plan built from what you find hard, with reviews just before you'd forget.",
+  },
+  {
+    icon: "mic",
+    title: "Talk it through",
+    body: "Ask out loud and hear Newton or Curie answer, in their own voice.",
+  },
+  {
+    icon: "brain",
+    title: "Remembers you",
+    body: "Your weak spots and your exam date. Private: never used for ads.",
+  },
 ] as const;
 
 // ---- FAQ ----

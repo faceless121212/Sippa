@@ -35,17 +35,14 @@ export function Hero() {
             Math, physics, chemistry and CS — with Newton, Curie, Euler and Turing as your AI tutors.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="#subjects" className={buttonClass({ size: "lg" })}>
+            <Link href={signupHref()} className={buttonClass({ size: "lg" })}>
+              Start learning free
+            </Link>
+            <Link href="#subjects" className={buttonClass({ variant: "secondary", size: "lg" })}>
               Pick a subject
             </Link>
-            <Link
-              href={signupHref()}
-              className={buttonClass({ variant: "secondary", size: "lg" })}
-            >
-              Start free
-            </Link>
           </div>
-          <div className="mt-8">
+          <div className="mt-8 flex items-center gap-3">
             <ul className="flex -space-x-2" aria-label="Some of the tutors on Sippa">
               {faces.map((c) => (
                 <li key={c.id} className="ring-bg h-9 w-9 overflow-hidden rounded-full ring-2">
@@ -53,6 +50,9 @@ export function Hero() {
                 </li>
               ))}
             </ul>
+            <p className="text-muted text-sm font-semibold">
+              <span className="text-text">34 tutors</span> · placement test · homework photos · voice
+            </p>
           </div>
         </div>
         <TutorMock />

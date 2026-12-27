@@ -73,7 +73,7 @@ test("every call-to-action on the landing page leads to sign-up or into the app"
     // Sign-up, or straight to the public tutors (Explore and tutor pages need no account).
     expect(href, await ctas.nth(i).innerText()).toMatch(/^(\/signup\?next=|\/app\/(explore|c\/))/);
   }
-  await page.getByRole("link", { name: "Start free" }).first().click();
+  await page.getByRole("link", { name: "Start learning free" }).first().click();
   await expect(page).toHaveURL(/\/signup\?next=%2Fapp%2Fexplore/);
   await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
 });

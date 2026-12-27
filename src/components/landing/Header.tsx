@@ -13,7 +13,7 @@ const links = [
   { href: "#subjects", label: "Subjects" },
   { href: "#hot", label: "Tutors" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: appUrl("/formula-sheets"), label: "Formula sheets" },
   // Real pages, not anchors: the content hub that brings search traffic.
   { href: appUrl("/guides"), label: "Guides" },
   { href: appUrl("/blog"), label: "Blog" },

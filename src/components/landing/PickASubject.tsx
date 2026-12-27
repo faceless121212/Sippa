@@ -43,7 +43,7 @@ export function PickASubject() {
     <section
       id="subjects"
       aria-labelledby="subjects-title"
-      className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 md:py-24"
+      className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-16 pb-6 sm:px-6 md:pt-24 md:pb-8"
     >
       <h2
         id="subjects-title"
