@@ -17,6 +17,8 @@ export type Profile = {
   is_admin: boolean;
   banned_at: string | null;
   nudges_enabled: boolean;
+  /** When the learner last took the placement test (null: never). */
+  placed_at: string | null;
 };
 
 /** The signed-in user as read from their verified session token. */
@@ -42,7 +44,7 @@ export const getViewer = cache(async (): Promise<Viewer> => {
   };
   const { data } = await supabase
     .from("profiles")
-    .select("id,email,display_name,dob,is_adult,plan,beans,is_admin,banned_at,nudges_enabled")
+    .select("id,email,display_name,dob,is_adult,plan,beans,is_admin,banned_at,nudges_enabled,placed_at")
     .eq("id", user.id)
     .maybeSingle();
   return { user, profile: (data as Profile | null) ?? null };

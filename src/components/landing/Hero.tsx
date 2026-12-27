@@ -39,7 +39,7 @@ export function Hero() {
               Pick a subject
             </Link>
             <Link
-              href={signupHref("/app/explore")}
+              href={signupHref()}
               className={buttonClass({ variant: "secondary", size: "lg" })}
             >
               Start free

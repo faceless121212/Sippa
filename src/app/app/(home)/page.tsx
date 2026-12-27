@@ -6,6 +6,7 @@ import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { CharacterCard } from "@/components/CharacterCard";
 import { CheckInCard } from "@/components/engage/CheckInCard";
 import { TodayLesson } from "@/components/engage/TodayLesson";
+import { WhatsNew } from "@/components/engage/WhatsNew";
 import { todayStep } from "@/lib/tutor/path-planner";
 import { LiveOnSippa, TrustStrip } from "@/components/engage/SocialProof";
 import { MomentCard } from "@/components/engage/MomentCard";
@@ -123,6 +124,8 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {viewer && adult && <WhatsNew placed={Boolean(viewer.profile?.placed_at)} />}
 
       {viewer && adult && <TodayLesson step={step} streak={streak} />}
 
