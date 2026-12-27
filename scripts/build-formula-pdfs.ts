@@ -71,7 +71,11 @@ h2 { font-size: 10.5pt; margin: 8px 0 4px; padding: 2px 0; border-bottom: 1px so
 .cta { margin-top: 10px; border-top: 2px solid #111; padding-top: 6px; font-size: 8.5pt; break-inside: avoid; }
 </style></head><body>
 <header><div><h1>${esc(s.exam)} formula sheet</h1><p class="sub">${esc(s.board)} · ${s.sections.reduce((n, x) => n + x.formulas.length, 0)} formulas with meanings · updated ${s.updated}</p></div><div class="brand">sippa<b>.</b></div></header>
-<div class="note">Our own compilation, not the official exam-board sheet. <b>MEMORIZE</b> marks formulas that are usually <i>not</i> printed on the official sheet. Sheets change between years: check your exam board's current sheet. Explanations and FAQs: ${esc(url)}</div>
+<div class="note">${
+    s.reference
+      ? `Our own compilation, not an official sheet. <b>MEMORIZE</b> marks the core formulas most courses expect you to know by heart. If your exam gives you a sheet, check your exam board's current version. Explanations and FAQs: ${esc(url)}`
+      : `Our own compilation, not the official exam-board sheet. <b>MEMORIZE</b> marks formulas that are usually <i>not</i> printed on the official sheet. Sheets change between years: check your exam board's current sheet. Explanations and FAQs: ${esc(url)}`
+  }</div>
 <main>${sections}</main>
 <div class="cta"><b>Practise with a tutor:</b> learn ${esc(s.exam)} with an AI portrayal of ${esc(s.tutor.name)} who gives hints instead of answers and checks every calculation. Free at ${esc(SITE.replace(/^https?:\/\//, ""))}.</div>
 </body></html>`;
@@ -86,6 +90,10 @@ async function main() {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
+    // Measure formulas at the printed width (A4 minus 12 mm margins ≈ 186 mm ≈ 703 CSS px), in
+    // print media, so the shrink-to-fit below sees the same column width as the PDF.
+    await page.setViewportSize({ width: 703, height: 1000 });
+    await page.emulateMedia({ media: "print" });
     for (const s of sheets) {
       // A file URL lets the page load the KaTeX fonts from disk.
       const tmp = path.join(OUT, `.${s.slug}.html`);

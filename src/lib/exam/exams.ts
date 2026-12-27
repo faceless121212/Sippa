@@ -5,7 +5,7 @@ import { formulaSheets } from "@/content/formula-sheets";
  * Exams the practice-paper simulator covers: the six exams with a formula sheet. Topics are the
  * sheet's sections, so a paper, the sheet and the tutor all use the same words.
  */
-export type GradeScale = "ap" | "gcse" | "alevel";
+export type GradeScale = "ap" | "gcse" | "alevel" | "sat";
 
 export type ExamConfig = {
   id: string;
@@ -85,6 +85,33 @@ const BASE: Base[] = [
     mcq: 5,
     minutes: 20,
   },
+  {
+    id: "ap-physics-c",
+    sheetSlug: "ap-physics-c-formula-sheet",
+    subject: "physics",
+    scale: "ap",
+    questions: 8,
+    mcq: 4,
+    minutes: 25,
+  },
+  {
+    id: "sat-math",
+    sheetSlug: "sat-math-formula-sheet",
+    subject: "math",
+    scale: "sat",
+    questions: 8,
+    mcq: 5,
+    minutes: 15,
+  },
+  {
+    id: "gcse-maths",
+    sheetSlug: "gcse-maths-formula-sheet",
+    subject: "math",
+    scale: "gcse",
+    questions: 8,
+    mcq: 3,
+    minutes: 20,
+  },
 ];
 
 export const EXAMS: ExamConfig[] = BASE.map(({ skipTopics, ...b }) => {
@@ -106,7 +133,8 @@ export const examForSheet = (slug: string) => EXAMS.find((e) => e.sheetSlug === 
 /**
  * Predicted grade from a percentage. ROUGH ESTIMATES: real boundaries change every year and
  * a short 8-question paper is a noisy sample, so the UI always says the grade is an estimate.
- * AP: scaled 1–5; GCSE: 9–1 (U below 1); A-level: A*–E (U below E).
+ * AP: scaled 1–5; GCSE: 9–1 (U below 1); A-level: A*–E (U below E); SAT: Math section score
+ * 200–800 in steps of 50 (a short paper can't separate scores more finely than that).
  */
 const BOUNDARIES: Record<GradeScale, [number, string][]> = {
   ap: [
@@ -137,6 +165,19 @@ const BOUNDARIES: Record<GradeScale, [number, string][]> = {
     [30, "E"],
     [0, "U"],
   ],
+  sat: [
+    [95, "800"],
+    [88, "750"],
+    [80, "700"],
+    [70, "650"],
+    [60, "600"],
+    [50, "550"],
+    [40, "500"],
+    [30, "450"],
+    [20, "400"],
+    [10, "350"],
+    [0, "300"],
+  ],
 };
 
 export function predictGrade(scale: GradeScale, pct: number): string {
@@ -147,4 +188,5 @@ export const SCALE_LABEL: Record<GradeScale, string> = {
   ap: "AP score (1–5)",
   gcse: "GCSE grade (9–1)",
   alevel: "A-level grade (A*–E)",
+  sat: "SAT Math score (200–800)",
 };

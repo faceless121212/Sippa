@@ -12,7 +12,11 @@ export type Formula = {
   vars?: string;
   /** When to reach for it. */
   use: string;
-  /** True when the exam board's own reference sheet normally includes it; false = learn it by heart. */
+  /**
+   * True when the exam board's own reference sheet normally includes it; false = learn it by heart.
+   * On a general reference sheet (`reference: true`), false marks the core formulas most courses
+   * expect you to know by heart and true the ones you'd normally look up.
+   */
   given: boolean;
 };
 
@@ -30,6 +34,11 @@ export type FormulaSheet = {
   exam: string;
   /** Board / region line ("College Board, US"). */
   board: string;
+  /**
+   * A general sheet for a subject (calculus, intro physics), not tied to one exam board's printed
+   * sheet: badges read "Memorize" / "Look it up" instead of "Memorize" / "On the sheet".
+   */
+  reference?: boolean;
   keyword: string;
   keywords: string[];
   /** ISO date. */

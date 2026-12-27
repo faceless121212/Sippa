@@ -21,10 +21,14 @@ const seeded =
   };
 
 describe("exam config", () => {
-  it("covers every formula sheet, with the sheet's topics", () => {
-    expect(EXAMS).toHaveLength(formulaSheets.length);
-    for (const s of formulaSheets) {
-      const e = examForSheet(s.slug)!;
+  it("builds each exam from a formula sheet, with the sheet's topics", () => {
+    // Not every sheet is an exam (geometry, general physics): only exam sheets get a paper.
+    expect(EXAMS.length).toBeGreaterThanOrEqual(8);
+    expect(new Set(EXAMS.map((e) => e.sheetSlug)).size).toBe(EXAMS.length);
+    for (const e of EXAMS) {
+      const s = formulaSheets.find((x) => x.slug === e.sheetSlug)!;
+      expect(s, e.sheetSlug).toBeDefined();
+      expect(examForSheet(s.slug)).toBe(e);
       expect(e.label).toBe(s.exam);
       for (const t of e.topics) expect(s.sections.map((x) => x.title)).toContain(t);
       expect(e.mcq).toBeLessThan(e.questions);
@@ -43,6 +47,9 @@ describe("exam config", () => {
     expect(predictGrade("alevel", 85)).toBe("A*");
     expect(predictGrade("alevel", 55)).toBe("C");
     expect(predictGrade("alevel", 10)).toBe("U");
+    expect(predictGrade("sat", 100)).toBe("800");
+    expect(predictGrade("sat", 72)).toBe("650");
+    expect(predictGrade("sat", 0)).toBe("300");
   });
 });
 

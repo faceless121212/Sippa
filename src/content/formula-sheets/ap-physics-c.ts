@@ -1,0 +1,508 @@
+import type { FormulaSheet } from "./types";
+
+export const apPhysicsC: FormulaSheet = {
+  slug: "ap-physics-c-formula-sheet",
+  title: "AP Physics C Formula Sheet (Free PDF, Mechanics and E&M)",
+  seoTitle: "AP Physics C Formula Sheet: Mechanics & E&M (Free PDF)",
+  description:
+    "Every AP Physics C equation for Mechanics and E&M in one free PDF: calculus-based kinematics, rotation, Gauss's law, circuits and induction, explained.",
+  exam: "AP Physics C",
+  board: "College Board · United States",
+  keyword: "ap physics c formula sheet",
+  keywords: [
+    "ap physics c equation sheet",
+    "ap physics c mechanics formula sheet",
+    "ap physics c e&m formula sheet",
+    "ap physics c equations",
+  ],
+  updated: "2026-12-27",
+  dek: "The calculus-based equations for both AP Physics C exams: Mechanics (kinematics to oscillations and gravitation) and Electricity & Magnetism (Gauss's law to induction), explained one by one.",
+  tutor: { id: "james-clerk-maxwell", name: "James Clerk Maxwell" },
+  sections: [
+    {
+      title: "Kinematics",
+      formulas: [
+        {
+          name: "Velocity and acceleration as derivatives",
+          tex: String.raw`v = \frac{dx}{dt},\qquad a = \frac{dv}{dt} = \frac{d^2x}{dt^2}`,
+          use: "Motion described by a function of time; integrate to go the other way.",
+          given: false,
+        },
+        {
+          name: "Constant-acceleration equations",
+          tex: String.raw`\begin{aligned}&v_x = v_{x0} + a_xt \\ &x = x_0 + v_{x0}t + \tfrac12 a_xt^2 \\ &v_x^2 = v_{x0}^2 + 2a_x(x - x_0)\end{aligned}`,
+          vars: "Only when acceleration is constant",
+          use: "Free fall, projectiles and uniform acceleration.",
+          given: true,
+        },
+        {
+          name: "Displacement from velocity",
+          tex: String.raw`\Delta x = \int v\,dt,\qquad \Delta v = \int a\,dt`,
+          use: "Non-constant acceleration: area under v–t or a–t graphs.",
+          given: false,
+        },
+      ],
+    },
+    {
+      title: "Forces and Newton's laws",
+      formulas: [
+        {
+          name: "Newton's second law",
+          tex: String.raw`\sum \vec F = m\vec a = \frac{d\vec p}{dt}`,
+          use: "Every dynamics problem; dp/dt form for changing mass.",
+          given: true,
+        },
+        {
+          name: "Friction",
+          tex: String.raw`|\vec F_f| \le \mu|\vec F_N|`,
+          use: "Static (≤) and kinetic (=) friction.",
+          given: true,
+        },
+        {
+          name: "Spring force (Hooke's law)",
+          tex: String.raw`\vec F_s = -k\,\Delta\vec x`,
+          use: "Restoring force of an ideal spring.",
+          given: true,
+        },
+        {
+          name: "Drag (resistive) force",
+          tex: String.raw`\vec F_r = -b\vec v \;\Rightarrow\; v(t) = v_T\left(1 - e^{-t/\tau}\right),\quad v_T = \frac{mg}{b},\ \tau = \frac{m}{b}`,
+          vars: "Falling from rest with a linear drag force; v_T = terminal speed",
+          use: "Set up and solve F = ma as a differential equation.",
+          given: false,
+        },
+        {
+          name: "Centripetal acceleration",
+          tex: String.raw`a_c = \frac{v^2}{r} = \omega^2 r`,
+          use: "Circular motion: the net inward force equals m·a_c.",
+          given: true,
+        },
+      ],
+    },
+    {
+      title: "Work, energy and power",
+      formulas: [
+        {
+          name: "Work as an integral",
+          tex: String.raw`W = \int \vec F\cdot d\vec r`,
+          use: "Work by a varying force: area under an F–x graph.",
+          given: true,
+        },
+        {
+          name: "Work–energy theorem",
+          tex: String.raw`W_{\text{net}} = \Delta K`,
+          use: "Speed changes from the total work done.",
+          given: false,
+        },
+        {
+          name: "Kinetic energy",
+          tex: String.raw`K = \tfrac12 mv^2`,
+          use: "Energy of translational motion.",
+          given: true,
+        },
+        {
+          name: "Potential energy and force",
+          tex: String.raw`F_x = -\frac{dU}{dx},\qquad \Delta U = -\int \vec F\cdot d\vec r`,
+          use: "Get force from a potential-energy curve, or U from a conservative force.",
+          given: true,
+        },
+        {
+          name: "Gravitational and spring potential energy",
+          tex: String.raw`\Delta U_g = mg\,\Delta h,\qquad U_s = \tfrac12 k(\Delta x)^2`,
+          use: "Near-Earth gravity and springs.",
+          given: true,
+        },
+        {
+          name: "Power",
+          tex: String.raw`P = \frac{dW}{dt} = \vec F\cdot\vec v`,
+          use: "Rate of doing work; power delivered by a force at velocity v.",
+          given: true,
+        },
+      ],
+    },
+    {
+      title: "Momentum and centre of mass",
+      formulas: [
+        {
+          name: "Momentum",
+          tex: String.raw`\vec p = m\vec v`,
+          use: "Conserved when the net external force is zero.",
+          given: true,
+        },
+        {
+          name: "Impulse",
+          tex: String.raw`\vec J = \int \vec F\,dt = \Delta\vec p`,
+          use: "Collisions: area under the F–t graph.",
+          given: true,
+        },
+        {
+          name: "Centre of mass",
+          tex: String.raw`x_{cm} = \frac{\sum m_ix_i}{\sum m_i},\qquad x_{cm} = \frac{\int x\,dm}{\int dm}`,
+          use: "Point masses or continuous objects with density λ = dm/dx.",
+          given: true,
+        },
+        {
+          name: "Elastic collision (1D)",
+          tex: String.raw`\begin{aligned}&m_1v_{1i} + m_2v_{2i} = m_1v_{1f} + m_2v_{2f} \\ &v_{1i} - v_{2i} = -(v_{1f} - v_{2f})\end{aligned}`,
+          vars: "Kinetic energy also conserved",
+          use: "Solve elastic collisions without squaring speeds.",
+          given: false,
+        },
+      ],
+    },
+    {
+      title: "Rotation",
+      formulas: [
+        {
+          name: "Rotational kinematics",
+          tex: String.raw`\omega = \omega_0 + \alpha t,\qquad \theta = \theta_0 + \omega_0t + \tfrac12\alpha t^2`,
+          vars: "Constant angular acceleration α",
+          use: "Wheels, discs and pulleys speeding up or slowing down.",
+          given: true,
+        },
+        {
+          name: "Linking linear and angular quantities",
+          tex: String.raw`v = r\omega,\qquad a_t = r\alpha`,
+          use: "Rolling without slipping; a rope over a pulley.",
+          given: true,
+        },
+        {
+          name: "Torque",
+          tex: String.raw`\vec\tau = \vec r\times\vec F,\qquad |\tau| = rF\sin\theta`,
+          use: "Turning effect of a force about an axis.",
+          given: true,
+        },
+        {
+          name: "Newton's second law for rotation",
+          tex: String.raw`\sum\tau = I\alpha`,
+          use: "Angular acceleration from the net torque.",
+          given: true,
+        },
+        {
+          name: "Rotational inertia",
+          tex: String.raw`I = \sum m_ir_i^2 = \int r^2\,dm`,
+          use: "Moment of inertia of point masses or by integration.",
+          given: true,
+        },
+        {
+          name: "Parallel-axis theorem",
+          tex: String.raw`I = I_{cm} + Md^2`,
+          vars: "d = distance between the axis and a parallel axis through the centre of mass",
+          use: "Rotational inertia about an axis that isn't through the centre.",
+          given: true,
+        },
+        {
+          name: "Rotational kinetic energy",
+          tex: String.raw`K = \tfrac12 I\omega^2`,
+          use: "Rolling objects have K = ½mv² + ½Iω².",
+          given: true,
+        },
+        {
+          name: "Angular momentum",
+          tex: String.raw`\vec L = \vec r\times\vec p = I\vec\omega,\qquad \sum\vec\tau = \frac{d\vec L}{dt}`,
+          use: "Conserved when the net external torque is zero (spinning skater, collisions with rods).",
+          given: true,
+        },
+      ],
+    },
+    {
+      title: "Oscillations and gravitation",
+      formulas: [
+        {
+          name: "Simple harmonic motion",
+          tex: String.raw`x = A\cos(\omega t + \phi),\qquad \frac{d^2x}{dt^2} = -\omega^2x`,
+          use: "Recognise SHM from its differential equation; read off ω.",
+          given: true,
+        },
+        {
+          name: "Period of a mass on a spring",
+          tex: String.raw`T = 2\pi\sqrt{\frac{m}{k}}`,
+          use: "Oscillating mass–spring systems.",
+          given: true,
+        },
+        {
+          name: "Period of a simple pendulum",
+          tex: String.raw`T = 2\pi\sqrt{\frac{\ell}{g}}`,
+          vars: "Small angles only",
+          use: "Pendulum timing.",
+          given: true,
+        },
+        {
+          name: "Period of a physical pendulum",
+          tex: String.raw`T = 2\pi\sqrt{\frac{I}{mgd}}`,
+          vars: "d = distance from pivot to centre of mass",
+          use: "A swinging rod or any rigid body.",
+          given: false,
+        },
+        {
+          name: "Newton's law of gravitation",
+          tex: String.raw`|\vec F_G| = \frac{Gm_1m_2}{r^2}`,
+          vars: "G = 6.67 × 10⁻¹¹ N m²/kg²",
+          use: "Orbits and satellites.",
+          given: true,
+        },
+        {
+          name: "Gravitational potential energy (general)",
+          tex: String.raw`U_G = -\frac{Gm_1m_2}{r}`,
+          use: "Escape speed and orbital energy far from Earth's surface.",
+          given: true,
+        },
+        {
+          name: "Circular orbit speed",
+          tex: String.raw`v = \sqrt{\frac{GM}{r}}`,
+          use: "Set gravity equal to the centripetal force.",
+          given: false,
+        },
+      ],
+    },
+    {
+      title: "Electrostatics and Gauss's law",
+      formulas: [
+        {
+          name: "Coulomb's law",
+          tex: String.raw`|\vec F_E| = \frac{1}{4\pi\varepsilon_0}\frac{|q_1q_2|}{r^2}`,
+          vars: "1/(4πε₀) = 8.99 × 10⁹ N m²/C², ε₀ = 8.85 × 10⁻¹² C²/(N m²)",
+          use: "Force between point charges.",
+          given: true,
+        },
+        {
+          name: "Electric field",
+          tex: String.raw`\vec E = \frac{\vec F_E}{q},\qquad \vec E = \frac{1}{4\pi\varepsilon_0}\int\frac{dq}{r^2}\hat r`,
+          use: "Field of point charges, or integrate for rods, rings and arcs.",
+          given: true,
+        },
+        {
+          name: "Gauss's law",
+          tex: String.raw`\oint \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0}`,
+          use: "Fields of spheres, long lines and planes with symmetry.",
+          given: true,
+        },
+        {
+          name: "Field of an infinite plane and a long line",
+          tex: String.raw`E_{\text{plane}} = \frac{\sigma}{2\varepsilon_0},\qquad E_{\text{line}} = \frac{\lambda}{2\pi\varepsilon_0 r}`,
+          vars: "σ = charge per area, λ = charge per length",
+          use: "Standard Gauss's-law results; re-derive them if asked to 'show'.",
+          given: false,
+        },
+      ],
+    },
+    {
+      title: "Electric potential and capacitors",
+      formulas: [
+        {
+          name: "Potential difference from field",
+          tex: String.raw`\Delta V = -\int \vec E\cdot d\vec r,\qquad E_x = -\frac{dV}{dx}`,
+          use: "Go between field and potential either way.",
+          given: true,
+        },
+        {
+          name: "Potential of point charges",
+          tex: String.raw`V = \frac{1}{4\pi\varepsilon_0}\sum\frac{q_i}{r_i}`,
+          use: "Potential is a scalar: add contributions without vectors.",
+          given: true,
+        },
+        {
+          name: "Electric potential energy",
+          tex: String.raw`U_E = qV = \frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r}`,
+          use: "Energy of a charge in a potential; work to assemble charges.",
+          given: true,
+        },
+        {
+          name: "Capacitance",
+          tex: String.raw`C = \frac{Q}{\Delta V},\qquad C = \frac{\kappa\varepsilon_0A}{d}`,
+          vars: "κ = dielectric constant; parallel plates of area A, separation d",
+          use: "Charge stored per volt; effect of plate size, gap and dielectric.",
+          given: true,
+        },
+        {
+          name: "Capacitors in parallel and series",
+          tex: String.raw`C_p = \sum C_i,\qquad \frac{1}{C_s} = \sum\frac{1}{C_i}`,
+          use: "Combine capacitors (opposite pattern to resistors).",
+          given: true,
+        },
+        {
+          name: "Energy stored in a capacitor",
+          tex: String.raw`U_C = \tfrac12 Q\,\Delta V = \tfrac12 C(\Delta V)^2 = \frac{Q^2}{2C}`,
+          use: "Energy in the electric field between the plates.",
+          given: true,
+        },
+      ],
+    },
+    {
+      title: "Circuits",
+      formulas: [
+        {
+          name: "Current",
+          tex: String.raw`I = \frac{dQ}{dt}`,
+          use: "Rate of flow of charge.",
+          given: true,
+        },
+        {
+          name: "Resistance and resistivity",
+          tex: String.raw`\Delta V = IR,\qquad R = \frac{\rho\ell}{A}`,
+          use: "Ohm's law; resistance of a wire.",
+          given: true,
+        },
+        {
+          name: "Resistors in series and parallel",
+          tex: String.raw`R_s = \sum R_i,\qquad \frac{1}{R_p} = \sum\frac{1}{R_i}`,
+          use: "Simplify a network step by step.",
+          given: true,
+        },
+        {
+          name: "Electrical power",
+          tex: String.raw`P = I\,\Delta V = I^2R = \frac{(\Delta V)^2}{R}`,
+          use: "Power dissipated in a resistor.",
+          given: true,
+        },
+        {
+          name: "Kirchhoff's rules",
+          tex: String.raw`\sum I_{\text{in}} = \sum I_{\text{out}},\qquad \sum_{\text{loop}}\Delta V = 0`,
+          use: "Multi-loop circuits with more than one battery.",
+          given: false,
+        },
+        {
+          name: "RC time constant",
+          tex: String.raw`\tau = RC`,
+          use: "How quickly a capacitor charges or discharges.",
+          given: false,
+        },
+        {
+          name: "Charging and discharging an RC circuit",
+          tex: String.raw`q(t) = Q_{\max}\left(1 - e^{-t/RC}\right),\qquad q(t) = Q_0\,e^{-t/RC}`,
+          vars: "Current falls as I = I₀e^{−t/RC} in both cases",
+          use: "Charge or current at a time t; solve from Kirchhoff's loop rule.",
+          given: false,
+        },
+      ],
+    },
+    {
+      title: "Magnetic fields",
+      formulas: [
+        {
+          name: "Magnetic force on a moving charge",
+          tex: String.raw`\vec F_M = q\vec v\times\vec B`,
+          use: "Circular paths of charged particles: qvB = mv²/r.",
+          given: true,
+        },
+        {
+          name: "Magnetic force on a current",
+          tex: String.raw`\vec F_M = \int I\,d\vec\ell\times\vec B`,
+          use: "Force on a wire; F = BIL for a straight wire perpendicular to B.",
+          given: true,
+        },
+        {
+          name: "Biot–Savart law",
+          tex: String.raw`d\vec B = \frac{\mu_0}{4\pi}\frac{I\,d\vec\ell\times\hat r}{r^2}`,
+          vars: "μ₀ = 4π × 10⁻⁷ T m/A",
+          use: "Field of loops, arcs and finite wires.",
+          given: true,
+        },
+        {
+          name: "Ampère's law",
+          tex: String.raw`\oint\vec B\cdot d\vec\ell = \mu_0 I_{\text{enc}}`,
+          use: "Fields with symmetry: long wires, cylinders, solenoids.",
+          given: true,
+        },
+        {
+          name: "Field of a long wire",
+          tex: String.raw`B = \frac{\mu_0 I}{2\pi r}`,
+          use: "Straight current; direction by the right-hand rule.",
+          given: false,
+        },
+        {
+          name: "Field inside a solenoid",
+          tex: String.raw`B = \mu_0 nI`,
+          vars: "n = turns per unit length",
+          use: "Uniform field inside a long coil.",
+          given: true,
+        },
+      ],
+    },
+    {
+      title: "Electromagnetic induction",
+      formulas: [
+        {
+          name: "Magnetic flux",
+          tex: String.raw`\Phi_B = \int\vec B\cdot d\vec A`,
+          use: "Field through a loop; BA cos θ for a uniform field.",
+          given: true,
+        },
+        {
+          name: "Faraday's law",
+          tex: String.raw`\varepsilon = -\frac{d\Phi_B}{dt}`,
+          vars: "Multiply by N for N turns; the minus sign is Lenz's law",
+          use: "Induced emf from a changing flux.",
+          given: true,
+        },
+        {
+          name: "Motional emf",
+          tex: String.raw`\varepsilon = B\ell v`,
+          use: "A rod sliding on rails in a magnetic field.",
+          given: false,
+        },
+        {
+          name: "Self-inductance",
+          tex: String.raw`\varepsilon = -L\frac{dI}{dt}`,
+          use: "Back emf in an inductor.",
+          given: true,
+        },
+        {
+          name: "Energy stored in an inductor",
+          tex: String.raw`U_L = \tfrac12 LI^2`,
+          use: "Energy in the magnetic field of a coil.",
+          given: true,
+        },
+        {
+          name: "RL circuit time constant",
+          tex: String.raw`I(t) = \frac{\varepsilon}{R}\left(1 - e^{-t/\tau}\right),\qquad \tau = \frac{L}{R}`,
+          use: "Current growing in an inductor after the switch closes.",
+          given: false,
+        },
+        {
+          name: "LC oscillation frequency",
+          tex: String.raw`\omega = \frac{1}{\sqrt{LC}}`,
+          use: "Energy sloshing between a capacitor and an inductor.",
+          given: false,
+        },
+      ],
+    },
+  ],
+  tips: [
+    "Start free-response answers from a general law (Newton's second law, Gauss's law, Kirchhoff's rules) before substituting.",
+    "Show the integral setup with limits; derivations earn most of the marks even if the algebra slips.",
+    "For Gauss's and Ampère's law, say why the symmetry lets E or B come out of the integral.",
+    "Check limits: does your answer behave sensibly as r → ∞ or t → 0?",
+  ],
+  faq: [
+    {
+      q: "Does AP Physics C come with a formula sheet?",
+      a: "Yes. The College Board gives a table of information and equations for both AP Physics C exams, Mechanics and Electricity & Magnetism. Most of the equations on this page are on it; the ones marked 'Memorize' usually aren't.",
+    },
+    {
+      q: "Are AP Physics C Mechanics and E&M separate exams?",
+      a: "Yes. They're two separate AP exams with separate scores, and you can take one or both. Many students take Mechanics first. This page covers both, with Mechanics topics first.",
+    },
+    {
+      q: "Which AP Physics C equations should I memorize?",
+      a: "Results you're expected to derive or recognise: the work–energy theorem, Kirchhoff's rules, the RC and RL time-dependence, the field of a long wire, motional emf and orbital speed. They're marked 'Memorize' on this page.",
+    },
+    {
+      q: "Is this the official AP Physics C equation sheet?",
+      a: "No. It's our own compilation of the same equations with explanations. Check the College Board's current course pages for the official sheet before the exam.",
+    },
+    {
+      q: "How much calculus do I need for AP Physics C?",
+      a: "Derivatives and integrals of polynomials, exponentials and trig functions, plus simple differential equations like dv/dt = −kv. Taking calculus at the same time is usually enough.",
+    },
+  ],
+  relatedGuides: [
+    "what-is-a-derivative",
+    "what-is-an-integral",
+    "what-is-torque",
+    "simple-harmonic-motion",
+    "what-is-electricity",
+    "what-is-magnetism",
+    "free-body-diagrams",
+  ],
+};
