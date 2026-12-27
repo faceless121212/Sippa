@@ -9,6 +9,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
+  Sparkles,
   ShieldCheck,
   TrendingUp,
   User,
@@ -26,16 +27,17 @@ import { isPaid, type Plan } from "@/config/site";
 
 const NAV = [
   { href: "/app", label: "Home", icon: Home },
+  { href: "/app/ask", label: "Ask a tutor", icon: Plus },
   { href: "/app/explore", label: "Explore", icon: Compass },
   { href: "/app/moments", label: "Moments", icon: Newspaper },
   { href: "/app/chats", label: "Chats", icon: MessageCircle },
   { href: "/app/progress", label: "Progress", icon: TrendingUp },
   { href: "/guides", label: "Guides", icon: BookOpen },
-  { href: "/app/create", label: "Create", icon: Plus },
+  { href: "/app/create", label: "Custom tutor", icon: Sparkles },
   { href: "/app/profile", label: "Profile", icon: User },
 ] as const;
 
-const MOBILE = ["/app", "/app/chats", "/app/create", "/app/explore", "/app/profile"];
+const MOBILE = ["/app", "/app/chats", "/app/ask", "/app/explore", "/app/profile"];
 
 export type ShellViewer = {
   signedIn: boolean;
@@ -113,13 +115,13 @@ export function AppShell({ viewer, children }: { viewer: ShellViewer; children: 
                     className={cn(
                       "flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors",
                       active ? "bg-surface-2 text-text" : "text-muted hover:bg-surface hover:text-text",
-                      href === "/app/create" && !active && "text-text",
+                      href === "/app/ask" && !active && "text-text",
                     )}
                   >
                     <span
                       className={cn(
                         "flex h-6 w-6 shrink-0 items-center justify-center rounded-md",
-                        href === "/app/create" && "bg-primary text-on-primary",
+                        href === "/app/ask" && "bg-primary text-on-primary",
                       )}
                     >
                       <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -233,7 +235,7 @@ export function AppShell({ viewer, children }: { viewer: ShellViewer; children: 
         </main>
       </div>
 
-      {/* Mobile bottom nav with centre Create */}
+      {/* Mobile bottom nav with centre Ask */}
       <nav
         aria-label="App"
         className={cn(
@@ -246,12 +248,12 @@ export function AppShell({ viewer, children }: { viewer: ShellViewer; children: 
             const item = NAV.find((n) => n.href === href)!;
             const Icon = item.icon;
             const active = isActive(pathname, href);
-            if (href === "/app/create") {
+            if (href === "/app/ask") {
               return (
                 <li key={href} className="flex justify-center">
                   <Link
                     href={href}
-                    aria-label="Create a character"
+                    aria-label="Ask a tutor"
                     aria-current={active ? "page" : undefined}
                     className="bg-primary text-on-primary -mt-6 flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg ring-4 ring-[var(--bg)]"
                   >

@@ -48,7 +48,7 @@ test("unknown characters 404", async ({ page }) => {
 });
 
 test("protected pages send signed-out users to login", async ({ page }) => {
-  for (const path of ["/app/chats", "/app/create", "/app/profile", "/app/plus", "/app/admin"]) {
+  for (const path of ["/app/chats", "/app/ask", "/app/create", "/app/profile", "/app/plus", "/app/admin"]) {
     await page.goto(path);
     await expect(page).toHaveURL(
       new RegExp(`/login\\?next=${encodeURIComponent(path).replace(/\//g, "%2F")}`),
@@ -62,11 +62,11 @@ test("login rejects open redirects", async ({ page }) => {
   await expect(page.locator("input[name=next]").first()).toHaveValue("/app");
 });
 
-test("navigation: sidebar on desktop, bottom bar with Create on mobile", async ({ page }, testInfo) => {
+test("navigation: sidebar on desktop, bottom bar with Ask on mobile", async ({ page }, testInfo) => {
   await page.goto("/app");
   const mobile = testInfo.project.name === "mobile-360";
   if (mobile) {
-    await expect(page.getByRole("link", { name: "Create a character" }).last()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Ask a tutor" }).last()).toBeVisible();
   } else {
     await expect(page.locator("aside").getByRole("link", { name: "Explore" })).toBeVisible();
   }

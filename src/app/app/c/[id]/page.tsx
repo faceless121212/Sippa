@@ -23,7 +23,9 @@ import { personJsonLd, TutorBio } from "@/components/app/TutorBio";
 import { tutorBio } from "@/data/tutor-bios";
 import { characterTitle, isIndexableCharacter, jsonLd, metaDescription, socialMeta } from "@/lib/seo";
 import { cn, formatCount } from "@/lib/utils";
-import { startChat, startScene } from "../../chats/actions";
+import { newChat, startChat, startScene } from "../../chats/actions";
+import { TryAsking } from "@/components/TryAsking";
+import { tutorStarters } from "@/lib/tutor/starters";
 import { toggleFavorite } from "./actions";
 
 /** Who made a tutor's real portrait (written by `npm run portraits`). */
@@ -234,7 +236,7 @@ export default async function CharacterPage({ params }: Props) {
           </div>
           <p className="text-muted mt-3 flex items-center gap-1.5 text-xs">
             <Bot className="h-3.5 w-3.5" aria-hidden="true" />
-            You&apos;re chatting with an AI character. They aren&apos;t a real person.
+            An AI tutor in the style of {character.name}, not the real person.
           </p>
 
           {viewer && supabaseConfigured && (
@@ -293,25 +295,14 @@ export default async function CharacterPage({ params }: Props) {
               <h2 className="text-muted text-xs font-bold tracking-[0.08em] uppercase">About</h2>
               <p className="mt-2 leading-relaxed">{character.description}</p>
             </div>
-            {character.traits.length > 0 && (
-              <div>
-                <h2 className="text-muted text-xs font-bold tracking-[0.08em] uppercase">Personality</h2>
-                <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {character.traits.map((t) => (
-                    <li key={t} className="bg-surface-2 rounded-md px-2.5 py-1 text-sm font-medium">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {character.firstMessage && (
-              <div>
-                <h2 className="text-muted text-xs font-bold tracking-[0.08em] uppercase">First message</h2>
-                <blockquote className="bg-surface border-border mt-2 rounded-xl rounded-tl-sm border p-4 text-sm leading-relaxed">
-                  {character.firstMessage}
-                </blockquote>
-              </div>
+            {!character.creatorId && (
+              <TryAsking
+                characterId={id}
+                questions={tutorStarters(subject?.id, bio?.knownFor)}
+                signedIn={Boolean(viewer && supabaseConfigured)}
+                signupHref={signupHref(`/app/c/${id}`)}
+                newChat={newChat}
+              />
             )}
           </section>
         </div>
