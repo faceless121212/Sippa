@@ -151,5 +151,5 @@ For the bigger picture, read [what statistics is](/guides/what-is-statistics) an
       url: "https://www.khanacademy.org/math/statistics-probability",
     },
   ],
-  related: ["what-is-statistics", "descriptive-statistics", "is-statistics-hard"],
+  related: ["what-is-statistics", "descriptive-statistics", "how-to-find-p-value", "is-statistics-hard"],
 };

@@ -1,4 +1,8 @@
 import type { Guide } from "./types";
+import { howToFindMeanMedianModeRange } from "./how-to-find-mean-median-mode-range";
+import { relativeFrequency } from "./relative-frequency";
+import { howToFindZScore } from "./how-to-find-z-score";
+import { howToFindPValue } from "./how-to-find-p-value";
 import { aiForLearning } from "./ai-for-learning";
 import { bestAiForMath } from "./best-ai-for-math";
 import { brilliantReview } from "./brilliant-review";
@@ -62,6 +66,10 @@ import { whatIsAnIsotope } from "./what-is-an-isotope";
 import { whatIsCalculus } from "./what-is-calculus";
 import { whatIsEnergy } from "./what-is-energy";
 import { whatIsMomentum } from "./what-is-momentum";
+import { whatIsImpulse } from "./what-is-impulse";
+import { workAndPowerPhysics } from "./work-and-power-physics";
+import { howToFindTension } from "./how-to-find-tension";
+import { scalarVsVector } from "./scalar-vs-vector";
 import { whatIsRadioactivity } from "./what-is-radioactivity";
 import { whatIsRecursion } from "./what-is-recursion";
 import { whatIsStatistics } from "./what-is-statistics";
@@ -94,6 +102,10 @@ import { quantumPhysicsForBeginners } from "./quantum-physics-for-beginners";
 import { quizletReview } from "./quizlet-review";
 import { riemannHypothesisExplained } from "./riemann-hypothesis-explained";
 import { scientificNotation } from "./scientific-notation";
+import { howToFindUnitRate } from "./how-to-find-unit-rate";
+import { altitudeOfATriangle } from "./altitude-of-a-triangle";
+import { meanAbsoluteDeviation } from "./mean-absolute-deviation";
+import { howToEvaluateAnExpression } from "./how-to-evaluate-an-expression";
 import { socraticAi } from "./socratic-ai";
 import { typesOfChemicalReactions } from "./types-of-chemical-reactions";
 import { unitCircleExplained } from "./unit-circle-explained";
@@ -177,6 +189,10 @@ export const guides: Guide[] = [
   whatIsCalculus,
   whatIsEnergy,
   whatIsMomentum,
+  whatIsImpulse,
+  workAndPowerPhysics,
+  howToFindTension,
+  scalarVsVector,
   whatIsRadioactivity,
   whatIsRecursion,
   whatIsStatistics,
@@ -209,6 +225,10 @@ export const guides: Guide[] = [
   quizletReview,
   riemannHypothesisExplained,
   scientificNotation,
+  howToFindUnitRate,
+  altitudeOfATriangle,
+  meanAbsoluteDeviation,
+  howToEvaluateAnExpression,
   socraticAi,
   typesOfChemicalReactions,
   unitCircleExplained,
@@ -226,6 +246,10 @@ export const guides: Guide[] = [
   whatIsPi,
   whatIsProbability,
   whatIsThermodynamics,
+  howToFindMeanMedianModeRange,
+  relativeFrequency,
+  howToFindZScore,
+  howToFindPValue,
 ];
 
 export const guideSlugs = guides.map((g) => g.slug);
