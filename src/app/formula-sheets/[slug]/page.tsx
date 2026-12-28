@@ -89,12 +89,21 @@ export default async function FormulaSheetPage({ params }: Props) {
         </div>
 
         <aside className="border-border mt-6 rounded-2xl border p-4 text-sm">
-          <p>
-            <strong>Our own compilation, not the official sheet.</strong> Formulas are labelled{" "}
-            <Badge given /> when exam boards normally print them on the reference sheet, and{" "}
-            <Badge given={false} /> when you&apos;re expected to know them. Sheets change between years, so
-            check your exam board&apos;s current sheet before the exam.
-          </p>
+          {s.reference ? (
+            <p>
+              <strong>Our own compilation, not an official sheet.</strong> <Badge given={false} reference />{" "}
+              marks the core formulas most courses expect you to know by heart, and <Badge given reference />{" "}
+              the ones you&apos;d normally look up. If your exam gives you a sheet, check your exam
+              board&apos;s current version before the exam.
+            </p>
+          ) : (
+            <p>
+              <strong>Our own compilation, not the official sheet.</strong> Formulas are labelled{" "}
+              <Badge given /> when exam boards normally print them on the reference sheet, and{" "}
+              <Badge given={false} /> when you&apos;re expected to know them. Sheets change between years, so
+              check your exam board&apos;s current sheet before the exam.
+            </p>
+          )}
         </aside>
 
         <nav aria-labelledby="toc" className="border-border mt-6 rounded-2xl border p-5">
@@ -122,7 +131,7 @@ export default async function FormulaSheetPage({ params }: Props) {
                 <li key={f.name} className="border-border flex flex-col rounded-xl border p-4">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-semibold">{f.name}</h3>
-                    <Badge given={f.given} />
+                    <Badge given={f.given} reference={s.reference} />
                   </div>
                   <div
                     className="my-2 overflow-x-auto text-[15px]"
@@ -221,7 +230,7 @@ const anchor = (t: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-function Badge({ given }: { given: boolean }) {
+function Badge({ given, reference }: { given: boolean; reference?: boolean }) {
   return (
     <span
       className={cn(
@@ -229,7 +238,7 @@ function Badge({ given }: { given: boolean }) {
         given ? "bg-surface-2 text-muted" : "bg-primary/20 text-primary-ink",
       )}
     >
-      {given ? "On the sheet" : "Memorize"}
+      {given ? (reference ? "Look it up" : "On the sheet") : "Memorize"}
     </span>
   );
 }
