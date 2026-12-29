@@ -5,6 +5,7 @@ import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
 import { HotThisWeek } from "@/components/landing/HotThisWeek";
 import { PickASubject } from "@/components/landing/PickASubject";
+import { PopularGuides } from "@/components/landing/PopularGuides";
 import { Pricing } from "@/components/landing/Pricing";
 import { SignupCta } from "@/components/landing/SignupCta";
 import { WhySippa } from "@/components/landing/WhySippa";
@@ -88,6 +89,9 @@ export default function Home() {
         </Reveal>
         <Reveal>
           <HotThisWeek />
+        </Reveal>
+        <Reveal>
+          <PopularGuides />
         </Reveal>
         <Reveal>
           <Pricing />

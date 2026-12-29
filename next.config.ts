@@ -24,11 +24,21 @@ const nextConfig: NextConfig = {
   // export, which simply no longer has these pages.)
   async redirects() {
     if (staticLanding) return [];
-    return ["/love", "/friends", "/history", "/quiz/:segment"].map((source) => ({
-      source,
-      destination: "/",
-      permanent: true,
-    }));
+    const retiredPosts: [string, string][] = [
+      ["/blog/best-ai-roleplay-platforms", "/blog/character-ai-alternatives"],
+      ["/blog/janitor-ai-alternatives", "/blog/character-ai-alternatives"],
+      ["/blog/best-ai-girlfriend-apps", "/blog/character-ai-alternatives"],
+      ["/blog/roleplay-ideas", "/guides"],
+    ];
+    return [
+      ...["/love", "/friends", "/history", "/quiz/:segment"].map((source) => ({
+        source,
+        destination: "/",
+        permanent: true,
+      })),
+      // Roleplay-era posts, retired with the STEM pivot.
+      ...retiredPosts.map(([source, destination]) => ({ source, destination, permanent: true })),
+    ];
   },
   images: {
     unoptimized: staticLanding,

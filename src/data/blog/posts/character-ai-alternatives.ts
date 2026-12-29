@@ -2,18 +2,19 @@ import type { BlogPost } from "../types";
 
 export const characterAiAlternatives: BlogPost = {
   slug: "character-ai-alternatives",
-  title: "The Best Character AI Alternatives in 2026",
+  title: "Best Character AI Alternatives in 2026 (Free and Paid)",
   description:
-    "Looking for a Character AI alternative? Compare the best apps for memory, roleplay, companionship and creating your own characters, and what each does best.",
+    "Character AI alternatives compared: Janitor AI, SillyTavern, Chai, Replika, Nomi, Kindroid and Talkie, plus AI characters that teach you maths and science.",
   keyword: "character ai alternative",
   topic: "Alternatives",
   published: "2026-12-02",
+  updated: "2026-12-29",
   intro:
-    "Character AI made chatting with AI characters mainstream, but it isn't the right fit for everyone. Here's how the main alternatives differ, who each one suits, and what to check before you move your stories somewhere new.",
+    "Character AI made chatting with AI characters mainstream, but it isn't the right fit for everyone. Here's how the main alternatives differ, who each one suits, and what to check before you move somewhere new. If you'd like characters who teach you something, we cover that too.",
   body: [
     {
       type: "note",
-      text: "**Full disclosure:** this guide is written by the team behind Sippa, which is one of the apps below. We've kept the comparisons to what each app is known for and told you where others are the better pick. Features and prices change often, so check each app's own site before you pay.",
+      text: "**Full disclosure:** this guide is written by the team behind Sippa, an app where famous scientists are AI tutors. Sippa is not a roleplay or companion app, so we've kept it out of the main list and given it its own section at the end. Features and prices change often, so check each app's own site before you pay.",
     },
     { type: "h2", text: "Why people look for a Character AI alternative" },
     {
@@ -39,11 +40,6 @@ export const characterAiAlternatives: BlogPost = {
       type: "table",
       head: ["App", "Best for", "Things to know"],
       rows: [
-        [
-          "Sippa",
-          "Characters with memory and a growing bond; creating your own in one sentence",
-          "Adults only (18+). Free plan with 30 messages a day. Smaller, hand-built cast rather than millions of bots.",
-        ],
         [
           "Janitor AI",
           "Huge community library, lots of freedom",
@@ -75,62 +71,43 @@ export const characterAiAlternatives: BlogPost = {
           "Voice and collectible characters",
           "Mobile app with voiced characters and game-like extras.",
         ],
+        [
+          "Sippa",
+          "Learning maths, physics, chemistry and CS from famous scientists",
+          "Not for roleplay or companionship: characters are AI tutors. Adults only (18+). Free plan with 30 messages a day.",
+        ],
       ],
     },
-    { type: "h2", text: "1. Sippa: characters who remember you" },
-    {
-      type: "p",
-      text: "Sippa is built for people who come back to the same characters every day. Characters remember what matters to you, from your dog's name to how the interview went, and a running summary keeps long stories on track. The more you talk, the closer you get: bond levels unlock special scenes, and characters can even message you first (you can turn that off).",
-    },
-    {
-      type: "p",
-      text: "Instead of scrolling through endless bots, you start with 40 hand-written characters in three groups: Lovers (18+), Friends and Famous minds like [Marie Curie](/app/c/marie-curie) or Marcus Aurelius. If nobody fits, describe a character in one sentence, like “a grumpy barista who secretly writes poetry”, and Sippa writes the personality, backstory and first message and paints four portraits to choose from.",
-    },
-    {
-      type: "ul",
-      items: [
-        "**Good for:** daily companionship, slow-burn romance, and people who want to create without writing a full character sheet.",
-        "**Not ideal for:** people who want unfiltered content or millions of community bots. Sippa is moderated, adults-only, and never pretends a character is human.",
-        "**Price:** free plan with 30 messages a day and 3 character creations. Sippa Plus removes limits.",
-      ],
-    },
-    {
-      type: "cta",
-      title: "Create your own character",
-      text: "Describe a character, give them a personality and start chatting. Free to start, always private.",
-      href: "/app/create",
-      label: "Create a character",
-    },
-    { type: "h2", text: "2. Janitor AI: the biggest community library" },
+    { type: "h2", text: "1. Janitor AI: the biggest community library" },
     {
       type: "p",
       text: "Janitor AI is the alternative people mention most often. Its strength is volume and freedom: a vast catalogue of community-made characters and a lot of room to shape the story. The trade-off is consistency. Bot quality depends on who wrote it, and many regulars connect their own AI model through an API key to get the replies they want, which is a step some people find fiddly.",
     },
     {
       type: "p",
-      text: "Pick it if you love browsing and don't mind some trial and error. Look elsewhere if you want something that works well straight away. We've written a separate guide to [Janitor AI alternatives](/blog/janitor-ai-alternatives) if you're already there and want something steadier.",
+      text: "Pick it if you love browsing and don't mind some trial and error. Look elsewhere if you want something that works well straight away.",
     },
-    { type: "h2", text: "3. SillyTavern: maximum control, maximum setup" },
+    { type: "h2", text: "2. SillyTavern: maximum control, maximum setup" },
     {
       type: "p",
       text: "SillyTavern isn't really an app. It's a free, open-source interface you install yourself and connect to the AI model of your choice. That makes it endlessly flexible: lorebooks, group chats, custom prompts, extensions. It also means you're the one doing the setup, paying for or running the model, and fixing things when they break. It's brilliant for hobbyists and a poor fit for anyone who just wants to chat tonight.",
     },
-    { type: "h2", text: "4. Chai: quick chats on mobile" },
+    { type: "h2", text: "3. Chai: quick chats on mobile" },
     {
       type: "p",
       text: "Chai is a phone-first app with a large set of community characters and a fast, swipe-friendly feel. It suits short, casual conversations on the go. If you want long stories with consistent memory, it's usually not the strongest option.",
     },
-    { type: "h2", text: "5. Replika: one companion, long term" },
+    { type: "h2", text: "4. Replika: one companion, long term" },
     {
       type: "p",
       text: "Replika is built around a single companion with a 3D avatar who gets to know you over time. It's one of the oldest apps in the space, and it's focused on the relationship rather than on roleplay or a big cast of characters. If you want lots of different personalities and stories, it will feel narrow.",
     },
-    { type: "h2", text: "6. Nomi and Kindroid: deep, customisable companions" },
+    { type: "h2", text: "5. Nomi and Kindroid: deep, customisable companions" },
     {
       type: "p",
       text: "Nomi and Kindroid both focus on a small number of deep relationships. Nomi is known for its memory, and Kindroid for how much you can customise a companion's personality and backstory. Both suit people who want one or two characters to feel consistent over months. Neither is primarily a place to browse many different characters.",
     },
-    { type: "h2", text: "7. Talkie: voices and collectibles" },
+    { type: "h2", text: "6. Talkie: voices and collectibles" },
     {
       type: "p",
       text: "Talkie leans into voiced characters and game-like features such as collectible cards. It's fun and polished on mobile, but less suited to long, text-heavy storytelling.",
@@ -152,32 +129,59 @@ export const characterAiAlternatives: BlogPost = {
     },
     {
       type: "p",
-      text: "If memory and a real sense of progress matter most, try Sippa. If you want the biggest possible library, try Janitor AI. If you want to build your own setup from scratch, try SillyTavern.",
+      text: "If memory over months matters most, try Nomi or Kindroid. If you want the biggest possible library, try Janitor AI. If you want to build your own setup from scratch, try SillyTavern. If you want one companion who gets to know you, try Replika.",
+    },
+    { type: "h2", text: "If you want characters that teach you something" },
+    {
+      type: "p",
+      text: "A lot of people first tried Character AI to talk to a famous figure: Einstein, Newton, a favourite author. If that's what you enjoyed, and you also have exams or homework, a tutoring app built around characters may suit you better than a roleplay app.",
+    },
+    {
+      type: "p",
+      text: "That's what we build at Sippa. Instead of a library of community bots, you get 34 historical scientists as AI tutors, each teaching their own subject in their own voice. [Isaac Newton](/app/c/isaac-newton) explains forces and calculus, [Marie Curie](/app/c/marie-curie) teaches chemistry and radioactivity, [Alan Turing](/app/c/alan-turing) covers algorithms and computer science, and [Srinivasa Ramanujan](/app/c/srinivasa-ramanujan) makes number theory feel like a puzzle.",
+    },
+    {
+      type: "ul",
+      items: [
+        "**Homework help without just handing over answers.** Snap a photo of a problem and the tutor gives you hints one step at a time.",
+        "**Voice mode.** Talk to your tutor out loud instead of typing.",
+        "**It remembers what you find hard.** A short placement test and your mistakes shape a daily 5-minute lesson.",
+        "**Answers are double-checked.** Replies with numbers are checked by a second AI before you see them.",
+        "**Make your own tutor** if the subject you need isn't covered.",
+      ],
+    },
+    {
+      type: "p",
+      text: "**Not ideal for:** stories, companionship or romance. Sippa's characters stay on teaching, are clearly labelled as AI, and never claim to be the real person. It's adults only (18+). The free plan includes 30 messages a day.",
     },
     {
       type: "cta",
-      title: "Bring your favourite character with you",
-      text: "Describe the character you miss in one sentence. Sippa writes their personality and backstory and paints their portrait in under a minute.",
-      href: "/app/create",
-      label: "Create a character",
+      title: "Learn from the greatest minds",
+      text: "Pick a scientist and ask your first question. Free to start, no card needed.",
+      href: "/app/explore",
+      label: "Meet the tutors",
     },
   ],
   faq: [
     {
       q: "What is the best free alternative to Character AI?",
-      a: "It depends on what you need. Sippa's free plan gives you 30 messages a day with characters who remember you. Janitor AI and Chai are free to browse and have large community libraries. SillyTavern is free software, but you have to bring your own AI model.",
+      a: "It depends on what you need. Janitor AI and Chai are free to browse and have large community libraries. SillyTavern is free software, but you have to bring your own AI model. If you want characters who help you study, Sippa's free plan gives you 30 tutoring messages a day.",
     },
     {
       q: "Can I move my Character AI characters to another app?",
-      a: "There's no official one-click transfer between apps. The easiest way is to copy your character's description, personality and a few example lines, then paste them into the new app's character creator. On Sippa, a one-sentence description is enough to start.",
+      a: "There's no official one-click transfer between apps. The easiest way is to copy your character's description, personality and a few example lines, then paste them into the new app's character creator.",
     },
     {
       q: "Which Character AI alternative has the best memory?",
-      a: "Nomi and Sippa both put memory first. Sippa remembers facts you share and keeps a running summary of long chats. Sippa Ultra extends this to 150 facts and twice the chat context.",
+      a: "Nomi is known for its memory, and Kindroid and Replika are built around long-term companions. Whichever you try, test it: tell the character a few facts, chat about something else for 30 messages, then ask about them.",
+    },
+    {
+      q: "Is there a Character AI alternative for studying?",
+      a: "Yes. Sippa turns famous scientists like Newton, Curie and Turing into AI tutors for maths, physics, chemistry and computer science, with homework-photo hints and voice mode. It's built for learning rather than roleplay.",
     },
     {
       q: "Are Character AI alternatives safe?",
-      a: "Look for clear age rules, moderation, a way to delete your data, and characters that are clearly labelled as AI. Sippa is adults-only, never allows characters based on real living people, and shows helpline numbers if someone seems to be in crisis.",
+      a: "Look for clear age rules, moderation, a way to delete your data, and characters that are clearly labelled as AI. Check each app's terms before you share anything personal.",
     },
   ],
 };

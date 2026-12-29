@@ -2,7 +2,13 @@ import katex from "katex";
 import { describe, expect, it } from "vitest";
 import { guideSlugs } from "@/content/guides";
 import { stemCharacters } from "@/data/characters-stem";
-import { formulaCount, formulaSheets, formulaSheetSlugs } from "./index";
+import {
+  formulaCount,
+  formulaSheetFamily,
+  formulaSheetGroups,
+  formulaSheets,
+  formulaSheetSlugs,
+} from "./index";
 
 describe("formula sheets", () => {
   it("has unique slugs and keywords", () => {
@@ -58,4 +64,15 @@ describe("formula sheets", () => {
       });
     });
   }
+
+  it("puts every sheet in exactly one hub group", () => {
+    const grouped = formulaSheetGroups().flatMap((g) => g.sheets.map((s) => s.slug));
+    expect(grouped.sort()).toEqual([...formulaSheetSlugs].sort());
+    expect(formulaSheetFamily(formulaSheets.find((s) => s.slug === "ap-statistics-formula-sheet")!)).toBe(
+      "AP",
+    );
+    expect(formulaSheetFamily(formulaSheets.find((s) => s.slug === "calculus-formula-sheet")!)).toBe(
+      "General",
+    );
+  });
 });
