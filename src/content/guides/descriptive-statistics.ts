@@ -163,5 +163,11 @@ Summaries like the average are ancient, but systematic descriptive statistics gr
       url: "https://www.khanacademy.org/math/statistics-probability",
     },
   ],
-  related: ["what-is-statistics", "null-hypothesis", "is-statistics-hard"],
+  related: [
+    "what-is-statistics",
+    "how-to-find-mean-median-mode-range",
+    "how-to-find-z-score",
+    "null-hypothesis",
+    "is-statistics-hard",
+  ],
 };
