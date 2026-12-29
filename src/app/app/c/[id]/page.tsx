@@ -26,6 +26,7 @@ import { cn, formatCount } from "@/lib/utils";
 import { newChat, startChat, startScene } from "../../chats/actions";
 import { TryAsking } from "@/components/TryAsking";
 import { tutorStarters } from "@/lib/tutor/starters";
+import { tutorGuides } from "@/lib/guides/related";
 import { toggleFavorite } from "./actions";
 
 /** Who made a tutor's real portrait (written by `npm run portraits`). */
@@ -117,6 +118,17 @@ export default async function CharacterPage({ params }: Props) {
   const more = related.filter((c) => c.id !== character.id).slice(0, 6);
   // Only the built-in tutors have bios; user-made characters never match a seed id.
   const bio = character.creatorId ? undefined : tutorBio(character.id);
+  // Study guides for built-in tutors, skipping the ones the bio already links.
+  const bioGuides = bio?.guides ?? [];
+  const guideLinks = character.creatorId
+    ? []
+    : tutorGuides(
+        character.name,
+        subjectsOf(character.tags).map((s) => s.id),
+        6 + bioGuides.length,
+      )
+        .filter((g) => !bioGuides.includes(g.slug))
+        .slice(0, 6);
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -309,6 +321,36 @@ export default async function CharacterPage({ params }: Props) {
       </div>
 
       {bio && <TutorBio name={character.name} bio={bio} />}
+
+      {guideLinks.length > 0 && (
+        <section aria-labelledby="guides-to-read" className="border-border mt-10 border-t pt-6">
+          <h2 id="guides-to-read" className="text-xl font-extrabold tracking-[-0.02em]">
+            {subject ? `${subject.label} guides to read` : "Guides to read"}
+          </h2>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {guideLinks.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  href={`/guides/${g.slug}`}
+                  className="border-border hover:border-primary bg-surface block h-full rounded-xl border p-3"
+                >
+                  <span className="block font-semibold">{g.title}</span>
+                  <span className="text-muted mt-1 line-clamp-2 block text-sm">{g.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm">
+            <Link href="/guides" className="underline underline-offset-2">
+              All guides
+            </Link>{" "}
+            ·{" "}
+            <Link href="/formula-sheets" className="underline underline-offset-2">
+              Free formula sheets
+            </Link>
+          </p>
+        </section>
+      )}
 
       {more.length > 0 && (
         <section aria-labelledby="more-like" className="border-border mt-10 border-t pt-6">

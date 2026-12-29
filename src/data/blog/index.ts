@@ -1,20 +1,12 @@
 import type { Block, BlogPost } from "./types";
-import { bestAiGirlfriendApps } from "./posts/best-ai-girlfriend-apps";
-import { bestAiRoleplay } from "./posts/best-ai-roleplay-platforms";
 import { characterAiAlternatives } from "./posts/character-ai-alternatives";
-import { janitorAiAlternatives } from "./posts/janitor-ai-alternatives";
-import { roleplayIdeas } from "./posts/roleplay-ideas";
 
 export type { Block, BlogPost } from "./types";
 
 /** Newest first. Add a post by writing a file in ./posts and listing it here. */
-export const posts: BlogPost[] = [
-  characterAiAlternatives,
-  janitorAiAlternatives,
-  bestAiRoleplay,
-  bestAiGirlfriendApps,
-  roleplayIdeas,
-].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0));
+export const posts: BlogPost[] = [characterAiAlternatives].sort((a, b) =>
+  a.published < b.published ? 1 : a.published > b.published ? -1 : 0,
+);
 
 export function getPost(slug: string): BlogPost | undefined {
   return posts.find((p) => p.slug === slug);

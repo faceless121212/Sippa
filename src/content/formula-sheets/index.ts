@@ -38,3 +38,24 @@ export const formulaSheetPath = (slug: string) => `/formula-sheets/${slug}`;
 export const formulaSheetPdf = (slug: string) => `/formula-sheets/${slug}.pdf`;
 
 export const formulaCount = (s: FormulaSheet) => s.sections.reduce((n, sec) => n + sec.formulas.length, 0);
+
+export type FormulaSheetFamily = "AP" | "SAT" | "GCSE" | "A-level" | "General";
+
+/** Which exam family a sheet belongs to, for the hub's sections. */
+export function formulaSheetFamily(s: FormulaSheet): FormulaSheetFamily {
+  if (s.reference) return "General";
+  if (/^AP /.test(s.exam)) return "AP";
+  if (/^SAT/.test(s.exam)) return "SAT";
+  if (/^GCSE/.test(s.exam)) return "GCSE";
+  if (/^A-level/i.test(s.exam)) return "A-level";
+  return "General";
+}
+
+export const FORMULA_SHEET_FAMILIES: FormulaSheetFamily[] = ["AP", "SAT", "GCSE", "A-level", "General"];
+
+/** Sheets grouped by family, in hub order; empty families are left out. */
+export const formulaSheetGroups = () =>
+  FORMULA_SHEET_FAMILIES.map((family) => ({
+    family,
+    sheets: formulaSheets.filter((s) => formulaSheetFamily(s) === family),
+  })).filter((g) => g.sheets.length > 0);

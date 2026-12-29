@@ -8,9 +8,11 @@ import { Logo } from "../Logo";
 const learn = [
   { href: "/guides", label: "All guides" },
   { href: "/formula-sheets", label: "Free formula sheets" },
-  { href: "/guides/brilliant-review", label: "Brilliant review" },
+  { href: "/guides/how-to-find-mean-median-mode-range", label: "Mean, median and mode" },
+  { href: "/guides/how-to-balance-chemical-equations", label: "Balancing equations" },
+  { href: "/guides/what-is-a-derivative", label: "What is a derivative?" },
+  { href: "/guides/projectile-motion", label: "Projectile motion" },
   { href: "/guides/best-ai-for-math", label: "Best AI for math" },
-  { href: "/guides/ai-for-learning", label: "How to learn with AI" },
   { href: "/blog", label: "Blog" },
 ];
 
