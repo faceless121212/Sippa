@@ -143,5 +143,11 @@ The idea that some solutions resist pH change came from physiology. American bio
     { label: "Britannica: Buffer (chemistry)", url: "https://www.britannica.com/science/buffer-chemistry" },
     { label: "Khan Academy: Chemistry", url: "https://www.khanacademy.org/science/chemistry" },
   ],
-  related: ["what-is-ph", "how-to-calculate-molarity", "is-chemistry-hard"],
+  related: [
+    "what-is-ph",
+    "chemical-equilibrium",
+    "acids-and-bases",
+    "how-to-calculate-molarity",
+    "is-chemistry-hard",
+  ],
 };

@@ -165,5 +165,10 @@ There are three common ways, from rough to precise:
       url: "https://www.khanacademy.org/science/chemistry/acids-and-bases-topic",
     },
   ],
-  related: ["what-is-a-buffer-in-chemistry", "how-to-calculate-molarity", "what-is-a-logarithm"],
+  related: [
+    "acids-and-bases",
+    "what-is-a-buffer-in-chemistry",
+    "how-to-calculate-molarity",
+    "what-is-a-logarithm",
+  ],
 };

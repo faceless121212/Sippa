@@ -151,5 +151,10 @@ Classifying reactions became possible once chemists treated them as rearrangemen
     { label: "Khan Academy: Chemistry", url: "https://www.khanacademy.org/science/chemistry" },
     { label: "Britannica: Chemical reaction", url: "https://www.britannica.com/science/chemical-reaction" },
   ],
-  related: ["what-is-a-chemical-reaction", "how-to-balance-chemical-equations", "what-is-stoichiometry"],
+  related: [
+    "what-is-a-chemical-reaction",
+    "how-to-balance-chemical-equations",
+    "what-is-stoichiometry",
+    "what-is-a-precipitate",
+  ],
 };

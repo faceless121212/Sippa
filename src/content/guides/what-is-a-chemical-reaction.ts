@@ -153,5 +153,10 @@ Chemists sort reactions into families: synthesis, decomposition, single replacem
     { label: "Britannica: Chemical reaction", url: "https://www.britannica.com/science/chemical-reaction" },
     { label: "Khan Academy: Chemistry", url: "https://www.khanacademy.org/science/chemistry" },
   ],
-  related: ["types-of-chemical-reactions", "how-to-balance-chemical-equations", "what-is-an-atom"],
+  related: [
+    "types-of-chemical-reactions",
+    "how-to-balance-chemical-equations",
+    "what-is-an-atom",
+    "chemical-vs-physical-change",
+  ],
 };

@@ -144,5 +144,5 @@ You can explore how Newton and Leibniz thought about vanishing quantities with S
     { label: "Limit (Wolfram MathWorld)", url: "https://mathworld.wolfram.com/Limit.html" },
     { label: "Khan Academy: Calculus 1", url: "https://www.khanacademy.org/math/calculus-1" },
   ],
-  related: ["what-is-calculus", "what-is-a-derivative", "is-calculus-hard"],
+  related: ["what-is-calculus", "what-is-a-derivative", "is-calculus-hard", "nth-term-test-for-divergence"],
 };
