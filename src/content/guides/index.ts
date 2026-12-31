@@ -1,8 +1,20 @@
 import type { Guide } from "./types";
+import { acidsAndBases } from "./acids-and-bases";
+import { resonanceStructures } from "./resonance-structures";
+import { chemicalEquilibrium } from "./chemical-equilibrium";
+import { kineticMolecularTheory } from "./kinetic-molecular-theory";
+import { octetRule } from "./octet-rule";
+import { chemicalVsPhysicalChange } from "./chemical-vs-physical-change";
+import { mixturesSolutionsAndSuspensions } from "./mixtures-solutions-and-suspensions";
+import { whatIsAPrecipitate } from "./what-is-a-precipitate";
+import { subscriptsAndCoefficients } from "./subscripts-and-coefficients";
 import { howToFindMeanMedianModeRange } from "./how-to-find-mean-median-mode-range";
 import { relativeFrequency } from "./relative-frequency";
 import { howToFindZScore } from "./how-to-find-z-score";
 import { howToFindPValue } from "./how-to-find-p-value";
+import { anovaExplained } from "./anova-explained";
+import { kruskalWallisTest } from "./kruskal-wallis-test";
+import { nthTermTestForDivergence } from "./nth-term-test-for-divergence";
 import { aiForLearning } from "./ai-for-learning";
 import { bestAiForMath } from "./best-ai-for-math";
 import { brilliantReview } from "./brilliant-review";
@@ -250,6 +262,18 @@ export const guides: Guide[] = [
   relativeFrequency,
   howToFindZScore,
   howToFindPValue,
+  anovaExplained,
+  kruskalWallisTest,
+  nthTermTestForDivergence,
+  chemicalVsPhysicalChange,
+  mixturesSolutionsAndSuspensions,
+  whatIsAPrecipitate,
+  subscriptsAndCoefficients,
+  acidsAndBases,
+  resonanceStructures,
+  chemicalEquilibrium,
+  kineticMolecularTheory,
+  octetRule,
 ];
 
 export const guideSlugs = guides.map((g) => g.slug);

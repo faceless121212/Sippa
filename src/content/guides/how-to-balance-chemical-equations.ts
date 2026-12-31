@@ -154,5 +154,10 @@ Balancing is a skill, so practise it in volume:
     { label: "Britannica: Antoine Lavoisier", url: "https://www.britannica.com/biography/Antoine-Lavoisier" },
     { label: "Khan Academy: Chemistry", url: "https://www.khanacademy.org/science/chemistry" },
   ],
-  related: ["what-is-stoichiometry", "limiting-reactant", "dalton-atomic-theory"],
+  related: [
+    "what-is-stoichiometry",
+    "limiting-reactant",
+    "dalton-atomic-theory",
+    "subscripts-and-coefficients",
+  ],
 };

@@ -162,5 +162,11 @@ Related reading: [the null hypothesis](/guides/null-hypothesis), [how to find a 
       url: "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
     },
   ],
-  related: ["null-hypothesis", "how-to-find-z-score", "is-statistics-hard", "descriptive-statistics"],
+  related: [
+    "null-hypothesis",
+    "how-to-find-z-score",
+    "anova-explained",
+    "is-statistics-hard",
+    "descriptive-statistics",
+  ],
 };

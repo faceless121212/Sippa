@@ -140,5 +140,5 @@ Bond-type questions reward practice with lots of examples. Try:
     { label: "Britannica: Chemical bonding", url: "https://www.britannica.com/science/chemical-bonding" },
     { label: "Khan Academy: Chemistry", url: "https://www.khanacademy.org/science/chemistry" },
   ],
-  related: ["periodic-trends", "dalton-atomic-theory", "how-to-balance-chemical-equations"],
+  related: ["octet-rule", "periodic-trends", "dalton-atomic-theory", "how-to-balance-chemical-equations"],
 };
